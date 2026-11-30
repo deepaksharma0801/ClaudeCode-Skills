@@ -21,6 +21,7 @@ Skills for writing, debugging, and shipping code.
 - **[feature-flag-rollout](feature-flag-rollout)** — Ship behind a flag in stages with go/kill criteria, a tested kill switch, and a cleanup date.
 - **[tdd-workflow](tdd-workflow)** — Red-green-refactor in small cycles, watching every test fail first; bugs start with a failing test.
 - **[error-handling-review](error-handling-review)** — Find swallowed errors, missing timeouts, unsafe retries, partial failures, and leaky messages.
+- **[retry-timeout-design](retry-timeout-design)** — Give every outbound call a timeout, bounded jittered retries, idempotency keys, and a breaker.
 
 More from the community (web-artifacts-builder, systematic-debugging, test-fixing, ios-simulator-skill)
 is listed in the [main README](../../README.md#community-picks).
