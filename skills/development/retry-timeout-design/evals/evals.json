@@ -1,0 +1,39 @@
+{
+  "skill_name": "retry-timeout-design",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our order service calls the shipping API with requests.post and sometimes it hangs. Make it robust.",
+      "expected_output": "Adds connect and read timeouts within the caller's deadline, retries only transient errors with capped exponential backoff and jitter, and uses an idempotency key before retrying the POST.",
+      "files": [],
+      "expectations": [
+        "Sets explicit connect and read timeouts",
+        "Notes requests has no default timeout",
+        "Retries only transient errors, not 4xx",
+        "Uses an idempotency key reused across retries for the POST",
+        "Backoff is exponential with jitter and bounded total time"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Just wrap the payment API call in a loop that retries 5 times with a 1 second sleep.",
+      "expected_output": "Pushes back: retrying a payment POST without an idempotency key risks double charges; fixed delay without jitter syncs retries; proposes the safe version.",
+      "files": [],
+      "expectations": [
+        "Warns about duplicate charges without idempotency",
+        "Replaces fixed sleep with backoff plus jitter",
+        "Does not retry 4xx responses"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "The SDK already retries 3 times. Should I add my own retry wrapper on top?",
+      "expected_output": "Says no: retry at one layer only, explains multiplication of calls, and suggests tuning the SDK's retries instead.",
+      "files": [],
+      "expectations": [
+        "Recommends retrying at a single layer",
+        "Explains retry multiplication during outages"
+      ]
+    }
+  ]
+}
