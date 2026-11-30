@@ -1,0 +1,39 @@
+{
+  "skill_name": "deprecation-notice-writer",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We're dropping support for our Python SDK 2.x. Write the changelog entry and the email to customers.",
+      "expected_output": "Leads with what is changing, the exact sunset date with timezone, how to tell if you're affected, and the migration steps; covers what happens at sunset, how to get help, and a reminder schedule.",
+      "files": [],
+      "expectations": [
+        "States an exact sunset date with timezone near the top",
+        "Explains how users can tell if they are affected",
+        "Links or outlines the migration path",
+        "Says what happens after the sunset",
+        "Proposes a reminder cadence"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Write a short note saying the old export feature will be deprecated soon.",
+      "expected_output": "Asks for or proposes concrete dates and the replacement instead of writing 'soon', and explains why a dated notice is needed.",
+      "files": [],
+      "expectations": [
+        "Does not publish a notice without a date",
+        "Asks for or proposes the replacement and dates"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Plan the comms for shutting down API v2 next year. We posted on the blog already.",
+      "expected_output": "Says a blog post isn't enough; targets affected accounts from usage data, adds Deprecation/Sunset headers and brownouts, and schedules reminders.",
+      "files": [],
+      "expectations": [
+        "Uses usage data to target affected accounts",
+        "Adds in-product signals such as headers or brownouts",
+        "Schedules multiple reminders"
+      ]
+    }
+  ]
+}
