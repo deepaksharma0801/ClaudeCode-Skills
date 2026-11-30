@@ -1,0 +1,38 @@
+{
+  "skill_name": "regression-test-from-bug",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Users report that CSV export drops rows when a field contains a newline inside quotes. Fix it and add a test.",
+      "expected_output": "Captures the exact failing input, writes a minimal unit test at the parser level, shows it failing on the unfixed code, applies the fix, and shows it passing.",
+      "files": [],
+      "expectations": [
+        "Uses the real failing input shape (quoted field with newline)",
+        "Chooses a unit or lowest-level test",
+        "Runs the test before the fix and shows it failing",
+        "Shows it passing after the fix",
+        "Names the test after the behavior"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I already fixed the bug. Write a quick test so the PR has one.",
+      "expected_output": "Writes the test and then verifies it fails without the fix (stash or parent commit) before declaring it valid.",
+      "files": [],
+      "expectations": [
+        "Checks the test fails with the fix removed",
+        "Does not accept a test that was never seen failing"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Add a Playwright test for the bug where the price formatter shows 1,000.5 instead of 1,000.50.",
+      "expected_output": "Recommends a unit test on the formatter as the lowest level that reproduces the bug, rather than an E2E test.",
+      "files": [],
+      "expectations": [
+        "Picks a unit test over E2E",
+        "Explains why the lower level is better"
+      ]
+    }
+  ]
+}
