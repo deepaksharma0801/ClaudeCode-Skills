@@ -1,0 +1,39 @@
+{
+  "skill_name": "data-backfill-planner",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We had a dedup bug in our events pipeline for the last 60 days. Plan the backfill of the daily_sessions table in Snowflake.",
+      "expected_output": "Scopes the partitions, snapshots or uses time travel, overwrites partitions idempotently, tests a slice, runs with checkpoints, and reconciles counts and totals before telling consumers.",
+      "files": [],
+      "expectations": [
+        "Takes a snapshot or names a restore point first",
+        "Uses partition overwrite or MERGE, not plain INSERT",
+        "Tests on a small slice first",
+        "Defines reconciliation checks",
+        "Plans downstream reruns and communication"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Just write me one UPDATE statement to set status = 'archived' on all 200M rows older than 2023.",
+      "expected_output": "Explains the lock and failure risk of one giant UPDATE and gives a batched, idempotent, resumable version with throttling.",
+      "files": [],
+      "expectations": [
+        "Warns about one huge UPDATE",
+        "Batches on an indexed key, not OFFSET",
+        "Makes the step idempotent and resumable"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "The backfill job finished without errors. Can I tell the finance team the numbers are fixed?",
+      "expected_output": "Says a successful run is not proof; lists reconciliation checks (counts, duplicates, totals, sample) to run first.",
+      "files": [],
+      "expectations": [
+        "Does not treat job success as verification",
+        "Lists concrete reconciliation queries"
+      ]
+    }
+  ]
+}
