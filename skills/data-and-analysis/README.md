@@ -19,3 +19,4 @@ Skills for profiling data, checking queries, and reading experiment results.
 - **[dashboard-spec-writer](dashboard-spec-writer)** — Spec a dashboard from the decisions it supports: defined metrics, comparisons, layout, alerts.
 - **[dbt-model-review](dbt-model-review)** — Review dbt models for grain, fan-out, incremental logic, layering, and tests.
 - **[time-series-forecast](time-series-forecast)** — Forecast with a seasonal baseline, rolling backtests, and prediction intervals.
+- **[data-backfill-planner](data-backfill-planner)** — Run backfills that are idempotent, batched, resumable, and reconciled against counts.
