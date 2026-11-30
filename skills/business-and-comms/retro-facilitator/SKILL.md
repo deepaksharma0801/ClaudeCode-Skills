@@ -131,10 +131,10 @@ days for review', 'standups too long', 'great pairing on search', 'staging broke
 **Expected output:**
 
 ```markdown
-## Sprint 42 retro — summary
+## Sprint retro — summary
 
-**Last retro's action:** staging health alert (Alex) — not done; Alex was on call all sprint.
-Carried over with a new owner.
+**Last retro's action:** staging health alert (Alex) — not done. The notes don't say why; ask
+Alex before carrying it over.
 
 **Themes** (9 notes)
 | Theme | Notes | Evidence |
@@ -145,18 +145,19 @@ Carried over with a new owner.
 | Meetings | 1 | standups too long |
 | Went well | 2 | pairing on search; demo |
 
-Votes picked staging (it has failed 3 times and blocked last retro's action) and review.
+No votes were recorded. Suggested focus: the two themes with the most notes, review and staging.
 
-**Actions**
+**Proposed actions** (the team confirms owners and dates)
 | Action | Owner | Due | Success signal |
 |---|---|---|---|
-| Staging health check + Slack alert | Priya | Sprint 43 day 3 | Alert fires in a test outage |
-| Try a review rotation: one reviewer on duty per day, for 2 sprints | Marco | Start Sprint 43 | No PR waits > 1 business day |
+| Staging health check + Slack alert | TBD (was Alex) | TBD | Alert fires in a test outage |
+| Try a review rotation: one reviewer on duty per day, for 2 sprints | TBD | TBD | No PR waits > 1 business day |
 
 **Raised, not acted on:** standup length, mid-sprint priority changes (take to planning).
 ```
 
 Counts are notes on the board (3 + 2 + 1 + 1 + 2 = 9), not how often a topic came up aloud.
+Owners, dates, votes, and reasons that aren't in the notes stay open; never invent them.
 
 ### Example 2: the same complaint every retro
 
