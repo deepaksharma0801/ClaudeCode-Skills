@@ -153,7 +153,8 @@ Then rerun downstream, and post a note: "EUR revenue Mar–Oct restated +$1.2M; 
 **Expected output:**
 
 ```sql
--- batch step, idempotent: only touches rows still NULL; run until 0 rows updated
+-- batch step, idempotent: only touches rows still NULL; loop until :last_id passes MAX(id)
+-- (don't stop at 0 rows updated: a range can be empty while later ranges aren't)
 UPDATE users u
 SET country_code = a.country_code
 FROM addresses a
