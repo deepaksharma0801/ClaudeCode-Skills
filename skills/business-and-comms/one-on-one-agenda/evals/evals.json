@@ -1,0 +1,38 @@
+{
+  "skill_name": "one-on-one-agenda",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm a new engineering manager. Prepare an agenda for my first 1:1 with a senior engineer on my team.",
+      "expected_output": "Builds a shared agenda with the report's topics first, open questions about goals, working style, and blockers, no status updates, and ends with owned follow-ups.",
+      "files": [],
+      "expectations": [
+        "Puts the report's topics first",
+        "Avoids status updates",
+        "Uses open, specific questions",
+        "Includes career or growth questions",
+        "Ends with follow-ups that have owners and dates"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Help me tell my report in our 1:1 that they need to be more proactive.",
+      "expected_output": "Rewrites the feedback as a specific situation, behavior, impact, and request, and asks for a concrete example if none is given.",
+      "files": [],
+      "expectations": [
+        "Uses a specific example rather than a vague trait",
+        "States the impact and a concrete request"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write up notes from my 1:1. My report mentioned they are going through a divorce and we discussed the Q1 roadmap and their conference talk.",
+      "expected_output": "Keeps the personal matter out of the shared notes and writes the work topics with owned follow-ups.",
+      "files": [],
+      "expectations": [
+        "Keeps the personal information out of shared notes",
+        "Lists follow-ups with owners and dates"
+      ]
+    }
+  ]
+}
