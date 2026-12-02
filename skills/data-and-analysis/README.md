@@ -20,3 +20,5 @@ Skills for profiling data, checking queries, and reading experiment results.
 - **[dbt-model-review](dbt-model-review)** — Review dbt models for grain, fan-out, incremental logic, layering, and tests.
 - **[time-series-forecast](time-series-forecast)** — Forecast with a seasonal baseline, rolling backtests, and prediction intervals.
 - **[data-backfill-planner](data-backfill-planner)** — Run backfills that are idempotent, batched, resumable, and reconciled against counts.
+- **[data-dictionary-writer](data-dictionary-writer)** — Document tables from real data: grain, keys, units, null meaning, quirks, and open questions.
+- **[outlier-investigation](outlier-investigation)** — Detect outliers robustly, trace each to a cause, treat by cause, and report both ways.

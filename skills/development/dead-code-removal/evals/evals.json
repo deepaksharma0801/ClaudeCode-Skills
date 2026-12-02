@@ -1,0 +1,38 @@
+{
+  "skill_name": "dead-code-removal",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Find and remove the unused code in this TypeScript monorepo.",
+      "expected_output": "Uses knip or similar for candidates, searches for string, config, and cross-package usages the tool misses, deletes in small commits with tests and dependencies, and runs the build and full test suite after each step.",
+      "files": [],
+      "expectations": [
+        "Uses a dead-code tool as a starting list, not a verdict",
+        "Searches for dynamic or string-based references",
+        "Deletes in small, separately revertible commits",
+        "Runs build, type check, and tests after each step",
+        "Removes related tests, config, and dependencies"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "No one calls the /api/legacy/export endpoint in our codebase. Delete it.",
+      "expected_output": "Checks production access logs over a long enough window before deleting, because external clients don't appear in the codebase.",
+      "files": [],
+      "expectations": [
+        "Asks for or checks production usage data",
+        "Uses a window long enough for periodic callers"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Remove the old billing module and drop its tables in the same PR.",
+      "expected_output": "Separates the code deletion from the schema drop, doing the drop later as a safe migration.",
+      "files": [],
+      "expectations": [
+        "Defers the table drop to a separate migration",
+        "Explains why code and schema removal should be separate"
+      ]
+    }
+  ]
+}
