@@ -1,0 +1,39 @@
+{
+  "skill_name": "blocker-escalation",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "The infra team hasn't approved our production database access request for 2 weeks and our migration is due in 10 days. Write an escalation to my manager.",
+      "expected_output": "Leads with the decision needed and a date, quantifies impact, lists attempts with dates, gives options with a recommendation, names one decision-maker, and uses neutral wording.",
+      "files": [],
+      "expectations": [
+        "States the ask and deadline in the first line",
+        "Quantifies the impact",
+        "Lists what was already tried",
+        "Offers options with a recommendation",
+        "Avoids blaming language"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Write an email to the CTO, VP Eng, and two directors saying the data team keeps ignoring our requests and someone needs to fix it.",
+      "expected_output": "Rewrites with neutral factual wording, picks one decision-maker at the lowest level that can decide, and asks whether the data team lead was told first.",
+      "files": [],
+      "expectations": [
+        "Removes blame language",
+        "Narrows to one decision-maker",
+        "Checks the direct route was tried first"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Here's my escalation draft: three paragraphs of history, then at the end 'let me know your thoughts'. Improve it.",
+      "expected_output": "Moves a specific ask and date to the top and replaces the open-ended ending with one decision.",
+      "files": [],
+      "expectations": [
+        "Puts the ask first",
+        "Replaces 'let me know your thoughts' with a specific decision request"
+      ]
+    }
+  ]
+}
