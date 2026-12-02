@@ -21,6 +21,7 @@ Skills for status updates, meeting follow-ups, and consistent writing.
 - **[deprecation-notice-writer](deprecation-notice-writer)** — Write sunset notices with exact dates, who's affected, the migration path, and reminders.
 - **[retro-facilitator](retro-facilitator)** — Run retros that review last actions, find themes, and leave 1–3 owned actions.
 - **[one-on-one-agenda](one-on-one-agenda)** — Prep 1:1s with the report's topics first, specific feedback, and owned follow-ups.
+- **[blocker-escalation](blocker-escalation)** — Escalate a blocker with impact, attempts, options, and one dated decision.
 
 brand-guidelines and internal-comms from [anthropics/skills](https://github.com/anthropics/skills) are
 listed in the [main README](../../README.md#community-picks).
