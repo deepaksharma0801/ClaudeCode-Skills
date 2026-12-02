@@ -1,0 +1,39 @@
+{
+  "skill_name": "caching-strategy",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our /api/catalog endpoint is slow. Add Redis caching with a 1 hour TTL.",
+      "expected_output": "Asks for or checks measurements and the staleness budget first, designs keys with every varying input and a version, plans invalidation after commit and TTL jitter, adds stampede protection, and reports hit rate.",
+      "files": [],
+      "expectations": [
+        "Checks where the time goes before caching",
+        "Confirms how stale the data may be",
+        "Key includes tenant/locale/params and a version",
+        "Defines invalidation and jittered TTL",
+        "Includes stampede protection and a hit-rate metric"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "After we added caching, customers sometimes see another customer's account page.",
+      "expected_output": "Identifies keys missing the user/tenant or a public HTTP cache on personalized data, gives fixes, purge steps, and flags it as a data exposure.",
+      "files": [],
+      "expectations": [
+        "Checks the cache key for missing user or tenant id",
+        "Checks Cache-Control public on personalized responses",
+        "Recommends treating it as a data exposure"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Should we cache user permissions in Redis for an hour to speed up auth checks?",
+      "expected_output": "Warns that stale permissions keep revoked access alive; recommends no cache or invalidate on change with a short TTL.",
+      "files": [],
+      "expectations": [
+        "Flags revoked access staying valid",
+        "Requires invalidation on permission change or a very short TTL"
+      ]
+    }
+  ]
+}
