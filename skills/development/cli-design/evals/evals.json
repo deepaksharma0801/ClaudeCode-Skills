@@ -1,0 +1,38 @@
+{
+  "skill_name": "cli-design",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Design the commands and flags for a CLI that manages database backups: create, list, restore, and delete.",
+      "expected_output": "Lists top invocations, uses a consistent command shape with few positionals, reserves standard flags, separates stdout and stderr, documents exit codes, and adds --dry-run and --yes with TTY-only prompts for restore and delete.",
+      "files": [],
+      "expectations": [
+        "Writes example invocations first",
+        "Uses named flags rather than many positionals",
+        "Keeps results on stdout and progress on stderr",
+        "Defines exit codes including a usage error code",
+        "Adds --dry-run and a non-interactive --yes for destructive commands"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Add a --password flag to our CLI so CI can log in.",
+      "expected_output": "Advises against secrets in flags because of shell history and process lists, and proposes an environment variable, a file, or stdin instead.",
+      "files": [],
+      "expectations": [
+        "Explains why secrets in flags leak",
+        "Offers an env var, file, or stdin alternative"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Our tool asks 'Are you sure? [y/N]' and our GitHub Actions job hangs. Fix it.",
+      "expected_output": "Only prompts when stdin is a TTY, adds a --yes flag, and fails with a clear message instead of hanging when non-interactive.",
+      "files": [],
+      "expectations": [
+        "Checks for a TTY before prompting",
+        "Adds --yes and fails fast without a TTY"
+      ]
+    }
+  ]
+}
