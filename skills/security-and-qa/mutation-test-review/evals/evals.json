@@ -1,0 +1,38 @@
+{
+  "skill_name": "mutation-test-review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our permissions module has 90% coverage. Use mutation testing to see if the tests are actually good. It's a Python project with pytest.",
+      "expected_output": "Runs mutmut scoped to the permissions module, triages survivors into real gaps, equivalent, and low-value mutants, adds behavior assertions for real gaps, reruns to confirm, and proposes a scoped CI threshold.",
+      "files": [],
+      "expectations": [
+        "Scopes the mutation run to the critical module",
+        "Triages survivors including equivalent mutants",
+        "Adds assertions on behavior such as boundaries or side effects",
+        "Reruns to confirm mutants are killed",
+        "Sets a scoped CI threshold"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Run Stryker on our entire 400k-line monorepo and get the mutation score to 100%.",
+      "expected_output": "Recommends scoping to critical modules and explains that equivalent mutants make 100% unrealistic.",
+      "files": [],
+      "expectations": [
+        "Recommends scoping instead of a whole-repo run",
+        "Explains equivalent mutants make 100% impractical"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "A mutant changing `if amount > limit` to `if amount >= limit` survived. How do I kill it?",
+      "expected_output": "Adds a test at the exact boundary (amount equal to limit) asserting the expected behavior.",
+      "files": [],
+      "expectations": [
+        "Tests the exact boundary value",
+        "Asserts behavior, not implementation details"
+      ]
+    }
+  ]
+}
