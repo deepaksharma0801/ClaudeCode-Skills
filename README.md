@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="#skills"><img src="https://img.shields.io/badge/skills-70-D97757?style=flat-square&labelColor=16141F" alt="70 skills"></a>
+  <a href="#skills"><img src="https://img.shields.io/badge/skills-76-D97757?style=flat-square&labelColor=16141F" alt="76 skills"></a>
   <a href=".github/workflows/validate-skills.yml"><img src="https://img.shields.io/github/actions/workflow/status/deepaksharma0801/ClaudeCode-Skills/validate-skills.yml?branch=main&style=flat-square&label=validate&labelColor=16141F" alt="Validate skills"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-CC0_1.0-8B8798?style=flat-square&labelColor=16141F" alt="CC0 1.0"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-8B8798?style=flat-square&labelColor=16141F" alt="PRs welcome"></a>
@@ -29,12 +29,12 @@ manifest"*, and the matching skill gives it a tested way of working instead of a
 
 <table>
   <tr>
-    <td width="50%"><a href="#development"><img src="assets/cards/development.svg" alt="Development: 19 skills" width="100%"></a></td>
-    <td width="50%"><a href="#data--analysis"><img src="assets/cards/data-and-analysis.svg" alt="Data and Analysis: 17 skills" width="100%"></a></td>
+    <td width="50%"><a href="#development"><img src="assets/cards/development.svg" alt="Development: 21 skills" width="100%"></a></td>
+    <td width="50%"><a href="#data--analysis"><img src="assets/cards/data-and-analysis.svg" alt="Data and Analysis: 18 skills" width="100%"></a></td>
   </tr>
   <tr>
-    <td width="50%"><a href="#security--qa"><img src="assets/cards/security-and-qa.svg" alt="Security and QA: 18 skills" width="100%"></a></td>
-    <td width="50%"><a href="#business--communication"><img src="assets/cards/business-and-comms.svg" alt="Business and Comms: 16 skills" width="100%"></a></td>
+    <td width="50%"><a href="#security--qa"><img src="assets/cards/security-and-qa.svg" alt="Security and QA: 19 skills" width="100%"></a></td>
+    <td width="50%"><a href="#business--communication"><img src="assets/cards/business-and-comms.svg" alt="Business and Comms: 18 skills" width="100%"></a></td>
   </tr>
 </table>
 
@@ -104,6 +104,8 @@ No build step and no registry. Claude picks the skill up on the next session.
 | [`feature-flag-rollout`](skills/development/feature-flag-rollout/SKILL.md) | Ships behind a flag in stages with go/kill criteria, a tested kill switch, and a cleanup date |
 | [`tdd-workflow`](skills/development/tdd-workflow/SKILL.md) | Builds test-first in red-green-refactor cycles, watching every test fail before writing code |
 | [`error-handling-review`](skills/development/error-handling-review/SKILL.md) | Finds swallowed errors, missing timeouts, unsafe retries, partial failures, and leaky messages |
+| [`retry-timeout-design`](skills/development/retry-timeout-design/SKILL.md) | Adds timeouts, bounded retries with jitter, idempotency keys, and circuit breakers to outbound calls |
+| [`caching-strategy`](skills/development/caching-strategy/SKILL.md) | Designs a cache from an agreed staleness budget: layer, keys, TTL, invalidation, and stampede protection |
 
 ### Data & Analysis
 
@@ -126,6 +128,7 @@ No build step and no registry. Claude picks the skill up on the next session.
 | [`dashboard-spec-writer`](skills/data-and-analysis/dashboard-spec-writer/SKILL.md) | Specs a dashboard from the decisions it supports: defined metrics, comparisons, layout, and alerts |
 | [`dbt-model-review`](skills/data-and-analysis/dbt-model-review/SKILL.md) | Reviews dbt models for grain, join fan-out, incremental logic, layering, and tests |
 | [`time-series-forecast`](skills/data-and-analysis/time-series-forecast/SKILL.md) | Forecasts with a seasonal baseline, rolling backtests, and prediction intervals |
+| [`data-backfill-planner`](skills/data-and-analysis/data-backfill-planner/SKILL.md) | Plans backfills that are idempotent, batched, resumable, and reconciled before anyone is told |
 
 ### Security & QA
 
@@ -149,6 +152,7 @@ No build step and no registry. Claude picks the skill up on the next session.
 | [`load-test-planner`](skills/security-and-qa/load-test-planner/SKILL.md) | Plans k6 load tests from real traffic with SLO thresholds, then names the bottleneck |
 | [`kubernetes-manifest-review`](skills/security-and-qa/kubernetes-manifest-review/SKILL.md) | Reviews k8s YAML and Helm for security context, RBAC, secrets, probes, and limits |
 | [`rate-limiting-design`](skills/security-and-qa/rate-limiting-design/SKILL.md) | Designs rate limits with the right key, algorithm, traffic-based limits, and abuse controls |
+| [`regression-test-from-bug`](skills/security-and-qa/regression-test-from-bug/SKILL.md) | Turns a bug into a minimal test that is seen failing before the fix and passing after |
 
 ### Business & Communication
 
@@ -170,6 +174,8 @@ No build step and no registry. Claude picks the skill up on the next session.
 | [`okr-writer`](skills/business-and-comms/okr-writer/SKILL.md) | Writes OKRs with outcome objectives, baseline-to-target key results, and separate initiatives |
 | [`onboarding-plan-writer`](skills/business-and-comms/onboarding-plan-writer/SKILL.md) | Writes 30/60/90 onboarding plans with a first win in week one and named contacts |
 | [`talk-outline-writer`](skills/business-and-comms/talk-outline-writer/SKILL.md) | Outlines a talk around one message: hook, three points, timed sections, slide plan |
+| [`deprecation-notice-writer`](skills/business-and-comms/deprecation-notice-writer/SKILL.md) | Writes sunset notices that lead with what, when, who's affected, and how to migrate, plus reminders |
+| [`retro-facilitator`](skills/business-and-comms/retro-facilitator/SKILL.md) | Runs retros that review last actions, cluster feedback into themes, and leave 1–3 owned actions |
 
 <br>
 
@@ -320,10 +326,10 @@ and keep keys in environment variables, never in a committed config. More in
 ```text
 ClaudeCode-Skills/
 ├── skills/
-│   ├── development/            19 skills
-│   ├── data-and-analysis/      17 skills
-│   ├── security-and-qa/        18 skills
-│   └── business-and-comms/     16 skills
+│   ├── development/            21 skills
+│   ├── data-and-analysis/      18 skills
+│   ├── security-and-qa/        19 skills
+│   └── business-and-comms/     18 skills
 ├── docs/QUALITY.md             the quality bar every skill meets
 ├── templates/SKILL_TEMPLATE.md
 ├── scripts/validate_skills.py  runs in CI on every PR
