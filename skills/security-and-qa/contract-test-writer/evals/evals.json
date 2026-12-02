@@ -1,0 +1,38 @@
+{
+  "skill_name": "contract-test-writer",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our mobile app calls the profile API owned by another team. Set up contract tests so they stop breaking us.",
+      "expected_output": "Writes consumer Pact tests for the interactions and fields the app uses, with matchers, run through the app's real client, and sets up provider verification with provider states and a can-i-deploy gate.",
+      "files": [],
+      "expectations": [
+        "Contracts include only fields the consumer uses",
+        "Uses type or format matchers instead of exact values",
+        "Runs the consumer's real client code",
+        "Provider verifies in CI with provider states",
+        "Gates deploys with can-i-deploy or equivalent"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I wrote a Pact consumer test that asserts every field in the 50-field response with exact values. Good?",
+      "expected_output": "Recommends trimming to used fields and using matchers, explaining brittleness.",
+      "files": [],
+      "expectations": [
+        "Recommends only fields the consumer uses",
+        "Replaces exact values with matchers"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "We added consumer contract tests but the API team never runs them. Are we protected?",
+      "expected_output": "Says no; contracts must be verified in the provider's CI and gate deploys.",
+      "files": [],
+      "expectations": [
+        "States unverified contracts give no protection",
+        "Recommends provider verification and a deploy gate"
+      ]
+    }
+  ]
+}
