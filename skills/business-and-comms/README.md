@@ -18,6 +18,8 @@ Skills for status updates, meeting follow-ups, and consistent writing.
 - **[okr-writer](okr-writer)** — Write OKRs with outcome objectives, baseline-to-target key results, and separate initiatives.
 - **[onboarding-plan-writer](onboarding-plan-writer)** — Write 30/60/90 onboarding plans with a first win in week one and named contacts.
 - **[talk-outline-writer](talk-outline-writer)** — Outline a talk around one message: hook, three points, timed sections, slide plan.
+- **[deprecation-notice-writer](deprecation-notice-writer)** — Write sunset notices with exact dates, who's affected, the migration path, and reminders.
+- **[retro-facilitator](retro-facilitator)** — Run retros that review last actions, find themes, and leave 1–3 owned actions.
 
 brand-guidelines and internal-comms from [anthropics/skills](https://github.com/anthropics/skills) are
 listed in the [main README](../../README.md#community-picks).
