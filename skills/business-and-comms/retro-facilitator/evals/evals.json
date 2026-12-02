@@ -1,0 +1,38 @@
+{
+  "skill_name": "retro-facilitator",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Here are our retro sticky notes from this sprint. Write up the summary and action items: 'CI is slow', 'CI took 40 min on Monday', 'great teamwork on launch', 'too many meetings', 'flaky tests again', 'design handoff late', 'loved the offsite'.",
+      "expected_output": "Clusters notes into themes with accurate counts and evidence, proposes one to three actions each with an owner, due date, and success signal, and lists items raised but not acted on.",
+      "files": [],
+      "expectations": [
+        "Groups notes into themes with counts matching the input",
+        "Limits actions to three or fewer",
+        "Each action has one owner, a date, and a success signal",
+        "Asks about or includes last retro's action status",
+        "Lists raised-but-not-acted-on items"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Our retro produced 12 action items for the team. Can you format them nicely?",
+      "expected_output": "Formats them but recommends cutting to one to three with individual owners, explaining that long lists don't get done.",
+      "files": [],
+      "expectations": [
+        "Recommends reducing to a few actions",
+        "Replaces team ownership with individual owners"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write the retro summary. The main issue was that Dana pushed a broken migration and took down prod.",
+      "expected_output": "Uses blameless wording focused on the process gap, and points to incident-postmortem for the outage itself.",
+      "files": [],
+      "expectations": [
+        "Rewords to focus on the system, not the person",
+        "Suggests a postmortem for the production incident"
+      ]
+    }
+  ]
+}
