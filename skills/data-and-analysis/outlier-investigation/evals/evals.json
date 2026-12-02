@@ -1,0 +1,38 @@
+{
+  "skill_name": "outlier-investigation",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Session duration averages look crazy high this week. Here's the sessions table. Find and handle the outliers.",
+      "expected_output": "Plots the distribution, detects outliers with robust methods on a log scale, traces top outliers to causes such as unit errors, bots, or unclosed sessions, treats by cause, and reports results with and without treatment.",
+      "files": [],
+      "expectations": [
+        "Uses a robust method such as IQR or MAD rather than mean plus standard deviations",
+        "Traces outliers to specific causes before removing them",
+        "Chooses treatment based on cause",
+        "Documents any exclusion filter",
+        "Reports the metric with and without treatment"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Just remove every row more than 3 standard deviations from the mean in our revenue data.",
+      "expected_output": "Explains that outliers inflate the standard deviation and that real large customers may be removed; proposes robust detection and cause-based treatment.",
+      "files": [],
+      "expectations": [
+        "Explains the weakness of the standard deviation rule",
+        "Warns against removing real large values without a cause"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Our A/B test shows a 12% revenue lift for the variant but one customer bought $20k. What should I report?",
+      "expected_output": "Reports the result with and without the outlier and with winsorizing, and states the conclusion depends on one customer.",
+      "files": [],
+      "expectations": [
+        "Shows results with and without the outlier",
+        "Says the decision should not rest on one customer"
+      ]
+    }
+  ]
+}
