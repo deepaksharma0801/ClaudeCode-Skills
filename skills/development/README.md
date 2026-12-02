@@ -24,6 +24,7 @@ Skills for writing, debugging, and shipping code.
 - **[retry-timeout-design](retry-timeout-design)** — Give every outbound call a timeout, bounded jittered retries, idempotency keys, and a breaker.
 - **[caching-strategy](caching-strategy)** — Design a cache from a staleness budget: layer, keys, TTL, invalidation, and stampede guards.
 - **[cli-design](cli-design)** — Design CLIs for people and scripts: flags, help, stdout vs stderr, exit codes, safe prompts.
+- **[dead-code-removal](dead-code-removal)** — Delete unused code safely: check dynamic and production callers, then remove in small steps.
 
 More from the community (web-artifacts-builder, systematic-debugging, test-fixing, ios-simulator-skill)
 is listed in the [main README](../../README.md#community-picks).
