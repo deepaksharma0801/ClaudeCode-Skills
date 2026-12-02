@@ -22,3 +22,4 @@ Skills for keeping secrets out of repos, finding risky dependencies, and testing
 - **[rate-limiting-design](rate-limiting-design)** — Design rate limits with the right key, algorithm, traffic-based limits, and abuse controls.
 - **[regression-test-from-bug](regression-test-from-bug)** — Turn a bug into the smallest test that fails before the fix and passes after.
 - **[contract-test-writer](contract-test-writer)** — Consumer-driven contract tests verified in provider CI and gating deploys.
+- **[mutation-test-review](mutation-test-review)** — Mutation-test critical code, triage survivors, and add assertions that catch real bugs.
