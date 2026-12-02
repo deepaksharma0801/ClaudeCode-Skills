@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="600" height="164" viewBox="0 0 600 164" role="img" aria-label="Security and QA: 19 skills">
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="164" viewBox="0 0 600 164" role="img" aria-label="Security and QA: 21 skills">
   <defs>
     <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1E1B29"/><stop offset="1" stop-color="#15131C"/></linearGradient>
     <radialGradient id="h" cx="0.95" cy="0" r="0.7"><stop offset="0" stop-color="#D97757" stop-opacity="0.18"/><stop offset="1" stop-color="#D97757" stop-opacity="0"/></radialGradient>
@@ -12,7 +12,7 @@
   <g font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
     <text x="108" y="58" font-size="26" font-weight="700" fill="#F4F1EA">Security &amp; QA</text>
     <text x="108" y="84" font-size="16" fill="#B9B4C4">Review, harden, and test with evidence</text>
-    <text x="568" y="58" font-size="30" font-weight="700" fill="#D97757" text-anchor="end">19</text>
+    <text x="568" y="58" font-size="30" font-weight="700" fill="#D97757" text-anchor="end">21</text>
     <text x="568" y="80" font-size="13" fill="#8B8798" text-anchor="end">skills</text>
   </g>
   <line x1="32" y1="106" x2="568" y2="106" stroke="#2E2A3B"/>
