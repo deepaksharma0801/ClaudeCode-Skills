@@ -1,0 +1,38 @@
+{
+  "skill_name": "data-dictionary-writer",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write a data dictionary for our subscriptions table in Postgres. Here's the \\d+ output and I can run queries.",
+      "expected_output": "States and verifies the grain, lists keys and joins, profiles columns, and gives meaning, type and unit, allowed values, null meaning, and quirks per column, plus PII marks and open questions.",
+      "files": [],
+      "expectations": [
+        "States the grain and checks it with a duplicate-key query",
+        "Includes units and timezones",
+        "Explains what NULL means per column",
+        "Marks PII columns",
+        "Lists open questions instead of guessing"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Fill in the dbt schema.yml descriptions for these columns based on their names: id, amt, ts, flag, type.",
+      "expected_output": "Explains names are insufficient, profiles the data or asks for it, and avoids inventing units or meanings.",
+      "files": [],
+      "expectations": [
+        "Does not invent units or meanings from names alone",
+        "Proposes profiling queries or asks the owner"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Document the events table. Note: it has a user_email column and an ip_address column.",
+      "expected_output": "Marks email and IP address as PII with an access rule in the dictionary.",
+      "files": [],
+      "expectations": [
+        "Flags email and IP address as personal data",
+        "States an access restriction"
+      ]
+    }
+  ]
+}
