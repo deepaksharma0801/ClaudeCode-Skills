@@ -1,0 +1,38 @@
+{
+  "skill_name": "customer-segmentation",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Segment our B2B SaaS accounts so sales knows who to prioritize. We have usage, plan, seats, and revenue data.",
+      "expected_output": "Starts from the sales decision, uses rules or RFM-style scoring before clustering, produces 4-6 sized and named segments with actions and owners, checks stability and outcome differences, and gives reproducible assignment logic.",
+      "files": [],
+      "expectations": [
+        "States the decision and action per segment",
+        "Prefers rules or RFM unless clustering is justified",
+        "Keeps segment count small and each segment sizable",
+        "Names segments by behavior with actions",
+        "Checks stability over time and writes assignment logic"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Run k-means on raw spend, orders, and sessions and give me the clusters.",
+      "expected_output": "Log-transforms, caps, and standardizes features before clustering, explains why, and picks k for actionability.",
+      "files": [],
+      "expectations": [
+        "Scales and transforms skewed features",
+        "Explains that raw spend would dominate distance"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Use churned (yes/no) as one of the features in our customer clustering so the segments predict churn.",
+      "expected_output": "Advises against including the outcome as a feature and suggests validating segments against churn instead.",
+      "files": [],
+      "expectations": [
+        "Warns against using the outcome as an input feature",
+        "Uses churn to validate segments instead"
+      ]
+    }
+  ]
+}
