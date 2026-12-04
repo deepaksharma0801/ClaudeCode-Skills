@@ -1,0 +1,38 @@
+{
+  "skill_name": "bug-bash-planner",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We're launching a new onboarding flow next week. Plan a one-hour bug bash with the whole team.",
+      "expected_output": "Defines scope and exit criteria, prepares a frozen build, accounts, and data, assigns charters by risk, device, and persona, shares a bug template and severity scale, staffs live triage, and plans a same-day summary with a ship call.",
+      "files": [],
+      "expectations": [
+        "Sets exit criteria before the session",
+        "Prepares test accounts and data in advance",
+        "Assigns distinct charters across risks and devices",
+        "Provides a bug template and severity scale",
+        "Ends with a summary and a ship decision"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Can we just tell everyone to go break things for an hour?",
+      "expected_output": "Explains why unstructured bashes duplicate coverage and recommends charters and a template.",
+      "files": [],
+      "expectations": [
+        "Recommends charters to spread coverage",
+        "Recommends a bug template for reproducible reports"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Our bug bash produced 60 tickets. Summarize it for leadership.",
+      "expected_output": "Deduplicates, counts by severity with totals that add up, lists S1/S2 with owners, names themes, and gives a ship call against exit criteria.",
+      "files": [],
+      "expectations": [
+        "Reports counts by severity that add up",
+        "Gives a clear ship or no-ship recommendation"
+      ]
+    }
+  ]
+}
