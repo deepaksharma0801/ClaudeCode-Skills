@@ -1,0 +1,38 @@
+{
+  "skill_name": "prd-writer",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write a PRD for adding team workspaces to our note-taking app.",
+      "expected_output": "Writes the problem with labeled evidence and why now, target users and scenarios, a primary metric with baseline, target, date, and guardrails, outcome-based prioritized requirements with acceptance criteria, non-goals, and risks and open questions with owners.",
+      "files": [],
+      "expectations": [
+        "Starts with the problem and evidence, not the feature",
+        "Defines a primary metric with baseline, target, and date",
+        "Includes guardrail metrics",
+        "Writes requirements as user outcomes with priorities and acceptance criteria",
+        "Lists non-goals and open questions with owners"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Our PRD has 12 requirements and all of them are P0. Is that OK?",
+      "expected_output": "Explains P0 should mean the launch is pointless without it, and helps cut the list to a few true P0s.",
+      "files": [],
+      "expectations": [
+        "Defines P0 narrowly",
+        "Recommends reprioritizing to a short P0 list"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Add the database schema and the exact button layout to the PRD requirements section.",
+      "expected_output": "Keeps the PRD focused on outcomes and constraints, and points the schema to the design doc and the layout to design work.",
+      "files": [],
+      "expectations": [
+        "Keeps implementation details out of requirements",
+        "Points to a design doc or mockups for the how"
+      ]
+    }
+  ]
+}
