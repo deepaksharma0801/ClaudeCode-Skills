@@ -22,3 +22,5 @@ Skills for profiling data, checking queries, and reading experiment results.
 - **[data-backfill-planner](data-backfill-planner)** — Run backfills that are idempotent, batched, resumable, and reconciled against counts.
 - **[data-dictionary-writer](data-dictionary-writer)** — Document tables from real data: grain, keys, units, null meaning, quirks, and open questions.
 - **[outlier-investigation](outlier-investigation)** — Detect outliers robustly, trace each to a cause, treat by cause, and report both ways.
+- **[ltv-model](ltv-model)** — Estimate LTV from cohort margin with a capped, discounted horizon and compare it to CAC by channel.
+- **[customer-segmentation](customer-segmentation)** — Segment customers with RFM or clustering into a few stable, named groups tied to actions.

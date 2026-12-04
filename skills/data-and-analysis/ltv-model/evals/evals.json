@@ -1,0 +1,38 @@
+{
+  "skill_name": "ltv-model",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Calculate customer lifetime value and LTV:CAC for our subscription app. I have monthly revenue per customer, signup dates, channels, and marketing spend.",
+      "expected_output": "Defines margin, horizon, discount rate, and CAC; builds cohort cumulative margin per acquired customer; marks extrapolated months with sensitivity; segments by channel; and reports payback and LTV:CAC with ranges.",
+      "files": [],
+      "expectations": [
+        "Uses gross margin rather than revenue",
+        "Builds LTV from cohort curves, not ARPU divided by churn",
+        "Caps the horizon and discounts",
+        "Segments by channel",
+        "Reports payback months and a range"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Our ARPU is $50 and churn is 1% a month, so LTV is $5,000, right?",
+      "expected_output": "Explains the formula assumes constant churn forever on revenue, and recommends a margin-based, cohort-based, horizon-capped estimate.",
+      "files": [],
+      "expectations": [
+        "Explains the flaw in ARPU divided by churn",
+        "Recommends margin, a horizon cap, and cohort data"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Our blended LTV:CAC is 4. Should we increase spend on every channel?",
+      "expected_output": "Says blended ratios can hide unprofitable channels and computes or asks for LTV:CAC and payback per channel.",
+      "files": [],
+      "expectations": [
+        "Warns that blended ratios hide channel differences",
+        "Recommends per-channel LTV:CAC and payback"
+      ]
+    }
+  ]
+}

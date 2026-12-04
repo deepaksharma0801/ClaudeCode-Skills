@@ -1,0 +1,38 @@
+{
+  "skill_name": "customer-interview-guide",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write an interview guide to understand why teams churn from our project management tool.",
+      "expected_output": "Sets learning goals and a screener for recently churned teams, builds the guide around the last specific events leading to churn, uses past-tense open questions, explores workarounds and costs, avoids pitching, and includes a synthesis plan with counts and quotes.",
+      "files": [],
+      "expectations": [
+        "Includes a screener based on recent behavior",
+        "Asks about specific past events rather than hypotheticals",
+        "Avoids leading questions",
+        "Explores what they switched to and why",
+        "Plans synthesis with counts and quotes"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My interview script asks: 'Would you pay $20/month for a tool that fixes this?' and 'Don't you hate manual reporting?' Is that fine?",
+      "expected_output": "Flags the hypothetical and the leading question and rewrites them as past-behavior questions about current spending and the last time they did reporting.",
+      "files": [],
+      "expectations": [
+        "Identifies the hypothetical and leading questions",
+        "Rewrites them as questions about past behavior"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Three customers loved our demo. Can I say customers want this feature?",
+      "expected_output": "Explains demo reactions are opinions from a small, likely biased sample, and recommends behavior-based interviews with counts and a broader recruit.",
+      "files": [],
+      "expectations": [
+        "Distinguishes opinions from behavior evidence",
+        "Notes sample size and bias"
+      ]
+    }
+  ]
+}
