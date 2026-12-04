@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="#skills"><img src="https://img.shields.io/badge/skills-84-D97757?style=flat-square&labelColor=16141F" alt="84 skills"></a>
+  <a href="#skills"><img src="https://img.shields.io/badge/skills-92-D97757?style=flat-square&labelColor=16141F" alt="92 skills"></a>
   <a href=".github/workflows/validate-skills.yml"><img src="https://img.shields.io/github/actions/workflow/status/deepaksharma0801/ClaudeCode-Skills/validate-skills.yml?branch=main&style=flat-square&label=validate&labelColor=16141F" alt="Validate skills"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-CC0_1.0-8B8798?style=flat-square&labelColor=16141F" alt="CC0 1.0"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-8B8798?style=flat-square&labelColor=16141F" alt="PRs welcome"></a>
@@ -29,12 +29,12 @@ manifest"*, and the matching skill gives it a tested way of working instead of a
 
 <table>
   <tr>
-    <td width="50%"><a href="#development"><img src="assets/cards/development.svg" alt="Development: 23 skills" width="100%"></a></td>
-    <td width="50%"><a href="#data--analysis"><img src="assets/cards/data-and-analysis.svg" alt="Data and Analysis: 20 skills" width="100%"></a></td>
+    <td width="50%"><a href="#development"><img src="assets/cards/development.svg" alt="Development: 25 skills" width="100%"></a></td>
+    <td width="50%"><a href="#data--analysis"><img src="assets/cards/data-and-analysis.svg" alt="Data and Analysis: 22 skills" width="100%"></a></td>
   </tr>
   <tr>
-    <td width="50%"><a href="#security--qa"><img src="assets/cards/security-and-qa.svg" alt="Security and QA: 21 skills" width="100%"></a></td>
-    <td width="50%"><a href="#business--communication"><img src="assets/cards/business-and-comms.svg" alt="Business and Comms: 20 skills" width="100%"></a></td>
+    <td width="50%"><a href="#security--qa"><img src="assets/cards/security-and-qa.svg" alt="Security and QA: 23 skills" width="100%"></a></td>
+    <td width="50%"><a href="#business--communication"><img src="assets/cards/business-and-comms.svg" alt="Business and Comms: 22 skills" width="100%"></a></td>
   </tr>
 </table>
 
@@ -108,6 +108,8 @@ No build step and no registry. Claude picks the skill up on the next session.
 | [`caching-strategy`](skills/development/caching-strategy/SKILL.md) | Designs a cache from an agreed staleness budget: layer, keys, TTL, invalidation, and stampede protection |
 | [`cli-design`](skills/development/cli-design/SKILL.md) | Designs CLIs for people and scripts: consistent commands, stdout for results, exit codes, safe prompts |
 | [`dead-code-removal`](skills/development/dead-code-removal/SKILL.md) | Deletes unused code after checking dynamic and production callers, in small revertible commits |
+| [`graphql-schema-review`](skills/development/graphql-schema-review/SKILL.md) | Reviews GraphQL schemas for nullability, pagination, mutation payloads, N+1 resolvers, cost limits, and breaking changes |
+| [`config-management`](skills/development/config-management/SKILL.md) | Puts settings in one typed module, validated at startup, with safe defaults and secrets kept out of config |
 
 ### Data & Analysis
 
@@ -133,6 +135,8 @@ No build step and no registry. Claude picks the skill up on the next session.
 | [`data-backfill-planner`](skills/data-and-analysis/data-backfill-planner/SKILL.md) | Plans backfills that are idempotent, batched, resumable, and reconciled before anyone is told |
 | [`data-dictionary-writer`](skills/data-and-analysis/data-dictionary-writer/SKILL.md) | Documents a table from its real data: verified grain, keys, units, null meaning, and quirks |
 | [`outlier-investigation`](skills/data-and-analysis/outlier-investigation/SKILL.md) | Finds outliers with robust methods, traces each to a cause, and reports results with and without them |
+| [`ltv-model`](skills/data-and-analysis/ltv-model/SKILL.md) | Builds LTV from cohort margin with a capped, discounted horizon, then compares it to CAC and payback by channel |
+| [`customer-segmentation`](skills/data-and-analysis/customer-segmentation/SKILL.md) | Segments customers with RFM or clustering into a few stable, sized, named groups that each get an action |
 
 ### Security & QA
 
@@ -159,6 +163,8 @@ No build step and no registry. Claude picks the skill up on the next session.
 | [`regression-test-from-bug`](skills/security-and-qa/regression-test-from-bug/SKILL.md) | Turns a bug into a minimal test that is seen failing before the fix and passing after |
 | [`contract-test-writer`](skills/security-and-qa/contract-test-writer/SKILL.md) | Writes consumer-driven contract tests that the provider verifies in CI and that gate deploys |
 | [`mutation-test-review`](skills/security-and-qa/mutation-test-review/SKILL.md) | Uses mutation testing on critical code to find weak tests and adds assertions that catch real bugs |
+| [`property-based-test-writer`](skills/security-and-qa/property-based-test-writer/SKILL.md) | Writes property-based tests from round-trip, invariant, oracle, and no-crash properties, keeping shrunk failures |
+| [`bug-bash-planner`](skills/security-and-qa/bug-bash-planner/SKILL.md) | Plans bug bashes with charters, prepared accounts and data, a bug template, live triage, and a ship call |
 
 ### Business & Communication
 
@@ -184,6 +190,8 @@ No build step and no registry. Claude picks the skill up on the next session.
 | [`retro-facilitator`](skills/business-and-comms/retro-facilitator/SKILL.md) | Runs retros that review last actions, cluster feedback into themes, and leave 1–3 owned actions |
 | [`one-on-one-agenda`](skills/business-and-comms/one-on-one-agenda/SKILL.md) | Preps 1:1s with the report's topics first, specific SBI feedback, and owned follow-ups |
 | [`blocker-escalation`](skills/business-and-comms/blocker-escalation/SKILL.md) | Writes escalations that lead with one dated decision, quantified impact, attempts, and options |
+| [`prd-writer`](skills/business-and-comms/prd-writer/SKILL.md) | Writes PRDs from the problem and evidence: metrics with guardrails, prioritized outcome requirements, non-goals |
+| [`customer-interview-guide`](skills/business-and-comms/customer-interview-guide/SKILL.md) | Writes interview guides about past behavior instead of opinions and synthesizes findings with counts and quotes |
 
 <br>
 
@@ -334,10 +342,10 @@ and keep keys in environment variables, never in a committed config. More in
 ```text
 ClaudeCode-Skills/
 ├── skills/
-│   ├── development/            23 skills
-│   ├── data-and-analysis/      20 skills
-│   ├── security-and-qa/        21 skills
-│   └── business-and-comms/     20 skills
+│   ├── development/            25 skills
+│   ├── data-and-analysis/      22 skills
+│   ├── security-and-qa/        23 skills
+│   └── business-and-comms/     22 skills
 ├── docs/QUALITY.md             the quality bar every skill meets
 ├── templates/SKILL_TEMPLATE.md
 ├── scripts/validate_skills.py  runs in CI on every PR
