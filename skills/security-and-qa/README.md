@@ -23,3 +23,4 @@ Skills for keeping secrets out of repos, finding risky dependencies, and testing
 - **[regression-test-from-bug](regression-test-from-bug)** — Turn a bug into the smallest test that fails before the fix and passes after.
 - **[contract-test-writer](contract-test-writer)** — Consumer-driven contract tests verified in provider CI and gating deploys.
 - **[mutation-test-review](mutation-test-review)** — Mutation-test critical code, triage survivors, and add assertions that catch real bugs.
+- **[property-based-test-writer](property-based-test-writer)** — Write property-based tests from invariants and keep every shrunk counterexample as a test.

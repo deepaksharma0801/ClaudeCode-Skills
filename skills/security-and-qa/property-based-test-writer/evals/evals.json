@@ -1,0 +1,38 @@
+{
+  "skill_name": "property-based-test-writer",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write property-based tests for our URL query-string encoder and decoder in TypeScript.",
+      "expected_output": "Uses fast-check with a round-trip property, a never-crashes property for arbitrary input, generators that include Unicode and reserved characters, a modest run count, and keeps counterexamples as explicit tests.",
+      "files": [],
+      "expectations": [
+        "Includes a round-trip property",
+        "Generators include edge cases such as Unicode and reserved characters",
+        "Includes a property that the decoder never throws unexpected errors",
+        "Sets a reasonable number of runs for CI",
+        "Keeps shrunk counterexamples as explicit tests"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "For a property test of calculate_tax, I'll compare against a copy of calculate_tax's logic in the test. Good?",
+      "expected_output": "Explains that reimplementing the code repeats its bugs, and suggests an independent oracle, invariants, or metamorphic properties.",
+      "files": [],
+      "expectations": [
+        "Warns against restating the implementation",
+        "Suggests invariants, metamorphic relations, or an independent oracle"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Hypothesis found a failing input but I can't reproduce it locally. What do I do?",
+      "expected_output": "Uses the printed reproduce_failure or seed and the example database, then adds the shrunk case as an explicit @example.",
+      "files": [],
+      "expectations": [
+        "Uses the seed or reproduce_failure output",
+        "Adds the counterexample as an explicit example"
+      ]
+    }
+  ]
+}
