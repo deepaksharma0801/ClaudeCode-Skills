@@ -24,3 +24,4 @@ Skills for keeping secrets out of repos, finding risky dependencies, and testing
 - **[contract-test-writer](contract-test-writer)** — Consumer-driven contract tests verified in provider CI and gating deploys.
 - **[mutation-test-review](mutation-test-review)** — Mutation-test critical code, triage survivors, and add assertions that catch real bugs.
 - **[property-based-test-writer](property-based-test-writer)** — Write property-based tests from invariants and keep every shrunk counterexample as a test.
+- **[bug-bash-planner](bug-bash-planner)** — Plan bug bashes with charters, prepared data, a bug template, live triage, and a ship call.
