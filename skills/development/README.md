@@ -25,6 +25,8 @@ Skills for writing, debugging, and shipping code.
 - **[caching-strategy](caching-strategy)** — Design a cache from a staleness budget: layer, keys, TTL, invalidation, and stampede guards.
 - **[cli-design](cli-design)** — Design CLIs for people and scripts: flags, help, stdout vs stderr, exit codes, safe prompts.
 - **[dead-code-removal](dead-code-removal)** — Delete unused code safely: check dynamic and production callers, then remove in small steps.
+- **[graphql-schema-review](graphql-schema-review)** — Review GraphQL schemas for nullability, pagination, mutation payloads, N+1, cost limits, and breaking changes.
+- **[config-management](config-management)** — Load config once into a typed, validated object; safe defaults; secrets from a manager.
 
 More from the community (web-artifacts-builder, systematic-debugging, test-fixing, ios-simulator-skill)
 is listed in the [main README](../../README.md#community-picks).
