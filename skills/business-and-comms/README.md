@@ -23,6 +23,7 @@ Skills for status updates, meeting follow-ups, and consistent writing.
 - **[one-on-one-agenda](one-on-one-agenda)** — Prep 1:1s with the report's topics first, specific feedback, and owned follow-ups.
 - **[blocker-escalation](blocker-escalation)** — Escalate a blocker with impact, attempts, options, and one dated decision.
 - **[prd-writer](prd-writer)** — Write PRDs from the problem and evidence, with metrics, prioritized outcomes, and non-goals.
+- **[customer-interview-guide](customer-interview-guide)** — Interview customers about past behavior, not opinions, and synthesize with counts and quotes.
 
 brand-guidelines and internal-comms from [anthropics/skills](https://github.com/anthropics/skills) are
 listed in the [main README](../../README.md#community-picks).
