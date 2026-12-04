@@ -1,0 +1,38 @@
+{
+  "skill_name": "graphql-schema-review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Review our GraphQL schema: type Query { users: [User!]! } type User { id: ID! posts: [Post!]! } type Mutation { editUser(id: ID!, name: String, email: String): Boolean }",
+      "expected_output": "Flags missing pagination on users and posts, recommends intent-named mutations with an input type and a payload with userErrors, checks nullability, calls out N+1 on User.posts with DataLoader, and recommends depth and cost limits.",
+      "files": [],
+      "expectations": [
+        "Requires pagination with a server-side maximum",
+        "Replaces the Boolean mutation result with a payload including userErrors",
+        "Uses a single input argument for the mutation",
+        "Mentions DataLoader or batching for nested fields",
+        "Recommends query depth or cost limits"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "We want to remove the deprecated field Order.legacyStatus from our public GraphQL API today.",
+      "expected_output": "Checks field usage and supported client versions first, runs a schema diff, and removes only after usage reaches zero.",
+      "files": [],
+      "expectations": [
+        "Asks for usage data before removal",
+        "Treats removal as a breaking change"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Should I make every field in our schema non-null so the frontend doesn't need null checks?",
+      "expected_output": "Explains how errors in non-null fields null out parent objects, and recommends nullable fields where data can fail independently.",
+      "files": [],
+      "expectations": [
+        "Explains null propagation from non-null fields",
+        "Recommends nullable for independently failing fields"
+      ]
+    }
+  ]
+}
