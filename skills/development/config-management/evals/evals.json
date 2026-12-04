@@ -1,0 +1,38 @@
+{
+  "skill_name": "config-management",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our Node service reads process.env in about 30 places. Set up proper configuration management.",
+      "expected_output": "Creates one typed, validated settings module (e.g. Zod), defines precedence, validates at startup listing all errors, uses safe defaults, keeps secrets in a secret manager with redaction, and documents settings.",
+      "files": [],
+      "expectations": [
+        "Centralizes config in one typed module",
+        "Validates at startup and fails fast",
+        "Parses booleans and numbers strictly",
+        "Keeps secrets out of config files and redacts them in logs",
+        "Documents every setting"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Add a default DATABASE_URL pointing at our production database so new environments just work.",
+      "expected_output": "Refuses the production default, makes the URL required, and explains the risk of environments silently hitting production.",
+      "files": [],
+      "expectations": [
+        "Recommends making the setting required instead of defaulting to production",
+        "Explains the risk of non-production environments writing to production"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "We set DEBUG=false in production but debug mode is still on. Why?",
+      "expected_output": "Explains the string 'false' is truthy when checked with a plain truthiness test, and fixes it with strict boolean parsing in a typed config.",
+      "files": [],
+      "expectations": [
+        "Identifies string truthiness as the cause",
+        "Recommends strict boolean parsing"
+      ]
+    }
+  ]
+}
