@@ -1,0 +1,38 @@
+{
+  "skill_name": "i18n-implementation",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our Next.js app is English-only with strings hard-coded in components. Set it up so we can add French and Japanese.",
+      "expected_output": "Chooses a standard library, extracts user-visible strings to semantic keys with descriptions, uses ICU plurals and whole-sentence placeholders, formats dates and money with Intl, sets locale detection and fallback, and adds pseudo-localization and CI checks.",
+      "files": [],
+      "expectations": [
+        "Uses semantic message keys",
+        "Uses ICU plural syntax instead of ternaries",
+        "Formats dates, numbers, and currency with Intl",
+        "Defines locale fallback and handles missing keys",
+        "Adds pseudo-localization or CI checks for hard-coded strings"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "To translate 'Welcome back, NAME! You have N messages', I'll make keys for 'Welcome back,', 'You have', and 'messages'. OK?",
+      "expected_output": "Explains fragment concatenation breaks word order and plurals, and replaces it with one ICU message with placeholders and a plural.",
+      "files": [],
+      "expectations": [
+        "Rejects concatenated fragments",
+        "Provides a single ICU message with placeholders and plural"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "We're launching in Hebrew next month. What do we need to change in our CSS?",
+      "expected_output": "Sets dir and lang, converts left/right properties to logical CSS, mirrors directional icons, and isolates mixed-direction text.",
+      "files": [],
+      "expectations": [
+        "Recommends logical CSS properties",
+        "Mentions dir attribute and icon mirroring"
+      ]
+    }
+  ]
+}
