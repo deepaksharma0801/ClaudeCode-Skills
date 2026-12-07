@@ -1,0 +1,38 @@
+{
+  "skill_name": "attribution-analysis",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Here's our touchpoint log and conversions table. Tell me which marketing channels drive purchases so we can reallocate budget.",
+      "expected_output": "Defines the conversion and windows, builds first-party journeys, measures coverage, compares several attribution models side by side, flags model-sensitive channels, explains late-touch bias, and recommends incrementality tests before budget moves.",
+      "files": [],
+      "expectations": [
+        "Uses first-party data rather than summing platform numbers",
+        "Reports tracking coverage or unknown share",
+        "Compares at least three attribution models",
+        "Flags channels whose credit depends on the model",
+        "Recommends incrementality testing before reallocating budget"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Retargeting has a 12x ROAS in last-click. Let's triple its budget.",
+      "expected_output": "Explains retargeting often captures existing demand, so last-click overstates it, and recommends a holdout test to measure incremental impact.",
+      "files": [],
+      "expectations": [
+        "Explains last-click bias toward late-funnel channels",
+        "Recommends a holdout or lift test"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Adding up Google, Meta, and LinkedIn reported conversions gives 9,000 but we only had 6,000 sales. Which platform is lying?",
+      "expected_output": "Explains overlapping claims across platforms and recommends a single first-party model for reporting.",
+      "files": [],
+      "expectations": [
+        "Explains double counting across platforms",
+        "Recommends first-party attribution instead of summing"
+      ]
+    }
+  ]
+}
