@@ -1,0 +1,38 @@
+{
+  "skill_name": "background-job-design",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We generate CSV exports in the request handler and it times out. Move it to a BullMQ background job.",
+      "expected_output": "Defines the job contract with an ID-only payload, makes the job idempotent, sets capped retries with backoff and a dead-letter path, puts exports on a bulk queue separate from urgent work, handles shutdown, and adds queue metrics including oldest-job age.",
+      "files": [],
+      "expectations": [
+        "Uses IDs rather than whole objects in the payload",
+        "Makes the job idempotent",
+        "Caps retries and uses a dead-letter queue",
+        "Separates bulk work from urgent queues",
+        "Monitors oldest-job age or queue latency"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Customers sometimes get the welcome email twice. Our Sidekiq job just calls Mailer.welcome(user).deliver_now.",
+      "expected_output": "Explains at-least-once delivery and makes the job idempotent with a sent marker or unique key plus a provider idempotency key.",
+      "files": [],
+      "expectations": [
+        "Explains redelivery or at-least-once semantics",
+        "Adds an idempotency guard"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Set max_retries to unlimited so jobs never get lost.",
+      "expected_output": "Recommends capped retries with backoff and a dead-letter queue with alerting instead.",
+      "files": [],
+      "expectations": [
+        "Rejects unlimited retries",
+        "Recommends a dead-letter queue with alerting"
+      ]
+    }
+  ]
+}
