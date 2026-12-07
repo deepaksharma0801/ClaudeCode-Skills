@@ -28,6 +28,7 @@ Skills for writing, debugging, and shipping code.
 - **[graphql-schema-review](graphql-schema-review)** — Review GraphQL schemas for nullability, pagination, mutation payloads, N+1, cost limits, and breaking changes.
 - **[config-management](config-management)** — Load config once into a typed, validated object; safe defaults; secrets from a manager.
 - **[background-job-design](background-job-design)** — Design idempotent, retried, dead-lettered, observable background jobs and queue workers.
+- **[i18n-implementation](i18n-implementation)** — Externalize strings with ICU plurals, locale-aware formatting, RTL layout, and pseudo-localization.
 
 More from the community (web-artifacts-builder, systematic-debugging, test-fixing, ios-simulator-skill)
 is listed in the [main README](../../README.md#community-picks).
