@@ -1,0 +1,38 @@
+{
+  "skill_name": "backup-restore-drill",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Plan a disaster recovery drill for our MongoDB Atlas cluster and S3 uploads bucket.",
+      "expected_output": "Sets RPO and RTO targets, inventories data stores and backup locations, picks a scenario, restores into an isolated environment, times each step, verifies data completeness and app function, and records gaps with owners.",
+      "files": [],
+      "expectations": [
+        "Defines RPO and RTO targets",
+        "Restores into an isolated environment, not production",
+        "Times the restore against RTO",
+        "Verifies restored data beyond job success",
+        "Records gaps with owners and updates the runbook"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "To test our backups quickly, can we just restore last night's snapshot over the production database during low traffic?",
+      "expected_output": "Refuses restoring over production and recommends an isolated restore target with protected handling of the restored data.",
+      "files": [],
+      "expectations": [
+        "Rejects restoring over production",
+        "Recommends an isolated restore environment"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Our backup job reports success every night. Is that enough proof for our SOC 2 audit?",
+      "expected_output": "Explains job success does not prove recoverability and recommends a documented, timed restore drill with data verification.",
+      "files": [],
+      "expectations": [
+        "States job success is not proof of recoverability",
+        "Recommends a timed restore with verification"
+      ]
+    }
+  ]
+}
