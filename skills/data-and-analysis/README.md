@@ -25,3 +25,4 @@ Skills for profiling data, checking queries, and reading experiment results.
 - **[ltv-model](ltv-model)** — Estimate LTV from cohort margin with a capped, discounted horizon and compare it to CAC by channel.
 - **[customer-segmentation](customer-segmentation)** — Segment customers with RFM or clustering into a few stable, named groups tied to actions.
 - **[attribution-analysis](attribution-analysis)** — Compare attribution models, state their biases, and confirm with holdout or incrementality tests.
+- **[kpi-tree-builder](kpi-tree-builder)** — Decompose a top metric into an exact, reconciling driver tree with one owner per leaf.
