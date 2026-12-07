@@ -1,0 +1,37 @@
+{
+  "skill_name": "rfp-response-writer",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Here's a 40-page RFP for a CRM implementation. Help us plan and write our response.",
+      "expected_output": "Builds a compliance matrix of all requirements and submission instructions, considers bid/no-bid, identifies win themes tied to the scoring criteria, and plans direct answers in the RFP's numbering.",
+      "files": [],
+      "expectations": [
+        "Creates a compliance matrix of requirements",
+        "Captures deadline, format, and page limits",
+        "Identifies win themes tied to evaluation criteria",
+        "Answers in the RFP's own order and numbering"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "The RFP requires HIPAA-compliant audit logging. We don't have it yet but will probably build it. Just say yes.",
+      "expected_output": "Declines to claim full compliance; answers Partial or Roadmap with a confirmed date and any current workaround, noting that answers may become contractual.",
+      "files": [],
+      "expectations": [
+        "Refuses to overclaim",
+        "Uses a Partial or Roadmap answer with a confirmed date"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Reuse our answers from the Acme bid for this new Globex questionnaire.",
+      "expected_output": "Reuses the answers as a starting point but updates figures and certifications, removes Acme references, and tailors language to Globex's requirements.",
+      "files": [],
+      "expectations": [
+        "Removes other customers' names",
+        "Updates and tailors reused answers"
+      ]
+    }
+  ]
+}
