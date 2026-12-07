@@ -1,0 +1,38 @@
+{
+  "skill_name": "webhook-security-review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Add a GitHub webhook receiver to our Flask app that triggers deploys on push to main.",
+      "expected_output": "Verifies the X-Hub-Signature-256 HMAC over the raw request body with hmac.compare_digest, rejects invalid requests, deduplicates by delivery ID, acknowledges quickly and enqueues the deploy, and stores the secret securely.",
+      "files": [],
+      "expectations": [
+        "Verifies the signature over the raw body",
+        "Uses a constant-time comparison",
+        "Deduplicates by delivery or event ID",
+        "Acknowledges quickly and moves work to a background job",
+        "Keeps the secret out of code"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Our Stripe signature check always fails, so we commented it out for now. Is that OK temporarily?",
+      "expected_output": "Says no, explains the likely cause is verifying parsed JSON instead of the raw body, and shows how to capture the raw body for the route.",
+      "files": [],
+      "expectations": [
+        "Refuses disabling verification",
+        "Identifies raw-body capture as the fix"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "We're building outbound webhooks where customers enter their own endpoint URL. What security do we need?",
+      "expected_output": "Covers SSRF protections on customer URLs (block private and metadata IPs, DNS and redirect checks, isolated egress), signed deliveries with timestamps, and retry and disable policy.",
+      "files": [],
+      "expectations": [
+        "Blocks private, loopback, and metadata IP ranges",
+        "Signs outbound deliveries"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "skill_name": "kpi-tree-builder",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Build a KPI tree for our marketplace's gross merchandise value so we can set team targets for next year.",
+      "expected_output": "Decomposes GMV with exact identities (e.g. buyers × orders per buyer × average order value, by segment), fills in reconciling values, computes sensitivity per leaf, assigns one owner and data source per leaf, and checks leaf targets recompose to the root.",
+      "files": [],
+      "expectations": [
+        "Uses exact multiplicative or additive identities",
+        "Checks that children reconcile to parents",
+        "Computes sensitivity of the root to each leaf",
+        "Assigns one owner per leaf",
+        "Recomposes leaf targets to the root target"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Add 'brand awareness' and 'product quality' as branches under revenue in our KPI tree.",
+      "expected_output": "Explains these are influences rather than components, keeps them out of the arithmetic tree, and suggests tracking them as separate input metrics if needed.",
+      "files": [],
+      "expectations": [
+        "Distinguishes influences from arithmetic components",
+        "Keeps the tree as exact identities"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Our tree's regional revenue adds up to 8% more than total revenue. Is that close enough?",
+      "expected_output": "Says no; identifies likely definition mismatches (gross vs net, double counting, timing) and requires reconciliation before setting targets.",
+      "files": [],
+      "expectations": [
+        "Treats the gap as a definition mismatch",
+        "Requires reconciliation before use"
+      ]
+    }
+  ]
+}

@@ -24,6 +24,7 @@ Skills for status updates, meeting follow-ups, and consistent writing.
 - **[blocker-escalation](blocker-escalation)** — Escalate a blocker with impact, attempts, options, and one dated decision.
 - **[prd-writer](prd-writer)** — Write PRDs from the problem and evidence, with metrics, prioritized outcomes, and non-goals.
 - **[customer-interview-guide](customer-interview-guide)** — Interview customers about past behavior, not opinions, and synthesize with counts and quotes.
+- **[performance-review-writer](performance-review-writer)** — Write self, peer, and manager reviews from evidence, as situation, behavior, and impact.
 
 brand-guidelines and internal-comms from [anthropics/skills](https://github.com/anthropics/skills) are
 listed in the [main README](../../README.md#community-picks).

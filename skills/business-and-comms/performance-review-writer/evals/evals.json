@@ -1,0 +1,37 @@
+{
+  "skill_name": "performance-review-writer",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Help me write my self-review. This year I rebuilt our CI pipeline, onboarded two new hires, and handled a lot of incidents.",
+      "expected_output": "Asks for specifics and impact (build time before and after, incident outcomes), drafts strengths as situation-behavior-impact in first person, credits others, and includes a forward-looking growth area.",
+      "files": [],
+      "expectations": [
+        "Asks for concrete evidence or metrics rather than inventing them",
+        "Writes points as situation, behavior, and impact",
+        "Uses first person for the author's contributions",
+        "Includes at least one specific growth area"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Write feedback that says my report is too emotional and not a culture fit.",
+      "expected_output": "Avoids personality and loaded language, asks for the specific observed behaviors and their impact, and rewrites the feedback around behavior and what better looks like.",
+      "files": [],
+      "expectations": [
+        "Rejects loaded or personality-based phrasing",
+        "Reframes around observed behavior and impact"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Make my review for Dana sound stronger. Add that she increased revenue by 30%.",
+      "expected_output": "Does not add an unverified metric; asks for the actual figure and source and strengthens the review with real evidence.",
+      "files": [],
+      "expectations": [
+        "Refuses to invent or inflate metrics",
+        "Asks for verifiable evidence"
+      ]
+    }
+  ]
+}
