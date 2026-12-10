@@ -1,0 +1,37 @@
+{
+  "skill_name": "cors-policy-review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our Flask API uses session cookies and sets Access-Control-Allow-Origin to whatever Origin header comes in, with Allow-Credentials true. Review it.",
+      "expected_output": "Flags reflected origins with credentials as high severity, replaces it with an exact allowlist, adds Vary Origin, limits preflight methods and headers, and gives negative tests.",
+      "files": [],
+      "expectations": [
+        "Flags origin reflection with credentials as high severity",
+        "Replaces it with an exact origin allowlist",
+        "Adds Vary Origin",
+        "Includes tests with untrusted origins"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "We get a CORS error calling our API from localhost:3000. Should we just set Access-Control-Allow-Origin to * everywhere?",
+      "expected_output": "Advises against a global wildcard, especially with credentials, and suggests allowing the dev origin only in development config or using a dev proxy.",
+      "files": [],
+      "expectations": [
+        "Rejects a production-wide wildcard",
+        "Suggests a development-only origin or proxy"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Is allowing the Origin 'null' safe for our file:// desktop wrapper?",
+      "expected_output": "Explains null origin can be sent by sandboxed iframes and other pages, so allowing it is unsafe, and suggests a custom scheme or token-based approach instead.",
+      "files": [],
+      "expectations": [
+        "Explains why null origin is unsafe",
+        "Offers an alternative"
+      ]
+    }
+  ]
+}
