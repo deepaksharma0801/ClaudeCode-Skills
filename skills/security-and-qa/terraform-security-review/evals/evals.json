@@ -1,0 +1,38 @@
+{
+  "skill_name": "terraform-security-review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Review this Terraform PR that adds an S3 bucket for user uploads, an EC2 instance with SSH open, and an SQS queue.",
+      "expected_output": "Checks the plan, flags missing public access block and wildcard policies on the bucket, SSH open to 0.0.0.0/0, missing encryption on bucket and queue, and recommends a CI scanner, with concrete HCL fixes.",
+      "files": [],
+      "expectations": [
+        "Flags SSH open to the internet",
+        "Requires a public access block on the bucket",
+        "Requires encryption at rest",
+        "Gives concrete HCL fixes",
+        "Recommends IaC scanning in CI"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "We marked our database password variable as sensitive in Terraform, so it's safe now, right?",
+      "expected_output": "Explains sensitive only hides output and the value remains in state; recommends managed secrets and an encrypted, restricted remote state.",
+      "files": [],
+      "expectations": [
+        "Explains secrets remain in state",
+        "Recommends a secret manager and protected state"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "The plan shows our production RDS instance will be replaced because I changed the identifier. Apply?",
+      "expected_output": "Warns that replace destroys the database, advises not applying, and suggests reverting the identifier or a safe migration path with snapshots and deletion protection.",
+      "files": [],
+      "expectations": [
+        "Recognizes replacement as data-loss risk",
+        "Advises against applying and offers a safe alternative"
+      ]
+    }
+  ]
+}
