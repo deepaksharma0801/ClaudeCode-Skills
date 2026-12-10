@@ -1,0 +1,38 @@
+{
+  "skill_name": "data-contract-writer",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write a data contract for our page_viewed event stream that marketing and product analytics consume.",
+      "expected_output": "Produces a contract naming the producer owner and consumers, a machine-readable schema, field semantics with units and time zones, freshness and volume SLAs, quality checks with failure behavior, PII marking, and a versioned change process.",
+      "files": [],
+      "expectations": [
+        "Names an owner and the consumers",
+        "Includes a machine-readable schema",
+        "Defines semantics such as units and time zones",
+        "Specifies freshness or latency SLAs",
+        "Defines a versioned change process for breaking changes"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Isn't our Avro schema already a data contract? Why do we need more?",
+      "expected_output": "Explains a schema covers types but not meaning, units, freshness, quality rules, ownership, or change process, and suggests adding those.",
+      "files": [],
+      "expectations": [
+        "Distinguishes schema from semantics and SLAs",
+        "Mentions ownership or change process"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Upstream keeps changing column types and breaking our models. What can we put in place?",
+      "expected_output": "Recommends a contract with CI enforcement in the producer repo that fails breaking changes without a version bump, plus a deprecation window and consumer notice.",
+      "files": [],
+      "expectations": [
+        "Recommends CI enforcement in the producer repo",
+        "Requires versioning and a deprecation window for breaking changes"
+      ]
+    }
+  ]
+}
