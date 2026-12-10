@@ -29,6 +29,7 @@ Skills for writing, debugging, and shipping code.
 - **[config-management](config-management)** — Load config once into a typed, validated object; safe defaults; secrets from a manager.
 - **[background-job-design](background-job-design)** — Design idempotent, retried, dead-lettered, observable background jobs and queue workers.
 - **[i18n-implementation](i18n-implementation)** — Externalize strings with ICU plurals, locale-aware formatting, RTL layout, and pseudo-localization.
+- **[database-index-tuning](database-index-tuning)** — Fix slow queries from the EXPLAIN plan with composite, covering, or partial indexes built online.
 
 More from the community (web-artifacts-builder, systematic-debugging, test-fixing, ios-simulator-skill)
 is listed in the [main README](../../README.md#community-picks).
