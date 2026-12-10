@@ -1,0 +1,38 @@
+{
+  "skill_name": "vendor-evaluation",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We need a customer support ticketing tool. Help us evaluate Zendesk, Freshdesk, and Intercom.",
+      "expected_output": "Defines must-haves and weighted criteria before scoring, compares three-year total cost, checks security and data export, recommends a trial of the top two, and produces a scored recommendation with risks.",
+      "files": [],
+      "expectations": [
+        "Sets must-haves and weighted criteria up front",
+        "Compares three-year total cost of ownership",
+        "Checks security and data export or exit terms",
+        "Recommends a hands-on trial",
+        "Gives a recommendation with scores and risks"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Our CTO already likes Vendor X. Write evaluation criteria that make it win.",
+      "expected_output": "Declines to reverse-engineer criteria, explains the risk, and proposes setting criteria and weights from requirements before scoring, noting Vendor X can still win on merit.",
+      "files": [],
+      "expectations": [
+        "Refuses to write criteria to fit a predetermined winner",
+        "Proposes requirements-based criteria set first"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Building our own analytics pipeline would cost one engineer for two months. That's cheaper than the $50k/year vendor, right?",
+      "expected_output": "Compares three-year costs including ongoing maintenance, on-call, and missing features, and explains when building makes sense.",
+      "files": [],
+      "expectations": [
+        "Includes maintenance cost for the build option",
+        "Compares over multiple years"
+      ]
+    }
+  ]
+}
