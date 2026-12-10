@@ -27,6 +27,7 @@ Skills for status updates, meeting follow-ups, and consistent writing.
 - **[performance-review-writer](performance-review-writer)** — Write self, peer, and manager reviews from evidence, as situation, behavior, and impact.
 - **[rfp-response-writer](rfp-response-writer)** — Answer every RFP requirement in a compliance matrix, lead with yes or no, and never overclaim.
 - **[vendor-evaluation](vendor-evaluation)** — Choose vendors with criteria set first, weighted scores, three-year cost, exit checks, and trials.
+- **[help-center-article](help-center-article)** — Write one-task help articles with searchable titles, exact UI steps, and troubleshooting.
 
 brand-guidelines and internal-comms from [anthropics/skills](https://github.com/anthropics/skills) are
 listed in the [main README](../../README.md#community-picks).

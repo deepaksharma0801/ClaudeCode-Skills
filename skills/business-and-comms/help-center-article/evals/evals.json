@@ -1,0 +1,37 @@
+{
+  "skill_name": "help-center-article",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write a help center article explaining how customers can invite teammates to their workspace. Only admins can invite, and it's under Settings > Members.",
+      "expected_output": "Writes a single-task article with a customer-worded title, requirements up front, numbered steps with exact bold UI labels, expected results, troubleshooting from common issues, and an owner or last-verified line.",
+      "files": [],
+      "expectations": [
+        "Uses a task-focused title in customer language",
+        "States requirements such as role up front",
+        "Gives numbered steps with exact UI labels",
+        "Includes troubleshooting"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Write one article that covers account setup, billing, integrations, and security settings.",
+      "expected_output": "Recommends splitting into separate task articles with an overview page linking them, and outlines the titles.",
+      "files": [],
+      "expectations": [
+        "Recommends one task per article",
+        "Proposes separate customer-worded titles"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Here's the spec for our new export feature. Turn it into a help article.",
+      "expected_output": "Drafts the article but flags that UI labels and steps must be verified against the shipped product, and asks about requirements such as plan and role.",
+      "files": [],
+      "expectations": [
+        "Flags verifying steps against the actual product",
+        "Asks about plan, role, or platform requirements"
+      ]
+    }
+  ]
+}
