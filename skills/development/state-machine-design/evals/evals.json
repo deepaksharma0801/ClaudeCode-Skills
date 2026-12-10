@@ -1,0 +1,38 @@
+{
+  "skill_name": "state-machine-design",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Design the lifecycle for support tickets: new, assigned, waiting on customer, resolved, closed, and reopened.",
+      "expected_output": "Defines states with initial and terminal ones, a transition table with events and guards, side effects after commit, a single enforcement point with atomic updates, transition history, and timeouts for waiting states.",
+      "files": [],
+      "expectations": [
+        "Produces an explicit transition table",
+        "Defines guards for transitions",
+        "Enforces transitions atomically in one place",
+        "Records transition history",
+        "Adds timeouts or owners for non-terminal states"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Our subscriptions table has is_active, is_trial, is_cancelled, and is_past_due booleans and they keep contradicting each other. What should we do?",
+      "expected_output": "Recommends replacing the booleans with a single status enum and an explicit transition table, with a migration mapping existing combinations.",
+      "files": [],
+      "expectations": [
+        "Replaces booleans with one status enum",
+        "Plans migration of existing rows"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Two requests both approved the same expense report and paid it twice. How do we prevent that?",
+      "expected_output": "Identifies a check-then-update race and fixes it with a conditional update or version check, with payment side effects driven from an outbox after commit.",
+      "files": [],
+      "expectations": [
+        "Uses an atomic compare-and-set or optimistic lock",
+        "Moves side effects after the transition commits"
+      ]
+    }
+  ]
+}
