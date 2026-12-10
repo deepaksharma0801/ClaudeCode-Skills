@@ -1,0 +1,38 @@
+{
+  "skill_name": "churn-prediction-model",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Build a churn prediction model for our subscription app using the users, sessions, and payments tables.",
+      "expected_output": "Asks about the retention action and capacity, defines churn and the prediction window precisely, builds features only from before the snapshot, validates out of time, reports lift and recall at capacity, and plans a holdout.",
+      "files": [],
+      "expectations": [
+        "Defines churn event, window, and eligibility",
+        "Uses only pre-snapshot features and checks for leakage",
+        "Validates on a later time period",
+        "Reports lift or recall at the team's capacity",
+        "Plans a holdout to measure the retention action"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Our churn model gets 0.98 AUC with a random train/test split. Great, right?",
+      "expected_output": "Flags likely leakage and the random split, recommends out-of-time validation and a feature timestamp audit.",
+      "files": [],
+      "expectations": [
+        "Flags the high AUC as a leakage warning",
+        "Recommends out-of-time validation"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Since we started calling high-risk customers, churn went down 1 point. Does that prove the model works?",
+      "expected_output": "Explains that without a holdout the drop can't be attributed to outreach and recommends a randomized holdout of high-risk customers.",
+      "files": [],
+      "expectations": [
+        "Explains the need for a holdout",
+        "Separates prediction accuracy from intervention effect"
+      ]
+    }
+  ]
+}
