@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-labelledby="title desc">
   <title id="title">ClaudeCode-Skills</title>
-  <desc id="desc">100 ready-to-use skills for Claude Code and claude.ai across development, data, security, and communication.</desc>
+  <desc id="desc">108 ready-to-use skills for Claude Code and claude.ai across development, data, security, and communication.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#17151F"/>
@@ -37,7 +37,7 @@
   <g font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
     <g transform="translate(88 274)">
       <rect width="118" height="46" rx="10" fill="#1E1B29" stroke="#2E2A3B"/>
-      <text x="16" y="30" font-size="20" font-weight="700" fill="#F4F1EA">100</text>
+      <text x="16" y="30" font-size="20" font-weight="700" fill="#F4F1EA">108</text>
       <text x="48" y="29" font-size="14" fill="#8B8798">skills</text>
     </g>
     <g transform="translate(218 274)">
