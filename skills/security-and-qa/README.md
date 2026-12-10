@@ -28,3 +28,4 @@ Skills for keeping secrets out of repos, finding risky dependencies, and testing
 - **[webhook-security-review](webhook-security-review)** — Verify webhook signatures on the raw body, block replays, dedupe events, ack fast, and send SSRF-safe.
 - **[backup-restore-drill](backup-restore-drill)** — Run timed restore drills into isolation, verify the data, and compare actual RPO/RTO to targets.
 - **[cors-policy-review](cors-policy-review)** — Replace reflected or wildcard CORS with an exact origin allowlist, Vary: Origin, and tests.
+- **[terraform-security-review](terraform-security-review)** — Review Terraform plans for public exposure, missing encryption, secrets in state, and unsafe replaces.
