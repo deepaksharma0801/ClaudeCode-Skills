@@ -20,7 +20,8 @@ environment it was meant to replace.
 - Event-driven systems where producers and consumers share message schemas
 
 **Don't use when:** you need to test the whole user journey through the UI (use
-`e2e-test-writer`), or you're reviewing the API's design itself (use `api-design-review`).
+`e2e-test-writer`), you're reviewing the API's design itself (use `api-design-review`), or the "contract" is
+about a dataset or event schema shared between data teams (use `data-contract-writer`).
 
 ## Overview
 

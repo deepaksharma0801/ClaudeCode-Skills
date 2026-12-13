@@ -1,0 +1,64 @@
+name: Skill evals
+
+# Runs each skill's evals/evals.json against a real model, with and without the skill, and
+# reports the difference. Costs API tokens, so it only runs on demand.
+# Needs the ANTHROPIC_API_KEY repository secret.
+
+on:
+  workflow_dispatch:
+    inputs:
+      category:
+        description: "Category to run (development, data-and-analysis, security-and-qa, business-and-comms)"
+        required: true
+        default: development
+      skill:
+        description: "One skill to run (blank = whole category)"
+        required: false
+        default: ""
+      runs:
+        description: "Runs per case per arm"
+        required: true
+        default: "1"
+      max_cost_usd:
+        description: "Stop when spend reaches this many dollars"
+        required: true
+        default: "20"
+
+permissions:
+  contents: read
+
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Claude Code and its sandbox
+        run: |
+          sudo apt-get update && sudo apt-get install -y bubblewrap socat
+          npm install -g @anthropic-ai/claude-code
+      - name: Build eval cases
+        env:
+          CATEGORY: ${{ inputs.category }}
+          SKILL: ${{ inputs.skill }}
+        run: python3 scripts/build_plugin_evals.py --category "$CATEGORY" ${SKILL:+--skill "$SKILL"}
+      - name: Run evals
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CATEGORY: ${{ inputs.category }}
+          RUNS: ${{ inputs.runs }}
+          MAX_COST: ${{ inputs.max_cost_usd }}
+        run: |
+          claude plugin eval . --eval-dir "evals/$CATEGORY" --runs "$RUNS" -j 4 \
+            --allow-tools Bash --trust-plugin --no-publish --threshold 0 \
+            --max-cost-usd "$MAX_COST" --report eval-report.html --json eval-results.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-report-${{ inputs.category }}
+          path: |
+            eval-report.html
+            eval-results.json

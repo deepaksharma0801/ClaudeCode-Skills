@@ -18,8 +18,9 @@ failure, a retry that has no limit, or a call that has no timeout.
 - Adding retries, timeouts, or circuit breakers
 - Reviewing API error responses for consistency and leaks
 
-**Don't use when:** the task is finding a specific bug's cause (use `root-cause-debugging`), or
-the question is about what to log and measure in general (use `observability-instrumentation`).
+**Don't use when:** the task is finding a specific bug's cause (use `root-cause-debugging`), the
+question is about what to log and measure in general (use `observability-instrumentation`), or
+choosing retry counts, backoff, and timeouts for remote calls (use `retry-timeout-design`).
 
 ## Overview
 
