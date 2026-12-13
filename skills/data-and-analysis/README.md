@@ -28,3 +28,4 @@ Skills for profiling data, checking queries, and reading experiment results.
 - **[kpi-tree-builder](kpi-tree-builder)** — Decompose a top metric into an exact, reconciling driver tree with one owner per leaf.
 - **[churn-prediction-model](churn-prediction-model)** — Predict churn with a precise label, leak-free features, out-of-time tests, and lift at capacity.
 - **[data-contract-writer](data-contract-writer)** — Write producer-owned data contracts with schema, meaning, SLAs, checks, and versioned changes.
+- **[llm-eval-design](llm-eval-design)** — Build an LLM or RAG eval set with validated graders and enough cases to detect a change.
