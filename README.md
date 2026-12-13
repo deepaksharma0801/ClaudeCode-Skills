@@ -340,10 +340,11 @@ Skills and collections maintained elsewhere, each under its own license.
 
 | Server | Capability | Notes |
 |:--|:--|:--|
-| [`server-postgres`](https://github.com/modelcontextprotocol/servers) | Read-only SQL and schema inspection | A safe default for pointing an agent at production |
-| [`server-memory`](https://github.com/modelcontextprotocol/servers) | Knowledge-graph memory | State that survives across sessions |
-| [`server-github`](https://github.com/modelcontextprotocol/servers) | Repos, issues, pull requests | Official integration |
-| [`exa-mcp-server`](https://github.com/exa-labs/exa-mcp-server) | Real-time web search | Needs `EXA_API_KEY` |
+| [GitHub MCP Server](https://github.com/github/github-mcp-server) | Repos, issues, pull requests, Actions | GitHub's official server; replaces the archived `server-github` |
+| [`server-memory`](https://github.com/modelcontextprotocol/servers/tree/main/src/memory) | Knowledge-graph memory | State that survives across sessions |
+| [`server-fetch`](https://github.com/modelcontextprotocol/servers/tree/main/src/fetch) | URL to Markdown | Reference server |
+| [`exa-mcp-server`](https://github.com/exa-labs/exa-mcp-server) | Web search | Needs `EXA_API_KEY` |
+| Databases | Read-only SQL | Use your vendor's maintained server with a database role that can't write. The old `server-postgres` is archived and its read-only mode can be bypassed. See [`mcp-servers/databases`](mcp-servers/databases) |
 
 An MCP server runs with whatever credentials you give it: scope database users, prefer read-only,
 and keep keys in environment variables, never in a committed config. More in

@@ -1,11 +1,35 @@
 # Claude Code Plugins
 
-Plugins extend the Claude Code CLI ecosystem: extra commands, hooks, and bundled MCP tools.
+Plugins package skills, commands, hooks, agents, and MCP servers so they install and update as a
+unit from a marketplace inside Claude Code.
+
+## This repo is a marketplace
+
+Every skill here is also published as a plugin, one per category, from
+[`.claude-plugin/marketplace.json`](../.claude-plugin/marketplace.json):
+
+```text
+/plugin marketplace add deepaksharma0801/ClaudeCode-Skills
+/plugin install development-skills@claudecode-skills
+/plugin install data-and-analysis-skills@claudecode-skills
+/plugin install security-and-qa-skills@claudecode-skills
+/plugin install business-and-comms-skills@claudecode-skills
+```
+
+`/plugin marketplace update claudecode-skills` pulls new and changed skills later. Only each
+skill's name and description load into every session (about 2k tokens for a 29-skill category).
+The full `SKILL.md` loads when a request matches.
+
+The manifest is generated: run `python3 scripts/build_marketplace.py` after adding a skill, and CI
+checks it with `claude plugin validate --strict`.
+
+## Other plugins
 
 | Plugin | Description |
 | --- | --- |
-| **backlog** | Pure TypeScript plugin for persistent cross-session task management, exposing 24 MCP tools for dependencies and docs. |
-| **AgentLint** | Runs 33 evidence-backed checks across a repository to verify it is optimized for AI-agent compatibility. |
+| **backlog** | TypeScript plugin for persistent cross-session task management, with 24 MCP tools for dependencies and docs. |
+| **AgentLint** | Runs 33 evidence-backed checks on a repository to verify it works well with AI agents. |
 
-Plugins are installed from a marketplace inside Claude Code. Prefer plugins that state exactly which
-tools and hooks they register — an opaque plugin is an opaque expansion of what your agent can do.
+Prefer plugins that state exactly which tools and hooks they register. An opaque plugin is an
+opaque expansion of what your agent can do, and hooks run code on your machine.
+`claude plugin details <plugin>` shows a plugin's components and token cost before you rely on it.
