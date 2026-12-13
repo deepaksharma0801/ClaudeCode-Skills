@@ -35,6 +35,13 @@ token, and states its limits.
 
 ### 1. Pin down the job
 
+0. **Check that a regex is the right tool before writing one.** If the input is HTML/XML, JSON,
+   CSV with quoting, URLs, RFC 5322 email, dates, or nested brackets, do **not** hand over a
+   regex, even when the request literally says "regex". Answer with the parser
+   (`html.parser`/BeautifulSoup or `DOMParser` for HTML, `json`, `csv`, `urllib.parse`,
+   `email.utils`, `datetime`), say in one or two sentences why a regex breaks on that input
+   (attribute order, quoting, comments, nesting, escaping), and show working parser code. Offer a
+   regex only as a clearly-labeled fallback if the user then says no parser is available.
 1. **Engine/flavor:** JavaScript, Python `re`, PCRE (PHP, grep -P), Go RE2, Java, .NET, POSIX
    (grep -E, sed -E), database (Postgres `~`, MySQL `REGEXP`). Ask once if unclear and it matters
    — lookbehind, named groups, Unicode classes, and backreferences differ.

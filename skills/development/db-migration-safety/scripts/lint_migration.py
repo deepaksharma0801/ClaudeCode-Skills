@@ -5,10 +5,11 @@ Usage:
     python3 lint_migration.py migration.sql [more.sql ...]
     cat migration.sql | python3 lint_migration.py -
 
-Exit code: 1 if any ERROR is found, else 0. Standard library only (Python 3.8+).
+Exit code: 1 if any ERROR is found, 2 if a file cannot be read, else 0. Standard library only (Python 3.8+).
 This is a pattern linter: it does not know table sizes or traffic, so treat a clean result as
 "no known risky pattern", not as proof of safety.
 """
+import argparse
 import re
 import sys
 
@@ -115,8 +116,13 @@ def lint(name, sql):
     return [(name, *f) for f in findings]
 
 
-def main(argv):
-    paths = argv[1:] or ["-"]
+def main(argv=None):
+    parser = argparse.ArgumentParser(
+        description="Flag PostgreSQL migration statements that take heavy locks, rewrite tables, "
+                    "or break running code. Exit 1 if any ERROR is found.")
+    parser.add_argument("paths", nargs="*", default=["-"], metavar="FILE",
+                        help="migration .sql files; '-' or none reads stdin")
+    paths = parser.parse_args(argv).paths
     all_findings = []
     for path in paths:
         try:
@@ -134,4 +140,4 @@ def main(argv):
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv))
+    sys.exit(main())
