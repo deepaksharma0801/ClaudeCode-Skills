@@ -74,7 +74,10 @@ fix each finding.
 
 ### 4. Report
 
-12. Group findings by severity: **Critical** (privileged, cluster-admin, secrets in plain text),
+12. State which Pod Security Standards level each workload meets (privileged, baseline, or
+    restricted) and which findings that level does *not* cover; see
+    `references/pod-security-standards.md`, which also has the namespace labels to enforce it.
+13. Group findings by severity: **Critical** (privileged, cluster-admin, secrets in plain text),
     **High** (root, no NetworkPolicy, no memory limits, token auto-mounted with broad RBAC),
     **Medium** (missing probes, single replica), **Low** (labels, annotations). Give the YAML patch.
 
@@ -91,6 +94,7 @@ fix each finding.
 - [ ] Image pinned; not :latest
 - [ ] Requests + memory limits; probes correct; replicas ≥ 2 + PDB
 - [ ] Graceful shutdown configured
+- [ ] Pod Security level stated (baseline / restricted) and its gaps covered by review
 ```
 
 ## Red Flags
