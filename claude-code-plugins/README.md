@@ -17,7 +17,7 @@ Every skill here is also published as a plugin, one per category, from
 ```
 
 `/plugin marketplace update claudecode-skills` pulls new and changed skills later. Only each
-skill's name and description load into every session (about 2k tokens for a 29-skill category).
+skill's name and description load into every session (about 2,100-2,500 tokens per category).
 The full `SKILL.md` loads when a request matches.
 
 The manifest is generated: run `python3 scripts/build_marketplace.py` after adding a skill, and CI

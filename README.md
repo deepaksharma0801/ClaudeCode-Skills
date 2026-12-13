@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="#skills"><img src="https://img.shields.io/badge/skills-108-D97757?style=flat-square&labelColor=16141F" alt="108 skills"></a>
+  <a href="#skills"><img src="https://img.shields.io/badge/skills-114-D97757?style=flat-square&labelColor=16141F" alt="114 skills"></a>
   <a href=".github/workflows/validate-skills.yml"><img src="https://img.shields.io/github/actions/workflow/status/deepaksharma0801/ClaudeCode-Skills/validate-skills.yml?branch=main&style=flat-square&label=validate&labelColor=16141F" alt="Validate skills"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-CC0_1.0-8B8798?style=flat-square&labelColor=16141F" alt="CC0 1.0"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-8B8798?style=flat-square&labelColor=16141F" alt="PRs welcome"></a>
@@ -29,11 +29,11 @@ manifest"*, and the matching skill gives it a tested way of working instead of a
 
 <table>
   <tr>
-    <td width="50%"><a href="#development"><img src="assets/cards/development.svg" alt="Development: 29 skills" width="100%"></a></td>
-    <td width="50%"><a href="#data--analysis"><img src="assets/cards/data-and-analysis.svg" alt="Data and Analysis: 26 skills" width="100%"></a></td>
+    <td width="50%"><a href="#development"><img src="assets/cards/development.svg" alt="Development: 33 skills" width="100%"></a></td>
+    <td width="50%"><a href="#data--analysis"><img src="assets/cards/data-and-analysis.svg" alt="Data and Analysis: 27 skills" width="100%"></a></td>
   </tr>
   <tr>
-    <td width="50%"><a href="#security--qa"><img src="assets/cards/security-and-qa.svg" alt="Security and QA: 27 skills" width="100%"></a></td>
+    <td width="50%"><a href="#security--qa"><img src="assets/cards/security-and-qa.svg" alt="Security and QA: 28 skills" width="100%"></a></td>
     <td width="50%"><a href="#business--communication"><img src="assets/cards/business-and-comms.svg" alt="Business and Comms: 26 skills" width="100%"></a></td>
   </tr>
 </table>
@@ -46,15 +46,32 @@ manifest"*, and the matching skill gives it a tested way of working instead of a
 | **Workflow rules with reasons** | Ordered steps, exact commands where they matter, and *why* each step exists |
 | **Red flags and rationalizations** | The shortcuts Claude is tempted to take, named and closed |
 | **Worked examples** | A realistic request and the full expected output, with numbers checked |
-| **Evals** | 3+ test prompts per skill in `evals/evals.json`, including one that tempts the main failure |
+| **Evals** | 3+ test prompts per skill in `evals/evals.json`, including one that tempts the main failure, runnable with and without the skill |
 | **Scripts, where useful** | Standard-library Python for the deterministic parts (linters, scanners, calculators) |
 
-Every skill follows the [quality bar](docs/QUALITY.md) and is checked in CI by
-[`validate_skills.py`](scripts/validate_skills.py).
+Every skill follows the [quality bar](docs/QUALITY.md). CI checks structure, indexes, competing
+descriptions, and the bundled scripts on every PR; the [evals](#evals) measure whether a skill
+actually changes Claude's answer.
 
 <br>
 
 ## Install
+
+### As a plugin (Claude Code)
+
+```text
+/plugin marketplace add deepaksharma0801/ClaudeCode-Skills
+/plugin install development-skills@claudecode-skills
+/plugin install data-and-analysis-skills@claudecode-skills
+/plugin install security-and-qa-skills@claudecode-skills
+/plugin install business-and-comms-skills@claudecode-skills
+```
+
+Install only the categories you want. `/plugin marketplace update claudecode-skills` picks up new
+and changed skills. Each category adds about 2,100-2,500 tokens of skill descriptions to a session; a
+skill's full instructions load only when a request matches it.
+
+### By copying folders (Claude Code, any version)
 
 ```bash
 git clone --depth 1 https://github.com/deepaksharma0801/ClaudeCode-Skills.git ~/ClaudeCode-Skills
@@ -75,7 +92,7 @@ for d in ~/ClaudeCode-Skills/skills/*/*/; do cp -R "${d%/}" ~/.claude/skills/; d
 | Project | `.claude/skills/<name>/SKILL.md` | Anyone who clones that repo |
 | claude.ai | Zip the skill folder and upload it in Skills settings | Your claude.ai account |
 
-No build step and no registry. Claude picks the skill up on the next session.
+No build step. Claude picks the skill up on the next session.
 
 <br>
 
@@ -114,6 +131,10 @@ No build step and no registry. Claude picks the skill up on the next session.
 | [`i18n-implementation`](skills/development/i18n-implementation/SKILL.md) | Externalizes UI strings with ICU plurals and placeholders, locale-aware dates and numbers, RTL-safe layout, and pseudo-localization checks |
 | [`database-index-tuning`](skills/development/database-index-tuning/SKILL.md) | Fixes slow queries from EXPLAIN plans with composite, covering, and partial indexes, created online and measured before and after |
 | [`state-machine-design`](skills/development/state-machine-design/SKILL.md) | Models orders, payments, or tickets as explicit states and transitions with guards, atomic updates, outbox side effects, and history |
+| [`frontend-component-review`](skills/development/frontend-component-review/SKILL.md) | Reviews UI components for state ownership, effect bugs, fetch races, list keys, and missing loading/error/empty states |
+| [`css-layout-debugging`](skills/development/css-layout-debugging/SKILL.md) | Finds the CSS mechanism behind a broken layout (min-width, stacking context, sticky) and fixes it at the culprit |
+| [`llm-prompt-design`](skills/development/llm-prompt-design/SKILL.md) | Turns an LLM prompt into a spec with real test cases, schema-enforced output, and one-change-at-a-time iteration |
+| [`cloud-cost-review`](skills/development/cloud-cost-review/SKILL.md) | Ranks cloud savings by dollars from the actual bill: waste, rightsizing on p95, data transfer, then commitments |
 
 ### Data & Analysis
 
@@ -145,6 +166,7 @@ No build step and no registry. Claude picks the skill up on the next session.
 | [`kpi-tree-builder`](skills/data-and-analysis/kpi-tree-builder/SKILL.md) | Breaks a top-line metric into exact additive and multiplicative drivers that reconcile, with sensitivity per leaf and one owner per leaf |
 | [`churn-prediction-model`](skills/data-and-analysis/churn-prediction-model/SKILL.md) | Builds churn models from a precise label and leak-free features, validated out of time and judged by lift at the team's capacity |
 | [`data-contract-writer`](skills/data-and-analysis/data-contract-writer/SKILL.md) | Writes data contracts between producers and consumers with schema, semantics, freshness SLAs, quality checks, and versioned changes |
+| [`llm-eval-design`](skills/data-and-analysis/llm-eval-design/SKILL.md) | Builds an LLM/RAG eval from real traffic, grades retrieval and answers separately, and sizes it to detect real changes |
 
 ### Security & QA
 
@@ -177,6 +199,7 @@ No build step and no registry. Claude picks the skill up on the next session.
 | [`backup-restore-drill`](skills/security-and-qa/backup-restore-drill/SKILL.md) | Runs timed restore drills into an isolated environment, verifies the restored data, and measures actual RPO and RTO against targets |
 | [`cors-policy-review`](skills/security-and-qa/cors-policy-review/SKILL.md) | Reviews CORS for reflected origins, wildcards with credentials, null origins, and loose regexes, and writes an exact allowlist |
 | [`terraform-security-review`](skills/security-and-qa/terraform-security-review/SKILL.md) | Reviews Terraform plans for open security groups, public buckets and databases, missing encryption, secrets in state, and unsafe replaces |
+| [`mobile-release-check`](skills/security-and-qa/mobile-release-check/SKILL.md) | Go/no-go for an iOS or Android release: release-build testing, privacy declarations, old-version compatibility, staged rollout |
 
 ### Business & Communication
 
@@ -292,11 +315,29 @@ behavior more than adding more instructions.
 lines. Frontmatter follows the [Agent Skills specification](https://agentskills.io/specification);
 see [CONTRIBUTING.md](CONTRIBUTING.md#frontmatter-rules) for every allowed field.
 
-Check your work before opening a PR:
+Check your work before opening a PR (CI runs the same commands):
 
 ```bash
-python3 scripts/validate_skills.py
+python3 scripts/validate_skills.py          # frontmatter, sections, evals.json, bundled files
+python3 scripts/check_catalog.py --fix      # README/category indexes, counts, marketplace.json
+python3 scripts/check_overlap.py            # competing descriptions, dangling skill pointers
+python3 -m unittest discover -s tests       # bundled script tests
 ```
+
+### Evals
+
+Each skill's `evals/evals.json` runs against a real model through `claude plugin eval`, once with
+the skill and once without, so the report shows what the skill changes. It also records whether
+the skill fired: a case that fails because the skill never loaded needs a better `description`,
+not more instructions.
+
+```bash
+python3 scripts/build_plugin_evals.py --skill your-skill
+claude plugin eval . --eval-dir evals/<category> --case 'your-skill--*' --runs 3 --allow-tools Bash
+```
+
+These are real model runs and cost tokens (roughly $0.10 per case per arm). The **Skill evals**
+workflow runs a category on demand in GitHub Actions with a spending cap.
 
 <br>
 
@@ -359,16 +400,26 @@ and keep keys in environment variables, never in a committed config. More in
 ```text
 ClaudeCode-Skills/
 ├── skills/
-│   ├── development/            29 skills
-│   ├── data-and-analysis/      26 skills
-│   ├── security-and-qa/        27 skills
+│   ├── development/            33 skills
+│   ├── data-and-analysis/      27 skills
+│   ├── security-and-qa/        28 skills
 │   └── business-and-comms/     26 skills
+├── .claude-plugin/
+│   └── marketplace.json        one plugin per category (generated)
+├── scripts/
+│   ├── validate_skills.py      structure and frontmatter checks
+│   ├── check_catalog.py        indexes, counts, marketplace in sync
+│   ├── check_overlap.py        competing descriptions, dangling pointers
+│   ├── build_marketplace.py    writes .claude-plugin/marketplace.json
+│   └── build_plugin_evals.py   turns evals.json into `claude plugin eval` cases
+├── tests/                      tests for every bundled skill script
 ├── docs/QUALITY.md             the quality bar every skill meets
 ├── templates/SKILL_TEMPLATE.md
-├── scripts/validate_skills.py  runs in CI on every PR
-├── mcp-servers/                MCP config examples
-├── claude-code-plugins/        plugin notes
-└── assets/                     README artwork
+├── mcp-servers/                maintained MCP servers and safe setup
+├── claude-code-plugins/        plugin notes and this repo's marketplace
+├── assets/                     README artwork
+├── CHANGELOG.md
+└── VERSION                     release version used in marketplace.json
 ```
 
 ## Contributing

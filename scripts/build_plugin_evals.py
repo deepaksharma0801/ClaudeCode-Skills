@@ -2,8 +2,11 @@
 """Turn every skill's evals/evals.json into cases that `claude plugin eval` can run.
 
 Each eval becomes evals/<category>/<skill>--<id>/ with:
-    prompt.md              the eval prompt
-    graders/criteria.md    an LLM grader built from expected_output and expectations
+    prompt.md                the eval prompt
+    graders/criteria.md      an LLM grader built from expected_output and expectations
+    graders/skill-fired.md   records whether Claude loaded the skill (reported, not scored),
+                             which separates "the skill didn't trigger" (fix the description)
+                             from "the skill triggered but didn't help" (fix the body)
 
 `claude plugin eval` runs each case with the plugin and, by default, without it (a baseline
 arm), so the report shows whether a skill actually changed Claude's answer.
@@ -38,6 +41,12 @@ allowed_tools: [{tools}]
 ---
 
 {prompt}
+"""
+
+SKILL_FIRED = """---
+type: tool_used
+tool: Skill
+---
 """
 
 GRADER_TEMPLATE = """---
@@ -75,6 +84,7 @@ def build_case(case_dir, ev, skill_path, has_scripts):
         ),
         encoding="utf-8",
     )
+    (case_dir / "graders" / "skill-fired.md").write_text(SKILL_FIRED, encoding="utf-8")
 
 
 def main():
