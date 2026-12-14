@@ -1,6 +1,6 @@
 ---
 name: performance-review-writer
-description: Writes self, peer, and manager performance reviews from evidence, with specific examples, impact, and one or two concrete growth areas. Use when drafting a review, a self-assessment, or peer feedback.
+description: Writes self, peer, and manager reviews from evidence, with specific examples, impact, and concrete growth areas. Use when drafting, strengthening, or editing a review or peer feedback.
 ---
 
 # Detailed Instructions

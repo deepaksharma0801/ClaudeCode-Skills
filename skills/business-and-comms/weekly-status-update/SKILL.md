@@ -1,6 +1,6 @@
 ---
 name: weekly-status-update
-description: Turns git history, notes, or a task list into a short weekly status update for a manager or team. Use when asked for a status update, weekly report, standup summary, or "what did I do this week".
+description: Turns commits, notes, or a task list into a short, outcome-first weekly update for a manager or team. Use for a status update, weekly report, standup summary, or what I did this week.
 ---
 
 # Detailed Instructions

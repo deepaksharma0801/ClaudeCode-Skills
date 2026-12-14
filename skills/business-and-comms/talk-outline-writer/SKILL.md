@@ -1,6 +1,6 @@
 ---
 name: talk-outline-writer
-description: Outlines a talk, demo, or presentation around one message, with a hook, three supporting points, timed sections, and a slide-by-slide plan. Use when preparing a conference talk, tech talk, or demo.
+description: Outlines talks, demos, and presentations around one message, with a hook, three points, timed sections, slides, and a demo fallback. Use when preparing a conference talk, tech talk, or live demo.
 ---
 
 # Detailed Instructions

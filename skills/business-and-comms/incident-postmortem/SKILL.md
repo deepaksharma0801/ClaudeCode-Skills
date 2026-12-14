@@ -1,6 +1,6 @@
 ---
 name: incident-postmortem
-description: Writes a blameless incident postmortem with impact, timeline, root cause, and tracked action items. Use after an outage, incident, or production bug when the user shares notes, logs, or a chat thread.
+description: Writes and reviews blameless postmortems with impact, timeline, root cause, and owned action items. Use after an outage or production bug, from notes, logs, or chat, or to check a postmortem.
 ---
 
 # Detailed Instructions

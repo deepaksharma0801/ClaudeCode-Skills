@@ -1,6 +1,6 @@
 ---
 name: prd-writer
-description: Writes PRDs with the problem and evidence, users, success metrics, prioritized requirements, scope, and open questions, without dictating design. Use when writing a PRD or spec.
+description: Writes and reviews PRDs with the problem and evidence, users, success metrics, prioritized requirements, scope, and open questions. Use when writing a PRD or spec, or checking its priorities.
 ---
 
 # Detailed Instructions
