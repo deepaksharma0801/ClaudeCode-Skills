@@ -103,7 +103,9 @@ failure the skill exists to prevent. Each has `expected_output` and checkable `e
 
 - **Self-contained prompts.** Paste the code, prompt, bill, or log the question is about. A
   prompt that says "our summarizer" sends Claude looking for files that don't exist, and the
-  case measures that instead of the skill.
+  case measures that instead of the skill. `build_plugin_evals.py` also tells Claude (in both
+  arms) that the user can't share their repo, and tells the judge that a concrete, correctly
+  ordered step counts as done, since nothing can be run against pasted code.
 - **Expectations a single reply can meet.** "Re-runs the test set" can't happen without the
   set; "says the set must be re-run" can.
 - **Run them with and without the skill** (`scripts/build_plugin_evals.py`, then

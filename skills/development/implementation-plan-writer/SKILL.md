@@ -50,7 +50,10 @@ of tasks — each with files, the test that proves it, and a commit point.
 5. **Riskiest unknown first.** If something might make the approach fail (a library limit, a slow
    query, an API that may not exist), make task 1 a spike that answers it.
 6. **Thin vertical slice early:** get one path working end to end (even ugly) before broadening.
-   That surfaces integration problems on day 1, not day 5.
+   That surfaces integration problems on day 1, not day 5. When the user asks for the plan by
+   layer ("backend, frontend, tests"), still order the tasks as slices that each cross every
+   layer and ship with their own tests; tag each task with its layer if that helps them, and say
+   in one line why layers last is riskier.
 7. **Each task:** ≤ ~half a day, one reviewable commit or PR, the system still builds and passes
    tests after it. Expand-then-contract for anything breaking (add new → migrate callers → remove
    old).

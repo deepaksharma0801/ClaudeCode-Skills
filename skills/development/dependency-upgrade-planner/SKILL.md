@@ -44,7 +44,9 @@ codemods, and upgrades in steps that can each be tested and reverted.
 5. **Upgrade in steps:** one major version per commit or PR (e.g. 3 → 4, test, then 4 → 5) — or LTS to
    LTS where the project documents that path (Django 3.2 → 4.2) — updating
    companion packages together. Regenerate the lockfile with the package manager, never by hand.
-6. **Verify each step:** full test suite, type check, build, and a smoke test of key flows. Watch
+6. **Verify each step:** full test suite, type check, build, and a smoke test of key flows. Name
+   the check in every step of the written plan (e.g. "full `pytest` suite on 3.12 in CI"); don't
+   leave it implied. Watch
    for runtime-only breakage the tests miss (config keys renamed, default behavior changes).
 7. **Plan the rollout:** staging first, monitor errors, and keep the previous version deployable.
 8. **Report** the plan or result: versions crossed, breaking changes that applied and how they were

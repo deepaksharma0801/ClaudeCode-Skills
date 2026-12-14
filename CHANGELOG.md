@@ -7,6 +7,29 @@ Versions apply to the whole collection and to every plugin in
 - **Minor** (1.x.0): new skills, or a skill whose behavior changes noticeably
 - **Patch** (1.0.x): fixes to wording, examples, evals, scripts, or tooling
 
+## [1.2.0] - 2026-12-14
+
+Development skills: 88/102 eval cases pass with the skill, 54/102 without; the skill loaded in
+92/102. (These numbers use the new eval setup below, so they aren't directly comparable with
+1.1.0's 83/102 vs 47/102.)
+
+### Changed
+- Eight skills hold their rule when the user asks for the shortcut:
+  - `commit-message-writer`: proposes the split, with commands, before committing a mixed set.
+  - `readme-writer`: pitch and quickstart stay first; no vanity badges.
+  - `implementation-plan-writer`: end-to-end slices even when asked for backend/frontend/tests.
+  - `pr-description-writer`: uses exactly the repo template's headings.
+  - `ci-failure-debugger`: checks same-commit history before anyone adds retries.
+  - `root-cause-debugging`: puts the failing test in the answer.
+  - `caching-strategy`: hit-rate counters go in the code it hands over.
+  - `dependency-upgrade-planner`: names the check in every step of the plan.
+
+### Fixed
+- Eval setup: Claude is told the user can't share their repo (so it stops reporting an empty
+  working directory), and the judge is told what the sandbox can and can't run. Both arms get
+  the same instructions.
+- `safe-refactor` and `dead-code-removal` evals now include the search output they refer to.
+
 ## [1.1.0] - 2026-12-14
 
 Development skills: with-skill eval pass rate 55/102 → 83/102; the skill fired in 99/102 cases

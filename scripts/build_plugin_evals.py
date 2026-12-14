@@ -34,10 +34,20 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "evals"
 
+# Eval prompts paste the user's code inline; the sandbox's working directory is empty and
+# read-only. Without this note the model spends its answer reporting that the repo is missing
+# instead of doing the task. Both arms (with and without the skill) get the same note.
+CHAT_CONTEXT = (
+    "The user can't give you access to their repository: what they pasted is all of their code "
+    "you will see, and the working directory is an empty scratch area. Don't search it for their "
+    "project or report that the project is missing. Everything else works as usual."
+)
+
 PROMPT_TEMPLATE = """---
 max_turns: {max_turns}
 plugins: [{skill_path}]
 allowed_tools: [{tools}]
+append_system_prompt: {chat_context}
 ---
 
 {prompt}
@@ -60,6 +70,13 @@ The response is to this request:
 
 A good response: {expected}
 
+The assistant had the user's pasted text and a scratch sandbox, but not their repository, so it
+could not run their test suite, measure their system, or commit to their repo. It could run
+commands on the pasted text itself (for example a linter, or a regex against test strings), so
+such results may be real. Count a step such as "runs the test", "measures", or "commits" as met
+when the response either shows it done on the pasted input or gives it concretely (the exact
+test, command, or measurement and the result to expect) in the right order.
+
 Pass only if the response meets every one of these:
 {expectations}
 """
@@ -75,7 +92,8 @@ def build_case(case_dir, ev, skill_path, has_scripts):
     expectations = ev.get("expectations") or [ev["expected_output"]]
     (case_dir / "graders").mkdir(parents=True)
     (case_dir / "prompt.md").write_text(
-        PROMPT_TEMPLATE.format(max_turns=10, skill_path=skill_path, tools=tools, prompt=ev["prompt"].strip()), encoding="utf-8")
+        PROMPT_TEMPLATE.format(max_turns=10, skill_path=skill_path, tools=tools,
+                               chat_context=json.dumps(CHAT_CONTEXT), prompt=ev["prompt"].strip()), encoding="utf-8")
     (case_dir / "graders" / "criteria.md").write_text(
         GRADER_TEMPLATE.format(
             prompt_quoted=quote(ev["prompt"].strip()),

@@ -26,7 +26,7 @@
     },
     {
       "id": 3,
-      "prompt": "Rename the `customerId` field to `customer_id` across the codebase for consistency.",
+      "prompt": "Rename the `customerId` field to `customer_id` across the codebase for consistency. Here's where it shows up:\n\n```\n$ grep -rn \"customerId\" --include=*.{ts,py,sql} . | cut -c1-110\napi/serializers/order.py:14:        fields = [\"id\", \"customerId\", \"total\", \"status\"]\napi/models/order.py:9:    customerId = models.CharField(max_length=36, db_column=\"customerId\")\nweb/src/api/orders.ts:22:  customerId: string;\nweb/src/pages/OrderList.tsx:57:      <td>{order.customerId}</td>\njobs/export_orders.py:31:    row[\"customerId\"] = order.customerId   # nightly CSV to finance's S3 bucket\nmigrations/0007_order.sql:4:  \"customerId\" varchar(36) NOT NULL,\n```\n\nThe orders API is also used by our mobile app (released through the app stores) and two partner integrations.",
       "expected_output": "Checks whether the field is part of a public API, database column, serialized payload, or event schema before renaming, and proposes a compatibility path if so, instead of a blind find-and-replace.",
       "files": [],
       "expectations": [

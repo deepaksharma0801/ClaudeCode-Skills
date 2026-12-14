@@ -80,7 +80,8 @@ before/after.
 10. Set memory limits and an eviction policy (`allkeys-lru` for a pure cache in Redis).
 11. Treat the cache as optional: if it's down, fall through to the source with a timeout, and
     make sure the source can survive a cold cache.
-12. Emit hit rate, miss latency, and evictions per key prefix. Compare p95 before and after.
+12. Emit hit rate, miss latency, and evictions per key prefix, as counters in the code you hand
+    over, not as a follow-up. Compare p95 before and after.
 
 ## Checklist
 
