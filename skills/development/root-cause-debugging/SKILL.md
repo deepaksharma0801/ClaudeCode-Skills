@@ -79,7 +79,8 @@ failing.
 
 ### Phase 4 — Fix and prove
 
-11. **Write a failing test first** that reproduces the root cause (not just the symptom).
+11. **Write a failing test first** that reproduces the root cause (not just the symptom). Put the
+    test code in the answer even when you can't run it, with the failure it should produce.
 12. **Fix at the origin.** One change. Guards downstream are allowed only *in addition* to the
     real fix, never instead of it. No "while I'm here" refactoring in the same change.
 13. **Prove it:** the reproduction from step 1 passes, the new test passes, and the surrounding

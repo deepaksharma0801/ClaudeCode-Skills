@@ -54,7 +54,12 @@ verifies the quickstart commands before handing it over.
    the code or `.env.example`. Never print real secret values.
 8. **Development:** how to run tests, lint, and the app locally, from the CI config.
 9. **License** and where to get help (issues, discussions). Add badges only if they're accurate
-   (CI status, version, license) and keep them to one line.
+   (CI status, version, license) and keep them to one line. No vanity badges (maintainer count,
+   "since 2019", "written in X").
+
+Even when asked to lead with badges or a long history, the name, one-line pitch, and quickstart
+stay first: they're what a visitor reads before deciding to stay. Put history in a short section
+near the end (or the CHANGELOG), and say why in one line.
 
 ### 3. Verify
 

@@ -52,7 +52,9 @@ that explains the reason.
 5. **One commit = one reason to change.** If the diff contains unrelated changes (a bug fix plus a
    dependency bump plus formatting), propose a split with exact commands:
    `git restore --staged <path>` to unstage files, `git add -p <file>` to stage hunks.
-   Mixed commits are hard to review, revert, and bisect.
+   Mixed commits are hard to review, revert, and bisect. Do this *before* committing, even when
+   the user said "just commit it all as X": show the split, the commands, and a subject for each
+   commit, then commit as asked only if they still want one commit after seeing it.
 
 ### 4. Write the message (this shape)
 

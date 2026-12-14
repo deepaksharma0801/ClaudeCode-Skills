@@ -38,7 +38,9 @@ summary, changes, risk, testing, and links.
    - `git diff --stat <base>...HEAD` — size and spread
    - `git diff <base>...HEAD` — the actual changes (read it; don't summarize from file names)
 3. **Check for a PR template** (`.github/pull_request_template.md`, `.github/PULL_REQUEST_TEMPLATE/`).
-   If one exists, fill its sections instead of the default shape.
+   If one exists, fill its sections instead of the default shape: exactly its headings, in its
+   order, with no headings added. Put risk, reviewer focus, and testing inside the closest
+   template section (usually Approach and Checklist).
 4. **Find linked issues** in commit messages and the branch name (`fix/412-webhook-retries` → #412).
 
 ### 2. Judge the size

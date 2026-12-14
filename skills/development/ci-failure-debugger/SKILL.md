@@ -55,7 +55,11 @@ off to a deeper investigation.
 5. **Reproduce locally** with the same command and versions. Use the CI container image
    (`docker run` with the job's image) or `act` for GitHub Actions when the environment matters.
 6. **Fix and verify:** make the smallest change, push, and confirm the job passes. For flaky
-   failures, show it failing and passing on the same commit before calling it flaky.
+   failures, show it failing and passing on the same commit before calling it flaky. When told
+   a job "fails randomly", start there: list recent runs with their commit
+   (`gh run list --workflow <file> --json headSha,conclusion,createdAt`), check whether one SHA
+   both passed and failed, and read the first error in each failing log. Don't add automatic
+   retries; they hide the cause and keep the flake.
 7. **Report** the first error (quoted, trimmed), the category, the root cause, and the fix.
 
 ## Checklist

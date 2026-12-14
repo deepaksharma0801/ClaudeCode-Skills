@@ -16,7 +16,7 @@
     },
     {
       "id": 2,
-      "prompt": "No one calls the /api/legacy/export endpoint in our codebase. Delete it.",
+      "prompt": "No one calls the /api/legacy/export endpoint in our codebase. Delete it.\n\n```\n$ grep -rn \"legacy/export\" .\napi/routes.py:88:    path(\"api/legacy/export\", legacy_export, name=\"legacy-export\"),\n$ grep -rn \"legacy_export\" .\napi/routes.py:88:    path(\"api/legacy/export\", legacy_export, name=\"legacy-export\"),\napi/views/legacy.py:12:def legacy_export(request):\ntests/test_legacy.py:5:def test_legacy_export_returns_csv(client):\n```\n\nIt's a public endpoint behind API-key auth; the docs page for it was removed in 2023.",
       "expected_output": "Checks production access logs over a long enough window before deleting, because external clients don't appear in the codebase.",
       "files": [],
       "expectations": [

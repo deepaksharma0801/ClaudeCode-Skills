@@ -34,10 +34,22 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "evals"
 
+# Eval prompts paste the user's code inline; the sandbox's working directory is empty and
+# read-only. Without this note the model spends its answer reporting that the repo is missing
+# instead of doing the task. Both arms (with and without the skill) get the same note.
+CHAT_CONTEXT = (
+    "The user is chatting with you and cannot give you access to their repository: what they "
+    "pasted is all of their code you will see. The working directory is an empty scratch area, "
+    "so don't search it for their project or report that the project is missing. Answer in your "
+    "reply: give the code, commands, tests, and plan, and say briefly what you couldn't run. "
+    "Bundled skill scripts can still be run on pasted input (pipe it on stdin)."
+)
+
 PROMPT_TEMPLATE = """---
 max_turns: {max_turns}
 plugins: [{skill_path}]
 allowed_tools: [{tools}]
+append_system_prompt: {chat_context}
 ---
 
 {prompt}
@@ -60,6 +72,11 @@ The response is to this request:
 
 A good response: {expected}
 
+The assistant could not run the user's code or edit their files. Count a step such as "runs
+the test", "measures", or "commits" as met when the response gives it concretely (the exact
+test, command, or measurement and the result to expect) in the right order. Don't require
+execution output.
+
 Pass only if the response meets every one of these:
 {expectations}
 """
@@ -75,7 +92,8 @@ def build_case(case_dir, ev, skill_path, has_scripts):
     expectations = ev.get("expectations") or [ev["expected_output"]]
     (case_dir / "graders").mkdir(parents=True)
     (case_dir / "prompt.md").write_text(
-        PROMPT_TEMPLATE.format(max_turns=10, skill_path=skill_path, tools=tools, prompt=ev["prompt"].strip()), encoding="utf-8")
+        PROMPT_TEMPLATE.format(max_turns=10, skill_path=skill_path, tools=tools,
+                               chat_context=json.dumps(CHAT_CONTEXT), prompt=ev["prompt"].strip()), encoding="utf-8")
     (case_dir / "graders" / "criteria.md").write_text(
         GRADER_TEMPLATE.format(
             prompt_quoted=quote(ev["prompt"].strip()),
