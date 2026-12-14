@@ -27,6 +27,10 @@ A **skill** is a folder with a `SKILL.md` file: a focused procedure Claude loads
 request needs it. Ask Claude to *"find out why signups dropped"* or *"review this Kubernetes
 manifest"*, and the matching skill gives it a tested way of working instead of a guess.
 
+<p align="center">
+  <img src="assets/demo.gif" alt="Same prompt, same model: without the skill Claude hands over overflow-x: hidden (0/3 judges pass); with css-layout-debugging it finds the element that's too wide (3/3 pass)" width="100%">
+</p>
+
 **Measured, not guessed.** Every skill ships with evals that run Claude on the same prompts with
 and without the skill. On the 102 development cases (1 run each, 3-judge vote):
 
