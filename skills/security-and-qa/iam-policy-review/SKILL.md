@@ -1,6 +1,6 @@
 ---
 name: iam-policy-review
-description: Reviews AWS IAM policies for wildcards, privilege escalation, public principals, and missing conditions, then rewrites them least-privilege. Use for IAM JSON, Terraform, or CDK policies.
+description: Reviews AWS IAM policies for wildcards, privilege escalation, public principals, and missing conditions, then rewrites them least-privilege. Use for IAM JSON, Terraform, CDK, or AccessDenied fixes.
 compatibility: Bundled script requires Python 3.8+ (standard library only). AWS IAM policy JSON.
 ---
 

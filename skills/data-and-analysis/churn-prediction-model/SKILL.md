@@ -1,6 +1,6 @@
 ---
 name: churn-prediction-model
-description: Builds a churn prediction model with a clear churn definition, leak-free features, time-based validation, and lift by decile tied to a retention action. Use when predicting which customers will leave.
+description: Builds churn models with a precise label, leak-free features, out-of-time validation, and lift tied to a retention action. Use when predicting churn or judging whether a churn model works.
 ---
 
 # Detailed Instructions

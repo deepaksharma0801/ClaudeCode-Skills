@@ -1,6 +1,6 @@
 ---
 name: security-headers-check
-description: Grades a website's HTTP security headers and cookies (CSP, HSTS, framing, CORS, cookie flags) and writes the server config to fix them. Use when hardening, launching, or pen-test prepping any web app.
+description: Grades HTTP security headers and cookies (CSP, HSTS, framing, CORS, cookie flags) and writes the config to fix them. Use when hardening or launching a web app, or when a CSP breaks a page.
 compatibility: Bundled script requires Python 3.8+ (standard library only). Live mode needs network access to the target.
 ---
 

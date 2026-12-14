@@ -1,6 +1,6 @@
 ---
 name: backup-restore-drill
-description: Plans and runs a timed backup restore drill that proves recovery within RPO and RTO, verifies the restored data, and records gaps. Use when checking backups or disaster recovery.
+description: Runs timed restore drills that prove recovery within RPO and RTO and verify the restored data. Use when checking backups or disaster recovery, or whether successful backup jobs prove anything.
 ---
 
 # Detailed Instructions

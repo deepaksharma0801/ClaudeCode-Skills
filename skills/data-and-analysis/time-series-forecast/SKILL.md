@@ -1,6 +1,6 @@
 ---
 name: time-series-forecast
-description: Builds simple, honest forecasts with seasonal baselines, backtests against naive methods, and prediction intervals. Use when asked to forecast demand, revenue, traffic, tickets, or capacity.
+description: Builds honest forecasts with seasonal baselines, backtests against naive methods, and prediction intervals. Use when asked to forecast revenue, demand, traffic, or capacity, even as a single number.
 ---
 
 # Detailed Instructions

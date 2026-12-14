@@ -1,6 +1,6 @@
 ---
 name: kubernetes-manifest-review
-description: Reviews Kubernetes manifests and Helm charts for security context, resource limits, probes, secrets handling, RBAC, and network policy. Use when reviewing k8s YAML, Helm values, or a deployment PR.
+description: Reviews Kubernetes manifests and Helm charts for security context, limits, probes, secrets, RBAC, and network policy. Use for any k8s YAML, Deployment, probe, or service account permission question.
 compatibility: Uses kubectl and optionally kube-linter, kubeconform, or Trivy if installed.
 ---
 

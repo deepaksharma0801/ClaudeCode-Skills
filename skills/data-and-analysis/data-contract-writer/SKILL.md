@@ -1,6 +1,6 @@
 ---
 name: data-contract-writer
-description: Writes a data contract between a producing team and its consumers covering schema, semantics, freshness, quality checks, ownership, and how changes are made. Use when pipelines keep breaking upstream.
+description: Writes data contracts between producers and consumers covering schema, semantics, freshness, quality checks, ownership, and changes. Use when pipelines break upstream or a schema seems like enough.
 ---
 
 # Detailed Instructions

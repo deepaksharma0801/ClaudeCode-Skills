@@ -1,6 +1,6 @@
 ---
 name: data-dictionary-writer
-description: Writes a data dictionary from the real schema and data, covering grain, keys, column meanings, units, allowed values, null meaning, and quirks. Use when documenting a table or dataset.
+description: Writes data dictionaries and dbt column docs from the real schema and data (grain, keys, meanings, units, allowed values, nulls). Use when documenting a table or filling in column descriptions.
 ---
 
 # Detailed Instructions

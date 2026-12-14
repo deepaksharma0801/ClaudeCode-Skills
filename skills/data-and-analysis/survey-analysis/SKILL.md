@@ -1,6 +1,6 @@
 ---
 name: survey-analysis
-description: Analyzes survey results with response rates, margins of error, Likert distributions, segment comparisons, and coded open-ended answers. Use for customer, employee, NPS, or user research surveys.
+description: Analyzes surveys with response rates, margins of error, Likert distributions, segment comparisons, and coded open-ended answers. Use for NPS, cancellation, customer, employee, or research surveys.
 ---
 
 # Detailed Instructions

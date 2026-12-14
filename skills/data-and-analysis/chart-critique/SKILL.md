@@ -1,6 +1,6 @@
 ---
 name: chart-critique
-description: Critiques a chart or dashboard for misleading scales, wrong chart types, clutter, and unclear takeaways, then proposes a redesign. Use when a user shares a chart, plot code, or dashboard for feedback.
+description: Critiques charts and plot code for misleading axes, wrong chart types, partial periods, and unclear takeaways. Use when asked to review, fix, or prettify a chart, or what a chart means.
 ---
 
 # Detailed Instructions

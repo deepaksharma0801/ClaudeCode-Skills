@@ -1,6 +1,6 @@
 ---
 name: data-backfill-planner
-description: Plans and runs a data backfill or reprocessing job that is idempotent, batched, resumable, and checked against counts. Use when rebuilding a table, fixing bad historical data, or filling a new column.
+description: Plans backfills and bulk updates that are idempotent, batched, resumable, and reconciled. Use for rewriting historical rows, filling a column, mass UPDATEs, or before saying a backfill fixed the data.
 ---
 
 # Detailed Instructions

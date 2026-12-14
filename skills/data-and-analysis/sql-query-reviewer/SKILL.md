@@ -1,6 +1,6 @@
 ---
 name: sql-query-reviewer
-description: Reviews a SQL query for wrong results (join fan-out, NULL traps, filters, dates) and slowness, then returns a corrected query. Use when SQL numbers look off, or to check or speed up a query.
+description: Reviews SQL for wrong results (join fan-out, NULL traps such as NOT IN, filters, dates) and slowness, then returns a corrected query. Use when SQL returns wrong numbers, zero rows, or runs slow.
 ---
 
 # Detailed Instructions

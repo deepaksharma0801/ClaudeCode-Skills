@@ -1,6 +1,6 @@
 ---
 name: sql-from-question
-description: Writes correct SQL from a plain-English question by checking schema, grain, and join keys first, then validating the result. Use when asked to pull numbers or answer a data question.
+description: Writes correct SQL from a plain-English question by confirming grain and join keys first, then checking the result. Use when asked for a number from data, like how many customers were active.
 ---
 
 # Detailed Instructions

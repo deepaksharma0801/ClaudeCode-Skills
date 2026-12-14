@@ -1,6 +1,6 @@
 ---
 name: flaky-test-investigator
-description: Finds why a test passes sometimes and fails other times by reproducing the flake and classifying its cause. Use when a test fails intermittently in CI, or passes locally but fails in CI.
+description: Finds why a test passes sometimes and fails other times by reproducing and classifying the flake. Use when a test fails intermittently, passes locally but not in CI, or someone wants to add a sleep.
 ---
 
 # Detailed Instructions

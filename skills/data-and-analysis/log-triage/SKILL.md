@@ -1,6 +1,6 @@
 ---
 name: log-triage
-description: Triages application or server logs by grouping lines into patterns, ranking them by count and onset, and pointing to the likely cause. Use when a user shares logs or asks why something is failing.
+description: Triages application or server logs by grouping lines into patterns, ranking by count and onset, and finding the likely cause. Use whenever a user shares logs or wants log lines pulled out to share.
 compatibility: Bundled script requires Python 3.8+ (standard library only).
 ---
 

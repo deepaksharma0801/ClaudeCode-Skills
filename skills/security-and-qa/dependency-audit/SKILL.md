@@ -1,6 +1,6 @@
 ---
 name: dependency-audit
-description: Audits a project's dependencies for known vulnerabilities, stale or unpinned versions, and risky licenses. Use when asked to audit, upgrade, or assess the security of a project's dependencies.
+description: Audits dependencies for known vulnerabilities, stale or unpinned versions, and risky licenses. Use to audit or upgrade dependencies, or to check whether a published CVE affects a project.
 ---
 
 # Detailed Instructions

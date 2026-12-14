@@ -1,6 +1,6 @@
 ---
 name: privacy-data-review
-description: Reviews code or a design for how personal data is collected, logged, stored, shared, and deleted. Use when a change touches user data, analytics, logging, third-party SDKs, or data exports.
+description: Reviews code or designs for how personal data is collected, logged, stored, shared, and deleted. Use when a change touches user data, emails in URLs, analytics, logs, third-party SDKs, or exports.
 ---
 
 # Detailed Instructions

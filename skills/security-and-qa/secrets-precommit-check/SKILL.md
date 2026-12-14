@@ -1,6 +1,6 @@
 ---
 name: secrets-precommit-check
-description: Scans staged changes or unpushed commits for API keys, tokens, passwords, private keys, and .env files before they leave the machine. Use before any commit or push, especially to public repos.
+description: Scans staged changes or unpushed commits for keys, tokens, passwords, private keys, and .env files. Use before a commit or push, and when a scanner flags a secret or a false positive.
 compatibility: Bundled scanner requires Python 3.8+ (standard library only) and git. Uses gitleaks too if installed.
 ---
 

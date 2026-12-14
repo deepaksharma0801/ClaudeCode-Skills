@@ -1,6 +1,6 @@
 ---
 name: threat-model-lite
-description: Produces a one-page STRIDE threat model with ranked risks and concrete mitigations. Use when designing or reviewing a feature that handles auth, user data, payments, or uploads.
+description: Produces a one-page STRIDE threat model with ranked risks and concrete mitigations for a specific system. Use for features handling auth, user data, payments, or uploads, or for generic threat lists.
 ---
 
 # Detailed Instructions

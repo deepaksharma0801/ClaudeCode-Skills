@@ -1,6 +1,6 @@
 ---
 name: experiment-design
-description: Designs an A/B test before launch with a hypothesis, one primary metric, guardrails, sample size, duration, and a decision rule. Use when planning a test or asking how long to run one.
+description: Designs A/B tests before launch with a hypothesis, one primary metric, guardrails, sample size, fixed duration, and a decision rule. Use when planning a test, its length, or when to stop it.
 ---
 
 # Detailed Instructions

@@ -1,6 +1,6 @@
 ---
 name: dbt-model-review
-description: Reviews dbt models for grain, join fan-out, incremental logic, tests, naming, and documentation before merge. Use when reviewing a dbt PR or writing a new staging, intermediate, or mart model.
+description: Reviews dbt models for grain, join fan-out, incremental logic, layering, and tests. Use for dbt PRs and new models, duplicate rows in a model, or deciding which layer a calculation belongs in.
 compatibility: Assumes dbt Core or dbt Cloud 1.5+. Commands use the dbt CLI.
 ---
 
