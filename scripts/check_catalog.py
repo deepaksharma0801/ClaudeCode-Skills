@@ -2,9 +2,11 @@
 """Check that every index of skills agrees with the skill folders.
 
 Checks:
-  - README.md links every skill exactly once, under its own category's heading
   - each skills/<category>/README.md lists every skill in that category, and nothing else
-  - skill counts in README.md (badge, card alt text, layout tree) and in assets/ SVGs
+    (these are the full catalogs)
+  - every skill README.md links to (its highlights) exists
+  - skill counts in README.md (badge, card alt text, category links), the layout tree in
+    docs/WRITING_SKILLS.md, and assets/ SVGs
   - .claude-plugin/marketplace.json is up to date (scripts/build_marketplace.py)
 
 Usage:
@@ -22,6 +24,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 README = ROOT / "README.md"
+GUIDE = ROOT / "docs" / "WRITING_SKILLS.md"
 
 # category folder -> (README heading, card alt-text label)
 CATEGORIES = {
@@ -39,37 +42,11 @@ def skills_by_category():
     }
 
 
-def readme_sections(text):
-    """Map '### Heading' -> the text until the next ### or ## heading."""
-    sections = {}
-    for match in re.finditer(r"^### (.+)$", text, re.MULTILINE):
-        rest = text[match.end():]
-        end = re.search(r"^##+ ", rest, re.MULTILINE)
-        sections[match.group(1).strip()] = rest[: end.start() if end else len(rest)]
-    return sections
-
-
 def check_listings(skills):
     errors = []
+    # README.md shows highlights, not every skill: each link must point at a real skill.
     text = README.read_text(encoding="utf-8")
-    sections = readme_sections(text)
-    linked = re.findall(r"\(skills/([\w-]+)/([\w-]+)/SKILL\.md\)", text)
-    for cat, names in skills.items():
-        heading = CATEGORIES[cat][0]
-        section = sections.get(heading)
-        if section is None:
-            errors.append(f"README.md: missing '### {heading}' section")
-            continue
-        in_section = re.findall(rf"\(skills/{cat}/([\w-]+)/SKILL\.md\)", section)
-        for name in names:
-            count = sum(1 for c, n in linked if (c, n) == (cat, name))
-            if count == 0:
-                errors.append(f"README.md: {cat}/{name} is not listed")
-            elif count > 1:
-                errors.append(f"README.md: {cat}/{name} is listed {count} times")
-            elif name not in in_section:
-                errors.append(f"README.md: {cat}/{name} is listed outside '### {heading}'")
-    for cat, name in linked:
+    for cat, name in re.findall(r"\(skills/([\w-]+)/([\w-]+)/SKILL\.md\)", text):
         if cat not in skills or name not in skills[cat]:
             errors.append(f"README.md: links skills/{cat}/{name}, which does not exist")
 
@@ -105,7 +82,8 @@ def count_rules(skills):
         card = ROOT / "assets" / "cards" / f"{cat}.svg"
         rules += [
             (README, rf'alt="{re.escape(label)}: (\d+) skills"', n),
-            (README, rf"{re.escape(cat)}/ +(\d+) skills", n),
+            (GUIDE, rf"{re.escape(cat)}/ +(\d+) skills", n),
+            (README, rf"\(skills/{re.escape(cat)}/README\.md\) \((\d+)\)", n),
             (card, r'aria-label="[^"]*: (\d+) skills"', n),
             (card, r'text-anchor="end">(\d+)</text>', n),
         ]
