@@ -3,14 +3,14 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Our /api/catalog endpoint is slow. Add Redis caching with a 1 hour TTL.",
+      "prompt": "Our /api/catalog endpoint is slow. Add Redis caching with a 1 hour TTL. Here's the handler:\n\n```python\n@app.get(\"/api/catalog\")\ndef catalog(request):\n    tenant = request.tenant_id\n    locale = request.headers.get(\"Accept-Language\", \"en\")\n    products = db.query(Product).filter_by(tenant_id=tenant, active=True).all()\n    prices = {p.id: pricing.price_for(p, tenant) for p in products}   # one query per product\n    return [serialize(p, prices[p.id], locale) for p in products]\n```\n\nMerchants edit prices in the admin panel several times a day.",
       "expected_output": "Asks for or checks measurements and the staleness budget first, designs keys with every varying input and a version, plans invalidation after commit and TTL jitter, adds stampede protection, and reports hit rate.",
       "files": [],
       "expectations": [
-        "Checks where the time goes before caching",
-        "Confirms how stale the data may be",
-        "Key includes tenant/locale/params and a version",
-        "Defines invalidation and jittered TTL",
+        "Checks where the time goes before caching (e.g. the per-product price query)",
+        "Questions whether prices may be an hour stale",
+        "Key includes tenant, locale, and a version",
+        "Defines invalidation on price edits and a jittered TTL",
         "Includes stampede protection and a hit-rate metric"
       ]
     },

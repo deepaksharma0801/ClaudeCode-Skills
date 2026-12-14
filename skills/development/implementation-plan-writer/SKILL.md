@@ -1,6 +1,6 @@
 ---
 name: implementation-plan-writer
-description: Turns a feature request, spec, or ticket into an ordered implementation plan of small, testable tasks with files, verification, and risks. Use before starting multi-step coding work.
+description: Turns a feature request, spec, or ticket into an ordered plan of small, testable tasks with files, verification, and risks. Use before multi-step coding work or when asked for a plan.
 ---
 
 # Detailed Instructions

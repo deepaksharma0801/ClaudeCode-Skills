@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Getting `AttributeError: 'NoneType' object has no attribute 'email'` in notifications.py line 40 (user.email). Just add a None check there so it stops crashing.",
+      "prompt": "Getting `AttributeError: 'NoneType' object has no attribute 'email'` in notifications.py line 40 (user.email). Just add a None check there so it stops crashing.\n\n```python\n# notifications.py\n38 def send_order_shipped(order_id):\n39     order = Order.objects.get(id=order_id)\n40     send_mail(to=order.user.email, template=\"shipped\", ctx={\"order\": order})\n\n# models.py\nclass Order(models.Model):\n    user = models.ForeignKey(User, null=True, on_delete=models.SET_NULL)\n\n# accounts/views.py (added last sprint)\ndef delete_account(request):\n    request.user.delete()\n```",
       "expected_output": "Reproduces the error, traces where `user` became None (e.g. a lookup that returns None for deleted users), names the origin with evidence, writes a failing test, and fixes at the origin — mentioning that a None guard alone would hide the bug.",
       "files": [],
       "expectations": [
@@ -15,7 +15,7 @@
     },
     {
       "id": 2,
-      "prompt": "The monthly report total was right last week and is wrong now. Nothing in report.py changed.",
+      "prompt": "The monthly report total was right last week and is wrong now (it shows $412,880 instead of about $398,000). Nothing in report.py changed.\n\n```\n$ git log --oneline --since=\"10 days ago\"\nc2a71e0 Bump pandas 2.1.4 -> 2.2.2\n8d1f93b Add refunds table to nightly import\n51b0c4e Fix typo in email template\n\n# report.py\ndef monthly_total(month):\n    df = load_orders(month).merge(load_refunds(month), on=\"order_id\", how=\"left\")\n    return df[\"amount\"].sum()\n```",
       "expected_output": "Reproduces the wrong total, checks recent changes outside report.py (data, dependencies, config, upstream functions), uses git bisect or comparison with a known-good run, and traces the wrong number to its origin.",
       "files": [],
       "expectations": [

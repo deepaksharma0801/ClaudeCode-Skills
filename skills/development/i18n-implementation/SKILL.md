@@ -1,6 +1,6 @@
 ---
 name: i18n-implementation
-description: Internationalizes an app with message keys, ICU plurals, locale-aware dates, numbers, and currency, RTL support, and checks for hard-coded strings. Use when adding languages or localizing UI.
+description: Internationalizes an app with message keys, ICU plurals, locale-aware formatting, and RTL support. Use when adding languages, localizing UI, or deciding how to split strings for translation.
 ---
 
 # Detailed Instructions

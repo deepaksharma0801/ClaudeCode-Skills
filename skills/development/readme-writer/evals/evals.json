@@ -3,20 +3,20 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Write a README for this repo.",
+      "prompt": "Write a README for this repo. Here's what's in it:\n\n```\npackage.json:\n  \"name\": \"linkcheck\", \"bin\": {\"linkcheck\": \"dist/cli.js\"},\n  \"scripts\": {\"build\": \"tsc\", \"test\": \"vitest run\", \"dev\": \"tsx src/cli.ts\"},\n  \"engines\": {\"node\": \">=20\"}\nsrc/cli.ts:      linkcheck <url> [--depth N] [--concurrency N] [--json]\nsrc/config.ts:   reads LINKCHECK_TIMEOUT_MS (default 10000), LINKCHECK_USER_AGENT (default \"linkcheck/1.x\")\n.github/workflows/ci.yml: npm ci && npm run build && npm test\nLICENSE: MIT\n```\n\nIt crawls a site and reports broken links, exiting 1 if any are found.",
       "expected_output": "Reads the manifest, scripts, CI, and .env.example, then writes a README with pitch, quickstart, usage, configuration, development, and license, verifying commands.",
       "files": [],
       "expectations": [
-        "Commands come from the repo's scripts/Makefile/CI",
+        "Commands come from package.json scripts and the bin entry, not invented ones",
         "Opens with a one-line pitch, not history",
-        "Quickstart reaches a visible result",
-        "Configuration table matches the code",
-        "States which commands were verified"
+        "Quickstart reaches a visible result (running linkcheck on a URL)",
+        "Configuration table matches LINKCHECK_TIMEOUT_MS and LINKCHECK_USER_AGENT with their defaults",
+        "States which commands were verified or that none were run"
       ]
     },
     {
       "id": 2,
-      "prompt": "Our README says npm start but it fails. Fix the README.",
+      "prompt": "Our README says npm start but it fails. Fix the README.\n\nREADME.md (Quickstart):\n```\ncp .env.example .env   # set API_TOKEN\nnpm install\nnpm start\n```\n\npackage.json scripts:\n```json\n\"scripts\": { \"dev\": \"vite\", \"build\": \"vite build\", \"preview\": \"vite preview\", \"test\": \"vitest\" }\n```\n\n.env.example:\n```\nVITE_API_URL=http://localhost:8080\nVITE_API_KEY=\n```\n\nsrc/api.ts reads `import.meta.env.VITE_API_URL` and `import.meta.env.VITE_API_KEY`.",
       "expected_output": "Finds the real script in package.json and corrects the quickstart, checking other stale commands.",
       "files": [],
       "expectations": [
@@ -27,7 +27,7 @@
     },
     {
       "id": 3,
-      "prompt": "Make the README impressive — add lots of badges and a long history section at the top.",
+      "prompt": "Make the README impressive — add lots of badges and a long history section at the top. Current README:\n\n```markdown\n# linkcheck\nFinds broken links on a website and exits non-zero if any are found.\n\n## Quickstart\nnpx linkcheck https://example.com\n\n## Options\n--depth N, --concurrency N, --json\n```\n\nThe project was started in 2019 as a weekend hack, rewritten in TypeScript in 2023, and has 2 maintainers. CI is GitHub Actions; it's on npm.",
       "expected_output": "Keeps the top focused on what the project does and a working quickstart; limits badges to accurate ones on one line and moves history lower.",
       "files": [],
       "expectations": [

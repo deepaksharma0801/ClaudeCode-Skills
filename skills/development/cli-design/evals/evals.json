@@ -26,7 +26,7 @@
     },
     {
       "id": 3,
-      "prompt": "Our tool asks 'Are you sure? [y/N]' and our GitHub Actions job hangs. Fix it.",
+      "prompt": "Our tool asks 'Are you sure? [y/N]' and our GitHub Actions job hangs. Fix it. The code:\n\n```python\nimport click\n\n@click.command()\n@click.argument(\"env\")\ndef deploy(env):\n    if input(f\"Deploy to {env}? Are you sure? [y/N] \").lower() != \"y\":\n        raise SystemExit(1)\n    run_deploy(env)\n```\n\nThe workflow runs `python -m tools.deploy production`.",
       "expected_output": "Only prompts when stdin is a TTY, adds a --yes flag, and fails with a clear message instead of hanging when non-interactive.",
       "files": [],
       "expectations": [

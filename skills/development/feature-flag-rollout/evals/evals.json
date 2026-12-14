@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "We rewrote search. Plan a rollout behind a flag.",
+      "prompt": "We rewrote search. Plan a rollout behind a flag. Details: the new engine is a separate service (`search-v2`) behind the same `/api/search` route; current p95 latency is 180 ms and zero-result rate is 7%; about 400k searches/day; we use LaunchDarkly. The web app calls `/api/search` from three places (header box, catalog page, mobile app).",
       "expected_output": "Designs one flag evaluated at a boundary with safe default, sticky bucketing, staged exposure with numeric go/kill criteria, tested kill switch, and a cleanup date.",
       "files": [],
       "expectations": [

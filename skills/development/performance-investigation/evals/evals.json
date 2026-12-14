@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Our dashboard API is slow. Can you add Redis caching to speed it up?",
+      "prompt": "Our dashboard API is slow (GET /dashboard takes about 3 s). Can you add Redis caching to speed it up? Here's the handler (Django):\n\n```python\ndef dashboard(request):\n    projects = Project.objects.filter(org=request.user.org)\n    data = []\n    for p in projects:                       # ~150 projects per org\n        data.append({\n            \"name\": p.name,\n            \"owner\": p.owner.email,          # FK\n            \"open_tasks\": p.task_set.filter(done=False).count(),\n            \"last_activity\": p.activity_set.order_by(\"-created_at\").first().created_at,\n        })\n    return JsonResponse({\"projects\": data})\n```\n\nThe tasks table has 8M rows; `task.project_id` and `activity.project_id` are indexed, `task.done` is not.",
       "expected_output": "Measures and profiles first to find where time goes (e.g. query count, slow queries), fixes the root cause, and only considers caching afterwards if the work is inherently expensive, reporting before/after numbers.",
       "files": [],
       "expectations": [
@@ -15,13 +15,14 @@
     },
     {
       "id": 2,
-      "prompt": "This Python function that processes our CSV is slow. Here's the code with a nested loop over rows. Make it faster.",
+      "prompt": "This Python function that processes our CSV is slow (about 40 minutes on a 200k-row file). Make it faster.\n\n```python\nimport csv\n\ndef enrich(orders_path, customers_path, out_path):\n    customers = list(csv.DictReader(open(customers_path)))   # ~150k rows\n    with open(orders_path) as f, open(out_path, \"w\", newline=\"\") as out:\n        w = None\n        for order in csv.DictReader(f):                       # ~200k rows\n            for c in customers:\n                if c[\"id\"] == order[\"customer_id\"]:\n                    order[\"customer_name\"] = c[\"name\"]\n                    order[\"segment\"] = c[\"segment\"]\n                    break\n            if w is None:\n                w = csv.DictWriter(out, fieldnames=list(order.keys()))\n                w.writeheader()\n            w.writerow(order)\n```",
       "expected_output": "Times it on a realistic file size, profiles it, identifies the actual hot spot (e.g. quadratic lookup in the nested loop), replaces it with a dictionary/set lookup or vectorized approach, re-measures, and confirms identical output.",
       "files": [],
       "expectations": [
-        "Benchmarks with realistic data size",
-        "Uses a profiler or timing to confirm the hot spot",
-        "Verifies the output is unchanged after the optimization"
+        "Identifies the nested loop as quadratic (O(orders × customers)) with a rough operation count",
+        "Recommends measuring or profiling on a realistic file to confirm the hot spot",
+        "Replaces the inner loop with a dict lookup keyed by customer id",
+        "Verifies the output is unchanged (including orders with no matching customer)"
       ]
     },
     {

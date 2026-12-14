@@ -1,6 +1,6 @@
 ---
 name: commit-message-writer
-description: Writes a clear commit message from the staged diff in the repo's existing style, and splits mixed changes into separate commits. Use when committing, writing a commit message, or cleaning up commits.
+description: Writes commit messages from the staged diff in the repo's style and splits mixed changes into separate commits. Use when committing, writing a commit message, or asked to 'just commit it all'.
 ---
 
 # Detailed Instructions

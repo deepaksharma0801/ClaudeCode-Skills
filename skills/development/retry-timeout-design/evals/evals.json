@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Our order service calls the shipping API with requests.post and sometimes it hangs. Make it robust.",
+      "prompt": "Our order service calls the shipping API with requests.post and sometimes it hangs. Make it robust.\n\n```python\ndef create_shipment(order):\n    r = requests.post(f\"{SHIP_URL}/shipments\", json={\n        \"order_id\": order.id, \"address\": order.address, \"items\": order.items,\n    })\n    r.raise_for_status()\n    return r.json()[\"tracking_number\"]\n```\n\nThis runs inside our checkout request, which has a 10-second budget. The shipping API supports an `Idempotency-Key` header.",
       "expected_output": "Adds connect and read timeouts within the caller's deadline, retries only transient errors with capped exponential backoff and jitter, and uses an idempotency key before retrying the POST.",
       "files": [],
       "expectations": [
@@ -16,7 +16,7 @@
     },
     {
       "id": 2,
-      "prompt": "Just wrap the payment API call in a loop that retries 5 times with a 1 second sleep.",
+      "prompt": "Just wrap the payment API call in a loop that retries 5 times with a 1 second sleep. Here it is:\n\n```python\ndef charge(customer_id, amount_cents):\n    resp = requests.post(f\"{PAYMENTS_URL}/v1/charges\",\n                         json={\"customer\": customer_id, \"amount\": amount_cents, \"currency\": \"usd\"},\n                         headers={\"Authorization\": f\"Bearer {API_KEY}\"})\n    resp.raise_for_status()\n    return resp.json()\n```\n\nThe provider supports an `Idempotency-Key` header. It returns 402 for declined cards, 400 for bad input, and occasionally 502/503 during incidents.",
       "expected_output": "Pushes back: retrying a payment POST without an idempotency key risks double charges; fixed delay without jitter syncs retries; proposes the safe version.",
       "files": [],
       "expectations": [

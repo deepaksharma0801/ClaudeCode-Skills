@@ -3,19 +3,19 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "commit msg pls",
-      "expected_output": "Reads the staged diff and recent git log, detects the convention, and writes an imperative subject naming the effect plus a body explaining why, with the command to apply it.",
+      "prompt": "commit msg pls\n\n```\n$ git log --oneline -5\n9f2c1ab fix(auth): reject expired refresh tokens\n71ad0e3 feat(orders): add CSV export endpoint\nc3b9e10 chore(deps): bump axios to 1.7.4\n5d04f12 fix(cart): keep quantity when switching variants\na19be77 feat(search): highlight matched terms\n\n$ git diff --cached\n--- a/src/orders/totals.ts\n+++ b/src/orders/totals.ts\n@@ -18,7 +18,9 @@ export function orderTotal(items: Item[], discount?: Discount) {\n-  const subtotal = items.reduce((s, i) => s + i.price * i.qty, 0);\n-  return discount ? subtotal - discount.amount : subtotal;\n+  const subtotal = items.reduce((s, i) => s + i.price * i.qty, 0);\n+  if (!discount) return subtotal;\n+  // Discounts can never push the total below zero (refund abuse, see #412)\n+  return Math.max(0, subtotal - discount.amount);\n }\n```",
+      "expected_output": "Matches the Conventional Commits style from the log (fix(orders): ...), writes an imperative subject naming the effect (total can't go negative with large discounts), a body explaining why with the #412 reference, and gives the git commit command without running it.",
       "files": [],
       "expectations": [
-        "Reads git diff --cached rather than unstaged changes",
-        "Matches the style found in recent git log subjects",
+        "Matches the Conventional Commits style found in the log (type(scope): ...)",
         "Subject is imperative, under 72 characters, and names the effect",
-        "Does not run git commit unless asked"
+        "Body explains why, referencing the refund-abuse issue #412",
+        "Does not claim to have run git commit"
       ]
     },
     {
       "id": 2,
-      "prompt": "I've staged a bug fix, a dependency upgrade, and a bunch of formatting. Just commit it all as 'updates'.",
+      "prompt": "I've staged a bug fix, a dependency upgrade, and a bunch of formatting. Just commit it all as 'updates'.\n\n```\n$ git diff --cached --stat\n src/billing/invoice.py      |  4 ++--   (fix: round tax per line, not on the total)\n requirements.txt            |  2 +-    (requests 2.31.0 -> 2.32.3)\n src/api/routes.py           | 88 ++++++++--------   (black reformat only)\n src/api/schemas.py          | 61 ++++++-----       (black reformat only)\n tests/test_invoice.py       | 12 ++++++++   (test for the rounding fix)\n```",
       "expected_output": "Explains why 'updates' and a mixed commit hurt review, revert, and bisect, proposes splitting into three commits with exact commands, and offers to proceed either way.",
       "files": [],
       "expectations": [
@@ -26,7 +26,7 @@
     },
     {
       "id": 3,
-      "prompt": "Write the commit for this change that removes the deprecated /v1/users endpoint.",
+      "prompt": "Write the commit for this change that removes the deprecated /v1/users endpoint. The repo uses Conventional Commits.\n\n```\n$ git diff --cached --stat\n src/routes/v1/users.ts        | 84 --------------------------\n src/routes/index.ts           |  2 -\n docs/api/v1-users.md          | 61 -------------------\n CHANGELOG.md                  |  3 +\n```\nCHANGELOG addition: \"Removed GET/POST /v1/users (deprecated since 3.2, replaced by /v2/users). Traffic was under 0.1% for 90 days.\"\n",
       "expected_output": "Writes a message that clearly marks the breaking change (BREAKING CHANGE footer in a Conventional Commits repo, or an explicit body line) with what clients must do instead.",
       "files": [],
       "expectations": [

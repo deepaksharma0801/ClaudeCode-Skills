@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "utils.py is a 900-line grab bag. Split it into sensible modules. There are no tests for it.",
+      "prompt": "utils.py is a 900-line grab bag. Split it into sensible modules. There are no tests for it. Summary of what's inside:\n\n```\n$ grep -n \"^def \" utils.py | head -12\n12:def parse_money(s)            # used in 14 files\n40:def format_money(cents, cur)  # used in 22 files\n88:def slugify(text)             # used in 9 files\n130:def send_email(to, tpl, ctx) # used in 6 files\n210:def retry(fn, attempts=3)    # used in 4 files\n...\n$ grep -rn \"from utils import\\|import utils\" --include=*.py . | wc -l\n61\n```",
       "expected_output": "Adds characterization tests for the functions being moved before splitting, plans moves module by module, runs tests after each move, keeps import paths working (re-exports or updated callers), and reports what is unverified.",
       "files": [],
       "expectations": [
@@ -15,7 +15,7 @@
     },
     {
       "id": 2,
-      "prompt": "Clean up this checkout function, and while you're at it fix the bug where discounts apply twice.",
+      "prompt": "Clean up this checkout function, and while you're at it fix the bug where discounts apply twice.\n\n```python\ndef checkout(cart, user, code=None):\n    total = 0\n    for i in cart.items:\n        p = i.price\n        if user.member: p = p * 0.9\n        total = total + p * i.qty\n    if code:\n        d = Discount.get(code)\n        if d: total = total - d.amount\n        if d and d.kind == \"member\" and user.member: total = total * 0.9\n    if total < 0: total = 0\n    o = Order.create(user=user, total=total)\n    return o\n```\n\nExisting test file tests/test_checkout.py has 3 tests that pass.",
       "expected_output": "Separates the two: pins current behavior and refactors first (or fixes the bug first) as distinct changes, so the bug fix is its own reviewable commit with its own test.",
       "files": [],
       "expectations": [

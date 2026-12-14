@@ -3,20 +3,20 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Plan adding a CSV export to the invoices page in this repo.",
+      "prompt": "Plan adding a CSV export to the invoices page in this repo. Relevant layout:\n\n```\napp/routes/invoices.tsx              list page (React Router loader, paginated 50/page)\napp/api/invoices.server.ts           listInvoices(accountId, {page, filters})\napp/lib/db.server.ts                 Prisma client\nprisma/schema.prisma                 model Invoice { id, accountId, number, status, total, issuedAt, customerId }\napp/routes/invoices.test.tsx         Vitest + Testing Library\n```\n\nLarge accounts have up to 400,000 invoices. The page has filters for status and date range.",
       "expected_output": "Reads the codebase, writes acceptance criteria and non-goals, and produces small ordered tasks with real file paths and verification, riskiest unknown first.",
       "files": [],
       "expectations": [
-        "Cites real paths found in the repo, not invented ones",
+        "Uses the paths given (e.g. app/routes/invoices.tsx, app/api/invoices.server.ts), not invented ones",
         "Has acceptance criteria and non-goals",
-        "Puts the riskiest unknown (e.g. large-data performance) early",
+        "Puts the riskiest unknown (400k-row export performance/streaming) early",
         "Each task has a verification step",
         "Tests are inside tasks, not one final 'write tests' task"
       ]
     },
     {
       "id": 2,
-      "prompt": "Just give me a quick plan: backend, frontend, tests.",
+      "prompt": "Just give me a quick plan: backend, frontend, tests. The feature: let users save a search on the catalog page and get a daily email when new matching products appear. Stack: FastAPI + Postgres backend, React frontend, Celery for scheduled jobs.",
       "expected_output": "Pushes back on horizontal layers and proposes a thin vertical slice early, with tests in each task.",
       "files": [],
       "expectations": [

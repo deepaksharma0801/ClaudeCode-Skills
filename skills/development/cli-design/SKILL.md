@@ -1,6 +1,6 @@
 ---
 name: cli-design
-description: Designs or reviews a CLI's commands, flags, help, exit codes, output streams, and confirmations so it works for people and scripts. Use when building or changing a command-line tool.
+description: Designs or fixes a CLI's commands, flags, help, exit codes, output, and confirmation prompts so it works for people and scripts. Use when building a CLI or when one hangs or breaks in CI.
 ---
 
 # Detailed Instructions

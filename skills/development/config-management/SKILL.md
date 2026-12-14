@@ -1,6 +1,6 @@
 ---
 name: config-management
-description: Designs app configuration that is typed, validated at startup, layered by environment, and kept apart from secrets. Use when adding settings, env vars, or config files to a service.
+description: Designs app configuration that is typed, validated at startup, layered by environment, and kept apart from secrets. Use for env vars, config defaults, settings that don't apply, or config files.
 ---
 
 # Detailed Instructions

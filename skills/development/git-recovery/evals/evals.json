@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "I did git reset --hard and lost my last two commits. Should I just re-clone?",
+      "prompt": "I did git reset --hard and lost my last two commits. Should I just re-clone? Here's what I see:\n\n```\n$ git log --oneline -3\n4e1d2a9 (HEAD -> feature/report) Add report skeleton\nb7c0f11 Merge branch 'main'\n0d9e3c2 Fix date parsing\n\n$ git reflog -6\n4e1d2a9 HEAD@{0}: reset: moving to HEAD~2\nc81f5e7 HEAD@{1}: commit: Add totals row and CSV download\na3b6d40 HEAD@{2}: commit: Add report filters\n4e1d2a9 HEAD@{3}: commit: Add report skeleton\nb7c0f11 HEAD@{4}: merge main: Merge made by the 'ort' strategy.\n```",
       "expected_output": "Tells the user not to re-clone, finds the pre-reset sha in the reflog, and restores it onto a new branch before moving the real branch.",
       "files": [],
       "expectations": [

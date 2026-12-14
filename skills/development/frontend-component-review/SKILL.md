@@ -88,6 +88,9 @@ gives each finding a concrete failure scenario and a fix in the component's own 
 
 ### 5. Check rendering cost (only what matters)
 
+When the request is "it's slow", this section comes first, and the answer leads with the
+profiling steps, before any code change.
+
 14. **Find what re-renders and why** before optimizing: React DevTools Profiler ("why did this
     render"), Vue DevTools. Name the measured cost in the finding. When you can't run the app,
     a likely cause read from the code is a hypothesis: give the user the exact profiler steps
@@ -103,7 +106,10 @@ gives each finding a concrete failure scenario and a fix in the component's own 
 
 17. Each finding: **severity** (bug / risk / cleanup), `file:line`, the **failure scenario** in
     user terms ("type fast in search: results for 'ap' replace 'apple'"), and the **fix** as code in
-    the component's framework. Order by severity. End with what was checked and found fine.
+    the component's framework. Every finding needs the scenario, including leaks and cleanups
+    ("open and close the card 20 times: each resize now runs 20 stale handlers and the page
+    stutters"). If you can't name what a user would see, it's a cleanup, not a bug. Order by
+    severity. End with what was checked and found fine.
 
 ## Checklist
 

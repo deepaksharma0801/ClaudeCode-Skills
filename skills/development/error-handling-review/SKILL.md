@@ -1,6 +1,6 @@
 ---
 name: error-handling-review
-description: Reviews error handling for swallowed exceptions, unsafe retries, missing timeouts, leaked details, and partial failures. Use when reviewing code that calls networks, databases, queues, or files.
+description: Reviews error handling for swallowed exceptions, unsafe retries, missing timeouts, and partial failures. Use when reviewing or adding retries or error handling around network, DB, or payment calls.
 ---
 
 # Detailed Instructions

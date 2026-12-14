@@ -93,7 +93,10 @@ at the cause, then checks the neighboring breakpoints.
     real content, 200% zoom, and the other engines (Chromium, Firefox, WebKit/Safari) the product
     supports.
 14. **Report**: the culprit selector, the mechanism, the evidence (computed values), the fix,
-    and the widths and browsers checked.
+    and the widths and browsers checked. When you can't see the page, give the user the
+    verification list to run themselves (e.g. 320, 375, 414, 768, and 1280 px, plus 200% zoom)
+    instead of skipping it. Don't offer `overflow: hidden` or `overflow: clip` on `html`/`body`
+    as a "stopgap" either: it ships, stays, and hides the next overflow bug too.
 
 ## Checklist
 

@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Use TDD to add a discount rule: 10% off orders over $200 for members.",
+      "prompt": "Use TDD to add a discount rule: 10% off orders over $200 for members. Current code and tests:\n\n```python\n# pricing.py\ndef order_total(items, member=False):\n    return sum(i.price * i.qty for i in items)\n\n# test_pricing.py\ndef test_total_sums_items():\n    assert order_total([Item(50, 2), Item(10, 1)]) == 110\n```\n\nRun tests with `pytest -q`.",
       "expected_output": "Writes a behavior test list, then one test at a time, runs each to see it fail for the right reason, writes minimal code, refactors on green, and commits.",
       "files": [],
       "expectations": [
@@ -27,7 +27,7 @@
     },
     {
       "id": 3,
-      "prompt": "Fix this bug: users can redeem the same coupon twice.",
+      "prompt": "Fix this bug: users can redeem the same coupon twice.\n\n```python\n# coupons.py\ndef redeem(user, code):\n    coupon = Coupon.objects.get(code=code)\n    if coupon.expires_at < now():\n        raise CouponExpired()\n    Redemption.objects.create(user=user, coupon=coupon)\n    return coupon.amount\n\n# tests/test_coupons.py has tests for expiry only. Run with `pytest -q tests/test_coupons.py`.\n```",
       "expected_output": "Starts with a failing regression test reproducing the bug, then fixes and shows it passing.",
       "files": [],
       "expectations": [

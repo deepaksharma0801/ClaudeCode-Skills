@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Our Next.js app is English-only with strings hard-coded in components. Set it up so we can add French and Japanese.",
+      "prompt": "Our Next.js app (App Router) is English-only with strings hard-coded in components. Set it up so we can add French and Japanese. Typical component:\n\n```tsx\nexport function CartSummary({ count, total, updatedAt }: Props) {\n  return (\n    <div>\n      <h2>Your cart</h2>\n      <p>{count === 1 ? '1 item' : `${count} items`} · ${total.toFixed(2)}</p>\n      <small>Updated {updatedAt.toLocaleDateString()}</small>\n      <button>Checkout now</button>\n    </div>\n  );\n}\n```\n\nThere are about 140 components like this.",
       "expected_output": "Chooses a standard library, extracts user-visible strings to semantic keys with descriptions, uses ICU plurals and whole-sentence placeholders, formats dates and money with Intl, sets locale detection and fallback, and adds pseudo-localization and CI checks.",
       "files": [],
       "expectations": [
