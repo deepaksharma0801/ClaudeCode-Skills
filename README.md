@@ -27,6 +27,25 @@ A **skill** is a folder with a `SKILL.md` file: a focused procedure Claude loads
 request needs it. Ask Claude to *"find out why signups dropped"* or *"review this Kubernetes
 manifest"*, and the matching skill gives it a tested way of working instead of a guess.
 
+**Measured, not guessed.** Every skill ships with evals that run Claude on the same prompts with
+and without the skill. On the 102 development cases (1 run each, 3-judge vote):
+
+| | With the skill | Without |
+|:--|:--:|:--:|
+| Answers that pass | **83 / 102** | 47 / 102 |
+| Skill loaded when it should | **99 / 102** | – |
+
+**Try it in 30 seconds** (Claude Code):
+
+```text
+/plugin marketplace add deepaksharma0801/ClaudeCode-Skills
+/plugin install development-skills@claudecode-skills
+```
+
+Then ask for something it covers, e.g. *"just add a None check, the job crashes on line 40"*: the
+`root-cause-debugging` skill traces where the `None` came from instead. Re-run the numbers yourself
+with [`claude plugin eval`](#evals).
+
 <table>
   <tr>
     <td width="50%"><a href="#development"><img src="assets/cards/development.svg" alt="Development: 33 skills" width="100%"></a></td>
