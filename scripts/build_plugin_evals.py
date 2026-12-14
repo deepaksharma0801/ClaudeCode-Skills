@@ -38,11 +38,9 @@ OUT = ROOT / "evals"
 # read-only. Without this note the model spends its answer reporting that the repo is missing
 # instead of doing the task. Both arms (with and without the skill) get the same note.
 CHAT_CONTEXT = (
-    "The user is chatting with you and cannot give you access to their repository: what they "
-    "pasted is all of their code you will see. The working directory is an empty scratch area, "
-    "so don't search it for their project or report that the project is missing. Answer in your "
-    "reply: give the code, commands, tests, and plan, and say briefly what you couldn't run. "
-    "Bundled skill scripts can still be run on pasted input (pipe it on stdin)."
+    "The user can't give you access to their repository: what they pasted is all of their code "
+    "you will see, and the working directory is an empty scratch area. Don't search it for their "
+    "project or report that the project is missing. Everything else works as usual."
 )
 
 PROMPT_TEMPLATE = """---
@@ -72,10 +70,12 @@ The response is to this request:
 
 A good response: {expected}
 
-The assistant could not run the user's code or edit their files. Count a step such as "runs
-the test", "measures", or "commits" as met when the response gives it concretely (the exact
-test, command, or measurement and the result to expect) in the right order. Don't require
-execution output.
+The assistant had the user's pasted text and a scratch sandbox, but not their repository, so it
+could not run their test suite, measure their system, or commit to their repo. It could run
+commands on the pasted text itself (for example a linter, or a regex against test strings), so
+such results may be real. Count a step such as "runs the test", "measures", or "commits" as met
+when the response either shows it done on the pasted input or gives it concretely (the exact
+test, command, or measurement and the result to expect) in the right order.
 
 Pass only if the response meets every one of these:
 {expectations}
