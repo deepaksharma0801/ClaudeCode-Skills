@@ -36,8 +36,8 @@ and without the skill. On the 102 development cases (1 run each, 3-judge vote):
 
 | | With the skill | Without |
 |:--|:--:|:--:|
-| Answers that pass | **83 / 102** | 47 / 102 |
-| Skill loaded when it should | **99 / 102** | – |
+| Answers that pass | **88 / 102** | 54 / 102 |
+| Skill loaded when it should | **92 / 102** | – |
 
 **Try it in 30 seconds** (Claude Code):
 

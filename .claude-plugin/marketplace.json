@@ -5,13 +5,13 @@
   },
   "metadata": {
     "description": "Ready-to-use, CI-validated skills for Claude Code and claude.ai.",
-    "version": "1.1.0"
+    "version": "1.2.0"
   },
   "plugins": [
     {
       "name": "development-skills",
       "description": "33 skills: Debugging, refactoring, code review, builds, migrations, and shipping code.",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "source": "./",
       "strict": false,
       "category": "development",
@@ -54,7 +54,7 @@
     {
       "name": "data-and-analysis-skills",
       "description": "27 skills: Data profiling, SQL, experiments, metrics, forecasting, and analysis write-ups.",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "source": "./",
       "strict": false,
       "category": "data-and-analysis",
@@ -91,7 +91,7 @@
     {
       "name": "security-and-qa-skills",
       "description": "28 skills: Security reviews, threat modeling, secrets, test strategy, and QA workflows.",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "source": "./",
       "strict": false,
       "category": "security-and-qa",
@@ -129,7 +129,7 @@
     {
       "name": "business-and-comms-skills",
       "description": "26 skills: Design docs, PRDs, postmortems, status updates, and team communication.",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "source": "./",
       "strict": false,
       "category": "business-and-comms",
