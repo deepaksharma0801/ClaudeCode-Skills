@@ -1,6 +1,6 @@
 ---
 name: feature-flag-rollout
-description: Plans and implements a feature-flagged rollout with staged exposure, success and kill criteria, monitoring, and flag cleanup. Use when shipping a risky change gradually or adding a feature flag.
+description: Plans feature-flagged rollouts with staged exposure, success and kill criteria, monitoring, and cleanup. Use when shipping a change gradually, adding a flag, or reading results from a ramp.
 ---
 
 # Detailed Instructions

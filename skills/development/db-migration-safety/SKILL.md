@@ -43,7 +43,8 @@ statement and framework settings are in `references/postgres-locks.md`.
    `strong_migrations` gem if it's installed).
 2. **Run the linter:** `python3 scripts/lint_migration.py path/to/migration.sql` (or pipe SQL on
    stdin). It flags known lock, rewrite, and compatibility patterns with line numbers and exits
-   non-zero on errors.
+   non-zero on errors. Run it even when the SQL was pasted into the chat (pipe it on stdin), and
+   quote its findings in the answer; agree or disagree with each one explicitly.
 
 ### 2. Judge the real risk
 

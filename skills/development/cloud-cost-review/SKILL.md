@@ -90,9 +90,13 @@ that cheap, safe changes come first and commitments come last.
 
 ### 6. Report and prevent
 
-14. **Findings table, sorted by monthly saving**: resource or line item, evidence (usage
-    numbers), change, monthly saving with the arithmetic, risk (none / low / needs testing),
-    effort, and owner. Mark one-time cleanups separately from recurring savings.
+14. **Findings table, grouped by phase in the order they must happen**: waste removal first,
+    then rightsizing, then pricing model and commitments, then data transfer; sort by monthly
+    saving *within* each group. A commitment sized before cleanup locks in the waste, so never
+    put it above the cleanup it depends on, even when its saving is larger. Columns: resource or
+    line item, evidence (usage numbers), change, monthly saving with the arithmetic, risk
+    (none / low / needs testing), effort, and owner. Mark one-time cleanups separately from
+    recurring savings.
 15. **Guardrails** so it doesn't come back: required owner tags enforced in IaC or policy,
     budgets with alerts per team, anomaly detection, and a cost estimate in Terraform reviews
     (e.g. Infracost).

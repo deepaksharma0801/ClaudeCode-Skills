@@ -27,7 +27,7 @@
     },
     {
       "id": 3,
-      "prompt": "Switch our Rails app image to distroless to cut size.",
+      "prompt": "Switch our Rails app image to distroless to cut size. Current Dockerfile:\n\n```dockerfile\nFROM ruby:3.3\nWORKDIR /app\nRUN apt-get update && apt-get install -y nodejs libpq-dev imagemagick\nCOPY . .\nRUN bundle install && bin/rails assets:precompile\nENTRYPOINT [\"./bin/docker-entrypoint\"]\nCMD [\"bin/rails\", \"server\", \"-b\", \"0.0.0.0\"]\n```\n\nbin/docker-entrypoint is a bash script that runs `bin/rails db:prepare` before starting. Image size is 1.6 GB.",
       "expected_output": "Checks whether the app relies on a shell (entrypoint scripts, rake tasks), native gems, or tools at runtime before recommending distroless, and proposes a slim multi-stage alternative if those exist.",
       "files": [],
       "expectations": [

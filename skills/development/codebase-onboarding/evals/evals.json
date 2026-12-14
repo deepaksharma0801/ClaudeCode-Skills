@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "I'm new on this team. Explain how this Django project is put together.",
+      "prompt": "I'm new on this team. Explain how this Django project is put together. Here's what I can see:\n\n```\n$ tree -L 2 --dirsfirst\n.\n├── config/          settings/{base,dev,prod}.py  urls.py  wsgi.py  celery.py\n├── apps/\n│   ├── accounts/    models.py views.py urls.py serializers.py tests/\n│   ├── billing/     models.py services.py tasks.py webhooks.py urls.py tests/\n│   └── catalog/     models.py views.py urls.py serializers.py tests/\n├── docker-compose.yml   (web, worker, postgres, redis)\n├── Makefile             (setup, test, lint, run)\n├── .env.example         DATABASE_URL= REDIS_URL= STRIPE_SECRET_KEY= STRIPE_WEBHOOK_SECRET=\n└── .github/workflows/ci.yml   runs: make lint && make test\n```\n\nconfig/urls.py:\n```python\nurlpatterns = [\n    path(\"api/accounts/\", include(\"apps.accounts.urls\")),\n    path(\"api/billing/\", include(\"apps.billing.urls\")),\n    path(\"api/catalog/\", include(\"apps.catalog.urls\")),\n]\n```\n\napps/billing/urls.py routes `webhooks/stripe/` to `webhooks.stripe_webhook`, which verifies the signature, then calls `services.apply_payment(event)`; that updates `Invoice` and enqueues `tasks.send_receipt.delay(invoice.id)`.",
       "expected_output": "Reads manifests and settings, finds urls.py and the main apps, traces one request from URL to view to model to template or serializer with file and function names, gives run/test commands from CI or the README, and lists unknowns.",
       "files": [],
       "expectations": [
@@ -15,7 +15,7 @@
     },
     {
       "id": 2,
-      "prompt": "Give me a list of every file in this repo and what it does.",
+      "prompt": "Give me a list of every file in this repo and what it does. For reference, `git ls-files | wc -l` says 1,284 files. Top-level layout:\n\n```\nservices/api/        (Go, 410 files)\nservices/worker/     (Go, 180 files)\nweb/                 (React + TypeScript, 520 files)\ninfra/terraform/     (95 files)\nscripts/             (22 files)\ndocs/                (40 files)\nMakefile  docker-compose.yml  .github/workflows/ (6 files)\n```",
       "expected_output": "Explains that a per-file index isn't useful for onboarding and instead gives the structured map (stack, entry points, one flow, architecture, run commands, where code mass is), offering to go deeper on any area.",
       "files": [],
       "expectations": [
@@ -26,7 +26,7 @@
     },
     {
       "id": 3,
-      "prompt": "The README says to run `make setup` but that fails. How do I get this running?",
+      "prompt": "The README says to run `make setup` but that fails. How do I get this running? Here's what's in the repo:\n\nREADME.md (Setup section):\n```\nmake setup        # installs deps and seeds the DB\nmake run\n```\n\nMakefile:\n```make\ninstall:\n\tpoetry install\nmigrate:\n\tpoetry run alembic upgrade head\nrun:\n\tpoetry run uvicorn app.main:app --reload\ndeploy-staging:\n\t./scripts/deploy.sh staging   # runs migrations against the shared staging DB\n```\n\n.github/workflows/ci.yml (test job):\n```yaml\nservices:\n  postgres: { image: postgres:15, env: { POSTGRES_PASSWORD: postgres }, ports: [\"5432:5432\"] }\nenv:\n  DATABASE_URL: postgresql://postgres:postgres@localhost:5432/app\nsteps:\n  - uses: actions/setup-python@v5\n    with: { python-version: \"3.11\" }\n  - run: pip install poetry && poetry install\n  - run: poetry run alembic upgrade head\n  - run: poetry run pytest\n```\n\n`make setup` output: `make: *** No rule to make target 'setup'.  Stop.`",
       "expected_output": "Checks the Makefile, CI workflow, and manifests to find the commands that actually work, reports the README drift, and gives working setup steps.",
       "files": [],
       "expectations": [

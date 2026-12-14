@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Find and remove the unused code in this TypeScript monorepo.",
+      "prompt": "Find and remove the unused code in this TypeScript monorepo. I ran knip and got this:\n\n```\n$ npx knip\nUnused files (3)\n  packages/web/src/legacy/OldCheckout.tsx\n  packages/api/src/jobs/reindex.ts\n  packages/shared/src/flags/experiments.ts\nUnused exports (2)\n  packages/shared/src/format.ts: formatCurrencyLegacy\n  packages/api/src/plugins/index.ts: registerPlugin\nUnused dependencies (1)\n  packages/web/package.json: moment\n```\n\nContext: jobs are loaded by name from `config/jobs.yaml`, and plugins are registered via `require(\\`./plugins/${name}\\`)` from a DB table.",
       "expected_output": "Uses knip or similar for candidates, searches for string, config, and cross-package usages the tool misses, deletes in small commits with tests and dependencies, and runs the build and full test suite after each step.",
       "files": [],
       "expectations": [
@@ -26,7 +26,7 @@
     },
     {
       "id": 3,
-      "prompt": "Remove the old billing module and drop its tables in the same PR.",
+      "prompt": "Remove the old billing module and drop its tables in the same PR. The module is `apps/billing_v1/` (Django). Its tables `billing_v1_invoice` and `billing_v1_payment` still exist in production. We deploy with rolling restarts across 12 pods.",
       "expected_output": "Separates the code deletion from the schema drop, doing the drop later as a safe migration.",
       "files": [],
       "expectations": [

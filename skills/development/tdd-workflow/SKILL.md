@@ -1,6 +1,6 @@
 ---
 name: tdd-workflow
-description: Builds features and fixes bugs test-first in red-green-refactor cycles, watching each test fail before coding. Use when asked for TDD or to fix a bug with a regression test.
+description: Builds features and fixes bugs test-first in red-green-refactor cycles, watching each test fail before coding. Use for TDD and whenever fixing a bug, starting with a test that reproduces it.
 ---
 
 # Detailed Instructions

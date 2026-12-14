@@ -1,6 +1,6 @@
 ---
 name: ci-failure-debugger
-description: Diagnoses failing CI runs (GitHub Actions, GitLab CI, CircleCI) from logs, finds the first real error, and fixes the cause. Use when a pipeline fails or passes locally but not in CI.
+description: Diagnoses failing or flaky CI runs (GitHub Actions, GitLab CI, CircleCI) from logs and fixes the cause. Use when a pipeline fails, a job fails randomly, or someone wants to add CI retries.
 ---
 
 # Detailed Instructions

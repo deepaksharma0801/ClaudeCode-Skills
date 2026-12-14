@@ -1,6 +1,6 @@
 ---
 name: dockerfile-optimizer
-description: Reviews and rewrites a Dockerfile for smaller images, faster cached builds, and safer defaults. Use when sharing a Dockerfile, or when an image is too big, builds are slow, or it runs as root.
+description: Reviews and rewrites Dockerfiles for smaller images, cached builds, and safe secrets handling. Use for any Dockerfile question, including big images, slow builds, root users, and build-time tokens.
 ---
 
 # Detailed Instructions

@@ -49,6 +49,12 @@ rather than pleading, and iterates one change at a time against the whole set.
 3. **Run the current prompt on every case and record the pass rate** before changing anything.
    Use the production model and settings (temperature, max tokens), and run flaky cases 3–5 times.
 
+This applies most when the request is "fix this one failing example". Never edit the prompt
+for a single input first: write the regression set around it (the reported case plus its
+siblings, e.g. other negations, sarcasm, and mixed reviews for a sentiment failure), get the
+baseline score, then change the prompt and re-run the whole set. If you can't run the model,
+hand over the set and say plainly that the baseline and re-run are the user's next steps.
+
 ### 2. Structure the prompt
 
 4. **Order:** role and purpose → context the model needs (definitions, policies, data, clearly

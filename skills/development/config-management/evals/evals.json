@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Our Node service reads process.env in about 30 places. Set up proper configuration management.",
+      "prompt": "Our Node (TypeScript) service reads process.env in about 30 places. Set up proper configuration management. Typical call sites look like this:\n\n```ts\n// src/db.ts\nconst pool = new Pool({ connectionString: process.env.DATABASE_URL, max: parseInt(process.env.DB_POOL || '10') });\n// src/server.ts\napp.listen(process.env.PORT || 3000);\nif (process.env.ENABLE_CACHE) { useCache(); }          // ENABLE_CACHE=false still enables it\n// src/payments.ts\nconst stripe = new Stripe(process.env.STRIPE_KEY!);\nlogger.info('config', process.env);                    // logs every variable at startup\n// src/jobs.ts\nconst timeout = Number(process.env.JOB_TIMEOUT_MS) || 30000;\n```\n\nThere's also a committed `.env` file with a real STRIPE_KEY in it.",
       "expected_output": "Creates one typed, validated settings module (e.g. Zod), defines precedence, validates at startup listing all errors, uses safe defaults, keeps secrets in a secret manager with redaction, and documents settings.",
       "files": [],
       "expectations": [

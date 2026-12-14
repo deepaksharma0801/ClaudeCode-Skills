@@ -1,6 +1,6 @@
 ---
 name: root-cause-debugging
-description: Traces a bug back to the line that first produced the bad state, proves it, and fixes it there. Use for any error, stack trace, failing test, or wrong output before changing code.
+description: Traces a bug to the line that first produced the bad state, proves it, and fixes it there. Use for any error, stack trace, or wrong output, especially when asked to just add a guard or None check.
 ---
 
 # Detailed Instructions

@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "We generate CSV exports in the request handler and it times out. Move it to a BullMQ background job.",
+      "prompt": "We generate CSV exports in the request handler and it times out on big accounts. Move it to a BullMQ background job. Current Express code:\n\n```js\napp.post('/exports', async (req, res) => {\n  const invoices = await db.invoice.findMany({ where: { accountId: req.user.accountId } }); // up to 2M rows\n  const csv = toCsv(invoices);\n  const url = await s3.upload(`exports/${req.user.accountId}.csv`, csv);\n  await mailer.send(req.user.email, 'Your export is ready', url);\n  res.json({ url });\n});\n```\n\nWe already run BullMQ with one queue, `default`, that also sends password-reset emails.",
       "expected_output": "Defines the job contract with an ID-only payload, makes the job idempotent, sets capped retries with backoff and a dead-letter path, puts exports on a bulk queue separate from urgent work, handles shutdown, and adds queue metrics including oldest-job age.",
       "files": [],
       "expectations": [

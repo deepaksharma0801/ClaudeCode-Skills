@@ -1,6 +1,6 @@
 ---
 name: database-index-tuning
-description: Finds and fixes slow queries with the right index, using EXPLAIN plans, column order, and covering indexes, then measures before and after. Use when a query is slow or a table scan shows up.
+description: Finds and fixes slow queries with the right index, using EXPLAIN plans and column order, then measures. Use when a query is slow, a table scan shows up, or an index isn't being used.
 ---
 
 # Detailed Instructions
@@ -59,6 +59,11 @@ This skill reads the plan, designs one index for the query, deploys it safely, a
    (`db-migration-safety`).
 9. **Measure**: re-run the same plan and compare time, buffers read, and rows. Watch p95 and write latency
    in production for a day.
+
+When you can't reach the database, don't skip steps 2 and 9: give the exact
+`EXPLAIN (ANALYZE, BUFFERS)` statement to run before the change, the plan nodes you expect to see
+(and what would prove the diagnosis wrong), and the same statement to re-run afterwards with the
+numbers to compare. A recommended index is a hypothesis until the plan confirms it.
 
 ## Checklist
 

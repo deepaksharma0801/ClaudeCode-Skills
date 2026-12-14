@@ -1,6 +1,6 @@
 ---
 name: codebase-onboarding
-description: Maps an unfamiliar codebase into a tour of its stack, entry points, one traced flow, architecture, and how to run it. Use when a user opens a new repo or asks how it works or where to start.
+description: Maps an unfamiliar codebase into a tour of its stack, entry points, one traced flow, and how to run it. Use for a new repo, 'how does this work', 'what does each file do', or setup that fails.
 ---
 
 # Detailed Instructions

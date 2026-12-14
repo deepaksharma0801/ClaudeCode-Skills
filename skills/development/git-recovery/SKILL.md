@@ -1,6 +1,6 @@
 ---
 name: git-recovery
-description: Recovers lost commits, branches, stashes, and work after a bad reset, rebase, merge, or force-push using reflog and safe undo steps. Use when someone says they lost work or broke their git history.
+description: Recovers lost commits and branches and safely undoes bad resets, rebases, merges, force-pushes, or pushed commits. Use when someone lost work or needs to undo something in git.
 ---
 
 # Detailed Instructions

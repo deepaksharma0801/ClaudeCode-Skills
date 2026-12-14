@@ -15,7 +15,7 @@
     },
     {
       "id": 2,
-      "prompt": "Add retries to our payment POST so it's more reliable.",
+      "prompt": "Add retries to our payment POST so it's more reliable:\n\n```python\ndef charge(order):\n    resp = requests.post(f\"{PSP_URL}/charges\",\n                         json={\"amount\": order.total_cents, \"currency\": \"usd\", \"source\": order.card_token},\n                         headers={\"Authorization\": f\"Bearer {PSP_KEY}\"})\n    resp.raise_for_status()\n    return resp.json()[\"id\"]\n```",
       "expected_output": "Recommends retries only for transient errors with backoff, jitter, a cap, and an idempotency key, warning about double charges.",
       "files": [],
       "expectations": [
