@@ -1,6 +1,6 @@
 ---
 name: e2e-test-writer
-description: Writes reliable Playwright end-to-end tests for critical user flows with role-based locators, web-first assertions, and isolated test data. Use when adding browser tests or fixing brittle UI tests.
+description: Writes reliable Playwright end-to-end tests with role-based locators, web-first assertions, and isolated data. Use for new browser tests or brittle ones, especially before adding a fixed wait.
 compatibility: Examples use Playwright Test (TypeScript). The principles apply to Cypress and Playwright for Python.
 ---
 

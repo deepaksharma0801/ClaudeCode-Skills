@@ -30,4 +30,4 @@ Skills for status updates, meeting follow-ups, and consistent writing.
 - **[help-center-article](help-center-article)** — Write one-task help articles with searchable titles, exact UI steps, and troubleshooting.
 
 brand-guidelines and internal-comms from [anthropics/skills](https://github.com/anthropics/skills) are
-listed in the [main README](../../README.md#community-picks).
+listed in the [Community picks](../../COMMUNITY.md).

@@ -1,6 +1,6 @@
 ---
 name: outlier-investigation
-description: Finds outliers with robust methods, traces each to a data error or real event, and decides whether to fix, exclude, cap, or keep it. Use when numbers look extreme or an average seems off.
+description: Finds outliers with robust methods, traces each to a data error or real event, and decides to fix, exclude, cap, or keep it. Use when averages look wrong or when asked to find or remove outliers.
 ---
 
 # Detailed Instructions

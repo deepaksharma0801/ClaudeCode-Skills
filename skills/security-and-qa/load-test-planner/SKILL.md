@@ -1,6 +1,6 @@
 ---
 name: load-test-planner
-description: Plans and writes k6 load tests with a realistic traffic model, pass/fail thresholds, ramp stages, and bottleneck analysis. Use before a launch or when asked if the system can handle N users.
+description: Plans k6 load tests with a realistic traffic model, percentile thresholds, ramp stages, and bottleneck analysis. Use before a launch, to size for N users, or to judge if load test results are good.
 compatibility: Examples use k6 (JavaScript). The method applies to Locust, Gatling, and JMeter.
 ---
 

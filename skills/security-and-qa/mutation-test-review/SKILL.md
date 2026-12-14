@@ -1,6 +1,6 @@
 ---
 name: mutation-test-review
-description: Runs mutation testing on critical code to find tests that run lines without checking results, then adds assertions that kill survivors. Use when coverage is high but bugs slip through.
+description: Runs mutation testing on critical code to find tests that run lines without checking results, then adds assertions that kill survivors. Use when coverage is high but bugs slip, or a mutant survived.
 ---
 
 # Detailed Instructions

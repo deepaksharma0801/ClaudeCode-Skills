@@ -1,6 +1,6 @@
 ---
 name: security-finding-triage
-description: Triages static analysis findings (Semgrep, CodeQL, Bandit, Snyk Code) by tracing source to sink to decide true or false positive, severity, and fix. Use for any scanner report.
+description: Triages static analysis findings (Semgrep, CodeQL, Bandit, Snyk Code) source to sink to decide true or false positive, severity, and fix. Use for scanner reports or findings that block a release.
 ---
 
 # Detailed Instructions

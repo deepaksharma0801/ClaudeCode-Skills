@@ -15,4 +15,4 @@
 - [ ] Folder name matches `name` (skills only)
 - [ ] All template sections filled in, including Examples
 - [ ] Tested at least once in Claude Code or the Claude web interface
-- [ ] README list updated if this adds an entry
+- [ ] Category README (or COMMUNITY.md for a link) updated if this adds an entry

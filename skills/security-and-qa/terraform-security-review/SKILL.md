@@ -1,6 +1,6 @@
 ---
 name: terraform-security-review
-description: Reviews Terraform plans and modules for public exposure, missing encryption, open security groups, secrets in state, and unsafe destroys, with fixes and scanner rules. Use when reviewing IaC changes.
+description: Reviews Terraform plans and modules for public exposure, missing encryption, open security groups, secrets in state, and unsafe replaces. Use for IaC changes, sensitive variables, or before apply.
 ---
 
 # Detailed Instructions

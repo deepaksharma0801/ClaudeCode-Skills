@@ -1,6 +1,6 @@
 ---
 name: bug-bash-planner
-description: Plans and runs a bug bash with scoped charters, test accounts and data, a bug template, live triage, and a ship/no-ship summary. Use when organizing pre-release team testing.
+description: Plans and runs bug bashes with charters, test accounts and data, a bug template, live triage, and a ship call. Use when organizing pre-release team testing or summarizing a bug bash's results.
 ---
 
 # Detailed Instructions

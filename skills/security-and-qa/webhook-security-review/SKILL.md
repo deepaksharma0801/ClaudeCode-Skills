@@ -1,6 +1,6 @@
 ---
 name: webhook-security-review
-description: Reviews webhook receivers and senders for raw-body signature checks, replay protection, idempotent handling, fast acks, and SSRF-safe delivery. Use when building or reviewing webhooks.
+description: Reviews webhook receivers and senders for raw-body signature checks, replay windows, idempotency, fast acks, and SSRF-safe delivery. Use when building webhooks or when a signature check keeps failing.
 ---
 
 # Detailed Instructions

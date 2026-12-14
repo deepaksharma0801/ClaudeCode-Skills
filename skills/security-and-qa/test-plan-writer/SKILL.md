@@ -1,6 +1,6 @@
 ---
 name: test-plan-writer
-description: Writes a risk-based test plan for a change, listing the cases worth testing and at which level. Use when asked what to test, to write tests for a change, or to review test coverage.
+description: Writes a risk-based test plan listing the cases worth testing and at which level, then writes the key tests. Use when asked to write tests for code, raise coverage, or decide what to test.
 ---
 
 # Detailed Instructions

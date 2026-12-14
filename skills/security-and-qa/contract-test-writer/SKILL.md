@@ -1,6 +1,6 @@
 ---
 name: contract-test-writer
-description: Writes consumer-driven contract tests (Pact or schema-based) between services so breaking API changes fail in CI before deploy. Use when services or clients depend on another team's API.
+description: Writes and reviews consumer-driven contract tests (Pact or schema-based) that the provider verifies in CI before deploy. Use when services depend on another team's API or contract tests seem weak.
 ---
 
 # Detailed Instructions

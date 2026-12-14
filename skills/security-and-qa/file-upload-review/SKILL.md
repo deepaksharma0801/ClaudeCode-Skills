@@ -1,6 +1,6 @@
 ---
 name: file-upload-review
-description: Reviews file upload handling for type spoofing, path traversal, stored XSS, oversized files, malware, and public bucket exposure. Use when code accepts uploads, avatars, imports, or attachments.
+description: Reviews file upload and archive handling for type spoofing, path traversal (zip slip), stored XSS, size limits, malware, and public buckets. Use when code accepts uploads, imports, or archives.
 ---
 
 # Detailed Instructions

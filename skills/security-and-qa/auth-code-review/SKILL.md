@@ -1,6 +1,6 @@
 ---
 name: auth-code-review
-description: Reviews authentication and authorization code for broken access control, session and token flaws, and password storage. Use when reviewing login, sessions, API keys, roles, or permission checks.
+description: Reviews authentication and authorization code for broken access control, session and token flaws, and password hashing. Use for login, sessions, API keys, roles, permissions, or storing passwords.
 ---
 
 # Detailed Instructions

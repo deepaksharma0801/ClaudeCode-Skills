@@ -1,6 +1,6 @@
 ---
 name: regression-test-from-bug
-description: Turns a bug report or production incident into a minimal regression test that fails before the fix and passes after. Use when fixing a bug, closing an incident, or asked to add a test for a bug.
+description: Turns a bug report or incident into a minimal regression test that fails before the fix and passes after. Use when fixing any reported bug, closing an incident, or asked to add a test for a bug.
 ---
 
 # Detailed Instructions

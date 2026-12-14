@@ -1,6 +1,6 @@
 ---
 name: csv-data-summarizer
-description: Profiles a CSV or TSV file for column types, missing data, distributions, quality problems, and correlations. Use when a user shares a tabular data file or asks what is in their data.
+description: Profiles a CSV or TSV for column types, missing data, distributions, quality problems, and correlations. Use whenever a user shares a data file or export, even for a quick look at its rows.
 compatibility: Bundled profiler requires Python 3.8+ (standard library only). pandas is optional for follow-up analysis.
 ---
 

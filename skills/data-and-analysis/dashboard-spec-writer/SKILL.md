@@ -1,6 +1,6 @@
 ---
 name: dashboard-spec-writer
-description: Writes a dashboard spec from the decisions it supports, with defined metrics, chart choices, filters, layout, and alerts. Use when designing a new dashboard or cleaning up a cluttered one.
+description: Specs dashboards from the decisions they support, with defined metrics, chart choices, layout, and real alerts. Use when designing or cleaning up a dashboard, or adding thresholds or alerting to one.
 ---
 
 # Detailed Instructions
