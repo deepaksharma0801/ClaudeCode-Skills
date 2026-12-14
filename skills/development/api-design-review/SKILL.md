@@ -18,8 +18,8 @@ an existing endpoint as breaking or not. A consistent API with a few unconventio
 - Changing an existing endpoint's fields, status codes, or behavior
 - Planning API versioning or deprecation
 
-**Don't use when:** the API is GraphQL or gRPC (the principles carry over, but conventions differ —
-say so and adapt), or the question is about authentication/authorization logic (use
+**Don't use when:** the API is GraphQL (use `graphql-schema-review`) or gRPC (the principles carry
+over, but conventions differ — say so and adapt), or the question is about authentication/authorization logic (use
 `auth-code-review`).
 
 ## Overview

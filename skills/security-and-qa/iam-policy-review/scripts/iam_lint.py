@@ -6,10 +6,11 @@ Usage:
     aws iam get-policy-version --policy-arn ARN --version-id v3 --query PolicyVersion.Document | python3 iam_lint.py -
 
 Accepts a policy document ({"Version", "Statement"}), a list of statements, or Terraform-style
-JSON with a "policy" string. Exit code: 1 if any HIGH finding.
+JSON with a "policy" string. Exit code: 1 if any HIGH finding, 2 on unreadable or invalid input.
 This is a static check of the document only; it does not know about SCPs, permission boundaries,
 or resource policies elsewhere in the account. Use IAM Access Analyzer for account-wide analysis.
 """
+import argparse
 import fnmatch
 import json
 import sys
@@ -41,18 +42,24 @@ def matches(pattern, action):
     return fnmatch.fnmatchcase(action.lower(), pattern.lower())
 
 
+def fail(message):
+    """Input problems exit 2, so callers can tell them apart from HIGH findings (exit 1)."""
+    print(message, file=sys.stderr)
+    sys.exit(2)
+
+
 def load(text, name):
     try:
         doc = json.loads(text)
+        if isinstance(doc, dict) and isinstance(doc.get("policy"), str):
+            doc = json.loads(doc["policy"])
     except json.JSONDecodeError as exc:
-        raise SystemExit(f"error: {name} is not valid JSON: {exc}")
-    if isinstance(doc, dict) and isinstance(doc.get("policy"), str):
-        doc = json.loads(doc["policy"])
+        fail(f"error: {name} is not valid JSON: {exc}")
     if isinstance(doc, dict) and "Statement" in doc:
         return as_list(doc["Statement"])
     if isinstance(doc, list):
         return doc
-    raise SystemExit(f"error: {name}: no 'Statement' found")
+    fail(f"error: {name}: no 'Statement' found")
 
 
 def lint_statement(i, st):
@@ -110,11 +117,20 @@ def lint_statement(i, st):
     return out
 
 
-def main(argv):
-    paths = argv[1:] or ["-"]
+def main(argv=None):
+    parser = argparse.ArgumentParser(
+        description="Flag over-broad and escalation-prone statements in AWS IAM policy JSON. "
+                    "Exit 1 if any HIGH finding.")
+    parser.add_argument("paths", nargs="*", default=["-"], metavar="FILE",
+                        help="policy .json files; '-' or none reads stdin")
+    paths = parser.parse_args(argv).paths
     findings = []
     for path in paths:
-        text = sys.stdin.read() if path == "-" else open(path, encoding="utf-8").read()
+        try:
+            text = sys.stdin.read() if path == "-" else open(path, encoding="utf-8").read()
+        except OSError as exc:
+            print(f"error: cannot read {path}: {exc}", file=sys.stderr)
+            return 2
         for i, st in enumerate(load(text, path)):
             findings += [(path,) + f for f in lint_statement(i, st)]
     order = {"HIGH": 0, "MEDIUM": 1, "LOW": 2}
@@ -127,4 +143,4 @@ def main(argv):
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv))
+    sys.exit(main())

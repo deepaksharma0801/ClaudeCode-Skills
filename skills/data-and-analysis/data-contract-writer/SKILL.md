@@ -19,7 +19,8 @@ CI checks, so the contract can't silently drift from reality.
 - Setting up schema checks in CI for a producer
 
 **Don't use when:** documenting every column of an existing warehouse for analysts (use
-`data-dictionary-writer`), or writing checks inside a dbt project you own (use `data-quality-checks`).
+`data-dictionary-writer`), writing checks inside a dbt project you own (use `data-quality-checks`), or testing that
+two services agree on an HTTP or message API (use `contract-test-writer`).
 
 ## Overview
 

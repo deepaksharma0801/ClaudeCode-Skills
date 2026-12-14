@@ -47,7 +47,8 @@ order, keyboard traps, meaningful labels, and announcements for dynamic content.
    - **Zoom and motion:** usable at 200% zoom and 320px width without horizontal scroll; respects
      `prefers-reduced-motion`; target size at least 24x24 px.
 4. **Report** each issue: severity (blocker / serious / moderate), element or `file:line`, WCAG
-   criterion number, who is affected, and a code fix.
+   criterion number and level (look it up in `references/wcag-map.md`; don't cite from memory),
+   who is affected, and a code fix.
 5. Prefer fixing with native HTML before adding ARIA.
 6. List what was checked and passed, and what could not be tested (e.g. no screen reader available).
 

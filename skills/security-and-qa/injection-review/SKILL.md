@@ -34,7 +34,9 @@ fix with code. Each finding carries a severity, a one-line proof, and the fix.
 
 ### 1. Find sinks
 
-1. Search for sinks by class (adapt to the language):
+1. Search for sinks by class. The table below is the short list. For the exact sink names and
+   safe replacements in Python, Node, JVM, Go, Ruby, PHP, or .NET, read
+   `references/sinks-by-language.md` for the language under review.
 
 | Class | Sinks to grep |
 |---|---|

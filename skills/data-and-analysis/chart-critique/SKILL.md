@@ -19,7 +19,8 @@ then fit, then clarity.
 
 **Don't use when:** the numbers themselves are in question (check the query with
 `sql-query-reviewer` or the definition with `metric-definition-writer` first), or the user wants a
-new chart built from data (build it, then apply this checklist to your own output).
+new chart built from data (build it, then apply this checklist to your own output), or a whole
+dashboard is being planned before anything is built (use `dashboard-spec-writer`).
 
 ## Overview
 

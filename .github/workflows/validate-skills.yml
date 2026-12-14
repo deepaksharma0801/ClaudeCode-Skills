@@ -2,10 +2,8 @@ name: Validate skills
 
 on:
   pull_request:
-    paths: ["skills/**", "scripts/validate_skills.py"]
   push:
     branches: [main]
-    paths: ["skills/**", "scripts/validate_skills.py"]
 
 permissions:
   contents: read
@@ -18,4 +16,22 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python3 scripts/validate_skills.py
+      - name: Skill structure and frontmatter
+        run: python3 scripts/validate_skills.py
+      - name: Indexes, counts, and marketplace are in sync
+        run: python3 scripts/check_catalog.py
+      - name: No competing descriptions or dangling skill pointers
+        run: python3 scripts/check_overlap.py
+      - name: Bundled script tests
+        run: python3 -m unittest discover -s tests -v
+
+  plugin-manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install -g @anthropic-ai/claude-code
+      - name: Validate marketplace manifest
+        run: claude plugin validate --strict .

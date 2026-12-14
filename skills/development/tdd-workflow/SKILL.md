@@ -19,8 +19,9 @@ behavior.
 - Changing code with tricky edge cases where regressions are likely
 
 **Don't use when:** exploring an unknown API or prototyping UI layout (spike first, then test the
-kept design), changing structure without changing behavior (use `safe-refactor`), or deciding
-*what* to test across levels (use `test-plan-writer`).
+kept design), changing structure without changing behavior (use `safe-refactor`), deciding
+*what* to test across levels (use `test-plan-writer`), or pinning an already-reported bug with a
+failing test before fixing it (use `regression-test-from-bug`).
 
 ## Overview
 

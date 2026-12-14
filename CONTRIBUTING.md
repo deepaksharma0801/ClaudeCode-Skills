@@ -69,11 +69,19 @@ Every skill is written against the quality bar in [docs/QUALITY.md](docs/QUALITY
 
 - [ ] Frontmatter parses as valid YAML
 - [ ] `python3 scripts/validate_skills.py` passes
+- [ ] `python3 scripts/check_catalog.py --fix` run, then it passes (README row and category
+      README line added by hand; counts and `marketplace.json` are fixed for you)
+- [ ] `python3 scripts/check_overlap.py` passes; close neighbors name each other under
+      "Don't use when"
+- [ ] Bundled scripts have tests in `tests/` and `python3 -m unittest discover -s tests` passes
+- [ ] Evals run at least once with `claude plugin eval` (see README › Evals), and the skill
+      fires on its own trigger cases
 - [ ] `description` is under 200 characters and names its trigger condition
 - [ ] Folder name matches `name`
 - [ ] All template sections filled in
 - [ ] Tested in Claude Code or the Claude web interface at least once
 - [ ] README list updated if you added an entry
+- [ ] `CHANGELOG.md` entry under the next version
 
 ## Review
 

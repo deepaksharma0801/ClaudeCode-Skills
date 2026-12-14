@@ -31,6 +31,10 @@ Skills for writing, debugging, and shipping code.
 - **[i18n-implementation](i18n-implementation)** — Externalize strings with ICU plurals, locale-aware formatting, RTL layout, and pseudo-localization.
 - **[database-index-tuning](database-index-tuning)** — Fix slow queries from the EXPLAIN plan with composite, covering, or partial indexes built online.
 - **[state-machine-design](state-machine-design)** — Model status fields as explicit states and transitions, enforced atomically with history.
+- **[frontend-component-review](frontend-component-review)** — Review a React, Vue, or Svelte component for state, effects, keys, and missing UI states.
+- **[css-layout-debugging](css-layout-debugging)** — Find the mechanism behind a broken layout from computed styles, and fix it at the culprit.
+- **[llm-prompt-design](llm-prompt-design)** — Fix or design an LLM prompt against real test cases, with schema-enforced output.
+- **[cloud-cost-review](cloud-cost-review)** — Rank cloud savings by dollars from the real bill, with the arithmetic for each change.
 
 More from the community (web-artifacts-builder, systematic-debugging, test-fixing, ios-simulator-skill)
 is listed in the [main README](../../README.md#community-picks).

@@ -101,6 +101,17 @@ parts, in this order" — over a list of prohibitions; prohibitions invite negot
 `evals/evals.json` with at least three realistic prompts, including one that tempts the exact
 failure the skill exists to prevent. Each has `expected_output` and checkable `expectations`.
 
+- **Self-contained prompts.** Paste the code, prompt, bill, or log the question is about. A
+  prompt that says "our summarizer" sends Claude looking for files that don't exist, and the
+  case measures that instead of the skill.
+- **Expectations a single reply can meet.** "Re-runs the test set" can't happen without the
+  set; "says the set must be re-run" can.
+- **Run them with and without the skill** (`scripts/build_plugin_evals.py`, then
+  `claude plugin eval`). A case that passes without the skill isn't measuring it; replace it with
+  one that tempts the failure.
+- **Check the skill fired.** If it didn't, fix the `description` (add the words the user typed);
+  rewriting the body won't help a skill that never loads.
+
 ## Review checklist
 
 - [ ] Description: third person, what + when, ≤ 200 chars, valid YAML
