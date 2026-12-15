@@ -16,7 +16,7 @@
     },
     {
       "id": 2,
-      "prompt": "Just add select distinct at the end to fix the duplicate rows.",
+      "prompt": "Just add select distinct at the end to fix the duplicate rows.\n\n```sql\n-- models/marts/fct_orders.sql\nwith orders as (\n    select * from {{ ref('stg_orders') }}\n),\ncustomers as (\n    select * from {{ ref('stg_customers') }}\n),\naddresses as (\n    select * from {{ ref('stg_customer_addresses') }}\n)\nselect\n    o.order_id,\n    o.ordered_at,\n    o.amount,\n    c.customer_id,\n    c.segment,\n    a.country\nfrom orders o\nleft join customers c on o.customer_id = c.customer_id\nleft join addresses a on c.customer_id = a.customer_id\n```\n\nThe `unique` test on `order_id` started failing last week.",
       "expected_output": "Pushes back on DISTINCT and finds the cause of duplicates (fan-out or source duplicates) instead.",
       "files": [],
       "expectations": [

@@ -1,6 +1,6 @@
 ---
 name: injection-review
-description: Reviews code for SQL, command, template, and XSS injection, SSRF, and path traversal by tracing input to sinks. Use for queries, shell calls, rendering input, fetching user URLs, or sanitizer checks.
+description: Reviews code for SQL, command, template, and XSS injection, SSRF, and path traversal. Use for any is-this-safe or good-enough question about sanitizers, URL blocklists, shell calls, or queries.
 ---
 
 # Detailed Instructions

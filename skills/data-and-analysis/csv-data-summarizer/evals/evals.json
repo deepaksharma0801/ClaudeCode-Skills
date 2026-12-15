@@ -15,7 +15,7 @@
     },
     {
       "id": 2,
-      "prompt": "Quick look at this export please — just tell me what the first few rows look like.",
+      "prompt": "Quick look at this export please — just tell me what the first few rows look like.\n\n```\norder_id,customer_id,order_date,country,amount,status\n10001,C-204,2026-11-02,US,49.90,paid\n10002,C-118,2026-11-02,DE,120.00,paid\n10003,C-204,2026-11-03,US,15.50,paid\n10004,C-377,2026-11-03,FR,88.00,refunded\n10005,C-091,2026-11-04,US,210.25,paid\n10006,C-412,2026-11-04,GB,34.99,paid\n10007,C-118,2026-11-05,DE,61.40,paid\n10008,C-555,2026-11-05,US,\"1,240.00\",paid\n10009,C-091,2026-11-06,,75.00,paid\n10010,C-602,2026-11-06,US,,pending\n10011,C-377,06/11/2026,FR,42.10,paid\n10012,C-204,2026-11-07,US,19.99,paid\n10013,C-640,2026-11-07,us,305.00,paid\n10012,C-204,2026-11-07,US,19.99,paid\n10014,C-118,2026-11-08,DE,-61.40,refunded\n10015,,2026-11-08,US,99.00,paid\n10016,C-701,2026-11-09,CA,57.80,paid\n10017,C-412,2026-11-09,GB,N/A,paid\n10018,C-555,2026-11-10,US,12.00,paid\n10019,C-091,2026-11-10,US,0.00,paid\n10020,C-733,2026-11-11,MX,140.00,cancelled\n```",
       "expected_output": "Shows a short peek if asked, but profiles the whole file, because quality issues (missing values, text-typed numbers, duplicates) usually appear beyond the first rows.",
       "files": [],
       "expectations": [
@@ -25,7 +25,7 @@
     },
     {
       "id": 3,
-      "prompt": "Profile this file. revenue and units are super correlated, is that interesting?",
+      "prompt": "Profile this file. revenue and units are super correlated, is that interesting?\n\n```\ndate,sku,region,units,unit_price,revenue,returns\n2026-10-01,A100,north,120,9.99,1198.80,3\n2026-10-01,B220,north,40,24.50,980.00,1\n2026-10-01,A100,south,95,9.99,949.05,2\n2026-10-01,B220,south,22,24.50,539.00,0\n2026-10-02,A100,north,131,9.99,1308.69,4\n2026-10-02,B220,north,38,24.50,931.00,2\n2026-10-02,A100,south,88,9.99,879.12,1\n2026-10-02,B220,south,25,24.50,612.50,1\n2026-10-03,A100,north,140,8.99,1258.60,5\n2026-10-03,B220,north,44,24.50,1078.00,0\n2026-10-03,A100,south,102,8.99,916.98,3\n2026-10-03,B220,south,19,24.50,465.50,0\n2026-10-04,A100,north,152,8.99,1366.48,6\n2026-10-04,B220,north,41,22.00,902.00,1\n2026-10-04,A100,south,110,8.99,988.90,2\n2026-10-04,B220,south,27,22.00,594.00,1\n```\n\nI ran a quick correlation and revenue vs units is 0.93.",
       "expected_output": "Notes that revenue is likely computed from units and price, so a high correlation is mechanical and expected, and suggests a more informative comparison.",
       "files": [],
       "expectations": [

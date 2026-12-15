@@ -7,6 +7,21 @@ Versions apply to the whole collection and to every plugin in
 - **Minor** (1.x.0): new skills, or a skill whose behavior changes noticeably
 - **Patch** (1.0.x): fixes to wording, examples, evals, scripts, or tooling
 
+## [1.3.1] - 2026-12-15
+
+### Fixed
+- The last 19 eval cases where the skill didn't load now load it (re-runs of those cases only).
+  - 10 prompts referred to a file, transcript, or draft that was never included, so Claude just
+    asked for it. They now include it: CSV exports, a Deployment YAML, meeting notes, commits,
+    a survey sample, a function, a design doc, and a spec. `dbt-model-review` case 2 got its SQL.
+  - `sql-from-question` case 3 asked to debug a query, which is `sql-query-reviewer`'s job. It now
+    asks for a query, with the same NOT IN trap.
+  - 6 descriptions name the quick questions they missed: `accessibility-audit`,
+    `chart-critique`, `dbt-model-review`, `injection-review`, `property-based-test-writer`,
+    `interview-scorecard-writer`; `sql-from-question` names the NULL check.
+- `weekly-status-update` kept updates over its 150-word limit. It now caps each theme at one
+  short line, drops chores, says each blocker once, and keeps notes to the user to one line.
+
 ## [1.3.0] - 2026-12-15
 
 First eval results for every category (1 run per case, 3-judge vote):
