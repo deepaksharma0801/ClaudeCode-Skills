@@ -1,6 +1,6 @@
 ---
 name: accessibility-audit
-description: Audits pages and components against WCAG 2.2 AA with located issues and code fixes. Use for a11y, keyboard, or screen-reader work, and for quick checks like whether a color pair passes contrast.
+description: Checks UI against WCAG 2.2 AA (color contrast, keyboard, screen readers) with located issues and code fixes. Use for a11y audits and quick questions like whether a text or brand color is readable.
 ---
 
 # Detailed Instructions

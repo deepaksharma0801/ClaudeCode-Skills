@@ -32,12 +32,18 @@ surfaces blockers and decisions the reader needs to act on.
    `git log --since="7 days ago" --author="$(git config user.name)" --oneline --no-merges`
    plus merged PRs if `gh` is available. Otherwise use the notes or tasks the user provides.
 2. Group work into 2–5 **themes** (a feature, a project, an incident), not by day or by commit.
-3. For each theme write one line: what is now true + the evidence (PR, metric, demo link).
+3. For each theme write one line of at most ~20 words: what is now true + the evidence (PR,
+   metric, demo link). Drop chores (lint, typo, version bumps, WIP) unless they changed something
+   the reader cares about.
 4. List **Blockers / Risks** with what is needed and from whom. If there are none, write "None".
+   Say each blocker once; don't repeat it under In progress or Decisions needed.
 5. List **Next week**: 2–4 concrete commitments.
-6. Add **Decisions needed** only if something is waiting on the reader.
-7. Keep the whole update under ~150 words. Match the tone the user asks for (Slack, email, doc).
-8. If the sources are thin, say what is missing and ask, rather than padding.
+6. Add **Decisions needed** only if something is waiting on the reader. Otherwise leave it out.
+7. Keep the update itself under ~150 words. Count them before sending, and cut until it fits.
+   Match the tone the user asks for (Slack, email, doc).
+8. Notes to the user (what you left out, what data is missing) go after the update, in one or
+   two short lines, so they don't end up pasted to the manager.
+9. If the sources are thin, say what is missing and ask, rather than padding.
 
 ## Output shape
 
@@ -47,7 +53,7 @@ surfaces blockers and decisions the reader needs to act on.
 **In progress**        what + how far + next milestone
 **Blockers / Risks**   what's needed, from whom, by when — or "None"
 **Next week**          2–4 commitments
-**Decisions needed**   only if something waits on the reader
+**Decisions needed**   only if something waits on the reader (else omit)
 ```
 
 ## Checklist
