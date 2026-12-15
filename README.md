@@ -85,15 +85,14 @@ majority decides.
 | Category | Cases | Pass with the skill | Pass without | Skill loaded |
 |:--|:--:|:--:|:--:|:--:|
 | Development | 102 | **88** | 54 | 92 |
-| Data & Analysis | 81 | **49** | 32 | 60 |
-| Security & QA | 85 | **64** | 47 | 50 |
-| Business & Communication | 78 | **40** | 21 | 58 |
-| **All** | **346** | **241** | **154** | **260** |
+| Data & Analysis | 81 | **53** | 39 | 73 |
+| Security & QA | 85 | **66** | 53 | 82 |
+| Business & Communication | 78 | **45** | 22 | 74 |
+| **All** | **346** | **252** | **168** | **321** |
 
-A skill can only help when it loads. After these runs, 56 skill descriptions in the last three
-categories were rewritten, and 11 eval prompts that mentioned a file without including it were
-fixed. Re-running the 76 cases where the skill hadn't loaded, it now loads in all 76. Those
-categories haven't been fully re-measured yet.
+A skill can only help when it loads. The last three categories were re-measured after 56 skill
+descriptions were rewritten and 11 eval prompts that mentioned a file without including it were
+fixed. The skill now loads in 229 of their 244 cases, up from 168.
 
 One run per case, so single cases can flip between runs; trust the totals more than any one
 case. The cases that still fail are listed in the [changelog](CHANGELOG.md) and its pull

@@ -7,6 +7,23 @@ Versions apply to the whole collection and to every plugin in
 - **Minor** (1.x.0): new skills, or a skill whose behavior changes noticeably
 - **Patch** (1.0.x): fixes to wording, examples, evals, scripts, or tooling
 
+## [1.3.2] - 2026-12-15
+
+Re-measured Data & Analysis, Security & QA, and Business & Communication after the 1.3.0 and
+1.3.1 description and eval fixes (1 run per case, 3-judge vote; Development unchanged):
+
+| Category | Cases | Pass with skill | Pass without | Skill loaded |
+|---|---|---|---|---|
+| Data & Analysis | 81 | 53 (was 49) | 39 (was 32) | 73 (was 60) |
+| Security & QA | 85 | 66 (was 64) | 53 (was 47) | 82 (was 50) |
+| Business & Communication | 78 | 45 (was 40) | 22 (was 21) | 74 (was 58) |
+
+Across all four categories: 252 of 346 pass with the skill, 168 without, and the skill loads in
+321. Part of the rise in "pass without" comes from the 11 prompts that now include their files.
+
+### Changed
+- README results table and note updated to the new numbers.
+
 ## [1.3.1] - 2026-12-15
 
 ### Fixed
