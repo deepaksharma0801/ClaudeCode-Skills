@@ -1,6 +1,6 @@
 ---
 name: customer-interview-guide
-description: Writes customer interview guides that ask about past behavior, not opinions or intent, and turns notes into evidence-backed findings. Use when planning or summarizing user interviews.
+description: Writes customer interview guides about past behavior, not opinions, and turns notes into evidence-backed findings. Use when planning or summarizing interviews, or judging what feedback proves.
 ---
 
 # Detailed Instructions

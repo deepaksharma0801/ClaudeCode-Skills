@@ -1,6 +1,6 @@
 ---
 name: meeting-notes-to-actions
-description: Turns a meeting transcript or notes into decisions, action items with owners and dates, and open questions. Use when a user shares meeting notes or a transcript and wants a summary or follow-ups.
+description: Turns meeting transcripts or notes into decisions, action items with one owner and a date each, and open questions. Use for follow-ups, action lists, or summaries from any meeting or call.
 ---
 
 # Detailed Instructions

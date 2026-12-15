@@ -1,6 +1,6 @@
 ---
 name: retro-facilitator
-description: Plans and writes up sprint or project retrospectives that turn raw feedback into themes, a few owned actions, and a check on last time's actions. Use when running a retro or summarizing retro notes.
+description: Plans and writes up retrospectives that turn feedback into themes, one to three owned actions, and a check on past actions. Use when running a retro or turning retro notes or actions into a summary.
 ---
 
 # Detailed Instructions

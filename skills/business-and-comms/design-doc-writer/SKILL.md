@@ -1,6 +1,6 @@
 ---
 name: design-doc-writer
-description: Writes a technical design doc with context, goals, non-goals, design, alternatives, risks, and a rollout plan. Use when the user asks for a design doc, RFC, tech spec, or proposal for a change.
+description: Writes and reviews technical design docs with context, goals, non-goals, alternatives, risks, and rollout. Use for a design doc, RFC, tech spec, or change proposal, or to review a draft.
 ---
 
 # Detailed Instructions

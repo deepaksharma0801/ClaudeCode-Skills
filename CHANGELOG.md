@@ -7,6 +7,30 @@ Versions apply to the whole collection and to every plugin in
 - **Minor** (1.x.0): new skills, or a skill whose behavior changes noticeably
 - **Patch** (1.0.x): fixes to wording, examples, evals, scripts, or tooling
 
+## [1.3.0] - 2026-12-15
+
+First eval results for every category (1 run per case, 3-judge vote):
+
+| Category | Cases | Pass with skill | Pass without | Skill loaded |
+|---|---|---|---|---|
+| Development | 102 | 88 | 54 | 92 |
+| Data & Analysis | 81 | 49 | 32 | 60 |
+| Security & QA | 85 | 64 | 47 | 50 |
+| Business & Communication | 78 | 40 | 21 | 58 |
+
+### Changed
+- README rewritten for first-time visitors: pitch, demo, install, results, before/after examples
+  from the eval runs, 12 highlighted skills, FAQ, and roadmap. Full skill lists live in each
+  category's README.
+- 56 descriptions in Data & Analysis, Security & QA, and Business & Communication now name the
+  short questions ("Is this safe?") and shortcuts ("just add a wait") they were missing, and
+  cover reviewing an existing draft. In the 76 cases where the skill hadn't loaded, it now loads
+  in 57 (re-run of those cases only; full re-measure pending).
+- Community links moved to `COMMUNITY.md`; the template, checks, evals, and repo layout moved to
+  `docs/WRITING_SKILLS.md`.
+- `check_catalog.py` checks that skills linked from the README exist; category READMEs remain
+  the complete index.
+
 ## [1.2.0] - 2026-12-14
 
 Development skills: 88/102 eval cases pass with the skill, 54/102 without; the skill loaded in

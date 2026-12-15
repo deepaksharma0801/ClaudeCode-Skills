@@ -85,6 +85,14 @@ majority decides.
 | Category | Cases | Pass with the skill | Pass without | Skill loaded |
 |:--|:--:|:--:|:--:|:--:|
 | Development | 102 | **88** | 54 | 92 |
+| Data & Analysis | 81 | **49** | 32 | 60 |
+| Security & QA | 85 | **64** | 47 | 50 |
+| Business & Communication | 78 | **40** | 21 | 58 |
+| **All** | **346** | **241** | **154** | **260** |
+
+A skill can only help when it loads. After these runs, 56 skill descriptions in the last three
+categories were rewritten. Re-running the 76 cases where the skill hadn't loaded, it now loads in
+57. Those categories haven't been fully re-measured yet.
 
 One run per case, so single cases can flip between runs; trust the totals more than any one
 case. The cases that still fail are listed in the [changelog](CHANGELOG.md) and its pull
@@ -202,10 +210,11 @@ edit it to match your team's conventions.
 ## Roadmap
 
 - [x] Plugin marketplace: install a category with one command
-- [x] Evals for every skill, measured with and without it, for Development
-- [ ] Measured results for Data & Analysis, Security & QA, and Business & Communication
+- [x] Evals for every skill, measured with and without it, in all four categories
+- [ ] Re-measure Data & Analysis, Security & QA, and Business & Communication after the
+      description fixes
+- [ ] Fix the cases that still fail, starting with the categories that pass least
 - [ ] Three runs per case, to cut judge noise
-- [ ] Fix the 14 Development cases that still fail
 
 Want a skill that isn't here? [Open an issue](https://github.com/deepaksharma0801/ClaudeCode-Skills/issues)
 with the task and the mistake Claude makes on it today.

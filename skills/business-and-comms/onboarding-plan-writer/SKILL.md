@@ -1,6 +1,6 @@
 ---
 name: onboarding-plan-writer
-description: Writes a 30/60/90-day onboarding plan for a new hire with week-one setup, a first shipped task, named contacts, and checkable milestones. Use when a manager is preparing for a new team member.
+description: Writes 30/60/90-day onboarding plans with week-one setup, a first shipped task, named contacts, and milestones. Use when preparing for a new hire or when a new hire is ramping slowly.
 ---
 
 # Detailed Instructions

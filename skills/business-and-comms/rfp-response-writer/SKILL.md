@@ -1,6 +1,6 @@
 ---
 name: rfp-response-writer
-description: Writes RFP and security-questionnaire responses that answer every requirement, track compliance in a matrix, avoid overclaiming, and carry win themes. Use when responding to an RFP or tender.
+description: Writes RFP and security-questionnaire answers that address every requirement, track compliance, never overclaim, and carry win themes. Use when answering an RFP, tender, or questionnaire item.
 ---
 
 # Detailed Instructions

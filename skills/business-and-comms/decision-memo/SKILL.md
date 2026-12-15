@@ -1,6 +1,6 @@
 ---
 name: decision-memo
-description: Writes a one-page decision memo that frames the choice, compares options on the criteria that matter, and makes a clear recommendation. Use when a user must choose between options or wants buy-in.
+description: Writes or cuts down one-page decision memos that frame the choice, compare options on agreed criteria, and lead with a recommendation. Use when choosing between options, vendors, or plans.
 ---
 
 # Detailed Instructions

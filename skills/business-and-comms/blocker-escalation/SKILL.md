@@ -1,6 +1,6 @@
 ---
 name: blocker-escalation
-description: Writes an escalation for a stalled blocker with the impact, what was tried, options, and one dated decision. Use when you need someone senior or another team to unblock work.
+description: Writes or tightens escalations for a stalled blocker, leading with one dated decision, the impact, what was tried, and options. Use when another team or a senior must unblock work, or to fix a draft.
 ---
 
 # Detailed Instructions

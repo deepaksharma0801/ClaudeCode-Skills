@@ -1,6 +1,6 @@
 ---
 name: runbook-writer
-description: Writes an operational runbook for an alert or routine task with triage steps, exact commands, decision points, rollback, and escalation. Use when asked for a runbook, playbook, or on-call doc.
+description: Writes and reviews runbooks for an alert or routine task with triage steps, exact commands, decision points, rollback, and escalation. Use for a runbook, playbook, or on-call doc, or to check one.
 ---
 
 # Detailed Instructions

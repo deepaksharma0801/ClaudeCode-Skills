@@ -1,6 +1,6 @@
 ---
 name: help-center-article
-description: Writes help center and knowledge base articles that answer one task, with a searchable title, numbered steps, exact UI labels, and troubleshooting. Use when documenting a feature for customers.
+description: Writes help center and knowledge base articles for one task with a searchable title, numbered steps, exact UI labels, and troubleshooting. Use when turning a feature or spec into customer docs.
 ---
 
 # Detailed Instructions
