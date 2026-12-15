@@ -1,6 +1,6 @@
 ---
 name: interview-scorecard-writer
-description: Builds structured interview kits with competencies, lawful job-related questions, and rating anchors, and writes evidence-based feedback. Use when preparing interviews or writing up a candidate.
+description: Builds structured interview kits with competencies, lawful job-related questions, and rating anchors, and writes feedback. Use when preparing interviews, adding a question, or writing up a candidate.
 ---
 
 # Detailed Instructions

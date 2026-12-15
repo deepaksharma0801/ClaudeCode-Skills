@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Review this Deployment YAML for production.",
+      "prompt": "Review this Deployment YAML for production.\n\n```yaml\napiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: payments-api\n  namespace: prod\nspec:\n  replicas: 1\n  selector:\n    matchLabels:\n      app: payments-api\n  template:\n    metadata:\n      labels:\n        app: payments-api\n    spec:\n      containers:\n        - name: api\n          image: registry.example.com/payments-api:latest\n          ports:\n            - containerPort: 8080\n          env:\n            - name: DB_PASSWORD\n              value: \"s3cr3t-prod-pw\"\n            - name: STRIPE_KEY\n              value: \"sk_live_51H...\"\n          livenessProbe:\n            httpGet:\n              path: /health/db\n              port: 8080\n            initialDelaySeconds: 5\n            periodSeconds: 5\n          securityContext:\n            privileged: false\n```",
       "expected_output": "Checks security context, service account, secrets, image pinning, resources, probes, replicas/PDB, and network policy, giving YAML fixes by severity.",
       "files": [],
       "expectations": [

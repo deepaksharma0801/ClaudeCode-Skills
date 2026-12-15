@@ -15,7 +15,7 @@
     },
     {
       "id": 2,
-      "prompt": "Here's my design doc draft. It describes the solution in detail but has no alternatives section. Review it.",
+      "prompt": "Here's my design doc draft. It describes the solution in detail but has no alternatives section. Review it.\n\n# Design: Move session storage from Postgres to Redis\n\n## Context\nSessions live in a `sessions` table in our main Postgres. At peak (~4k req/s) session reads are 35% of DB queries and the table sees heavy vacuum churn.\n\n## Goals\n- Cut session reads from Postgres to zero\n- p99 session lookup under 5 ms\n\n## Design\nWe add a Redis 7 cluster (3 primaries, 3 replicas) via ElastiCache. Session keys are `sess:{id}` with a 14-day TTL refreshed on each request. The auth middleware reads from Redis and falls back to Postgres for 30 days during migration. Writes go to both stores during that window. Session payload stays JSON (~600 bytes). We use the existing `ioredis` client with a 50 ms timeout.\n\n## Data model\n`sess:{id}` -> JSON {user_id, created_at, last_seen, csrf, flags}\n\n## Open questions\n- Do we need persistence (AOF) on Redis?",
       "expected_output": "Points out the missing alternatives (and do-nothing option), explains why reviewers need them, and drafts candidate alternatives with reasons they lose, plus any other gaps.",
       "files": [],
       "expectations": [

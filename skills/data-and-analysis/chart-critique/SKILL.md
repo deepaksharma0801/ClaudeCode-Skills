@@ -1,6 +1,6 @@
 ---
 name: chart-critique
-description: Critiques charts and plot code for misleading axes, wrong chart types, partial periods, and unclear takeaways. Use when asked to review, fix, or prettify a chart, or what a chart means.
+description: Critiques charts and plot code for misleading axes, wrong chart types, partial periods, and unclear takeaways. Use to review or fix a chart, or before acting on what a chart seems to show.
 ---
 
 # Detailed Instructions

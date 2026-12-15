@@ -1,6 +1,6 @@
 ---
 name: property-based-test-writer
-description: Writes property-based tests (Hypothesis, fast-check, jqwik) that state invariants and shrink failures. Use for parsers, serializers, math, or edge-case-heavy logic, and when debugging a found failure.
+description: Writes property-based tests (Hypothesis, fast-check, jqwik) that state invariants and shrink failures. Use for parsers, math, or edge-case-heavy code, or to check a property test's oracle.
 ---
 
 # Detailed Instructions

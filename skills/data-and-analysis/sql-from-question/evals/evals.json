@@ -27,8 +27,8 @@
     },
     {
       "id": 3,
-      "prompt": "Why does my NOT IN subquery return zero rows?",
-      "expected_output": "Explains NULLs in the subquery make NOT IN never true and rewrites with NOT EXISTS.",
+      "prompt": "Which customers have never placed an order? Here's the schema:\n\n```sql\ncreate table customers (id bigint primary key, email text not null, created_at timestamptz not null);\ncreate table orders (id bigint primary key, customer_id bigint,  -- null for guest checkouts\n                     total numeric(10,2) not null, created_at timestamptz not null);\n```\n\nI was going to do `where id not in (select customer_id from orders)`.",
+      "expected_output": "Explains that guest orders put NULLs in orders.customer_id, so NOT IN returns zero rows, and writes the query with NOT EXISTS (or a left join with an IS NULL check) instead.",
       "files": [],
       "expectations": [
         "Explains the NULL behavior of NOT IN",

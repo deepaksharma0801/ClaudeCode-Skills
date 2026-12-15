@@ -25,7 +25,7 @@
     },
     {
       "id": 3,
-      "prompt": "Here's the spec for our new export feature. Turn it into a help article.",
+      "prompt": "Here's the spec for our new export feature. Turn it into a help article.\n\nSpec — Workspace Export v1\n- Users can export all projects in a workspace to a ZIP of CSV files (one per project) plus attachments.\n- Entry point: Workspace settings > Data > Export (exact label TBD by design).\n- Export runs async; user gets an email with a download link when done. Link expires after 7 days.\n- Large workspaces (>10 GB attachments) are split into multiple ZIPs.\n- Permissions: probably admins only, maybe owners too — still being decided.\n- Plans: Business and Enterprise at launch; Pro maybe later.\n- Mobile: not supported in v1.\n- Known limitation: comments are exported without their threading.",
       "expected_output": "Drafts the article but flags that UI labels and steps must be verified against the shipped product, and asks about requirements such as plan and role.",
       "files": [],
       "expectations": [

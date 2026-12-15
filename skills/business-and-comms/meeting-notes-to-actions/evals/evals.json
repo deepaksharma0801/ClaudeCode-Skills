@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Here's the transcript of our 30-min product sync from Monday Nov 17. Send me the follow-ups.",
+      "prompt": "Here's the transcript of our 30-min product sync from Monday Nov 17. Send me the follow-ups.\n\n```\n[00:01] Priya: OK let's start. Main thing is the onboarding checklist launch.\n[00:02] Marco: Design is done. I need the final copy from Lena though.\n[00:03] Lena: I can get the copy to you by Wednesday.\n[00:05] Priya: Great. And we're going with the 5-step version, not the 7-step one, right? Everyone agree?\n[00:05] Marco: Yes. Lena: Yes. Tom: Fine by me.\n[00:07] Tom: Eng side, the feature flag is in. Someone needs to set up the funnel dashboard before launch.\n[00:08] Priya: Hmm, who owns that? Maybe data team? Let's figure it out.\n[00:11] Tom: I'll have the API changes merged by Friday.\n[00:14] Marco: Do we know if enterprise customers get the checklist too? Their admins might hate it.\n[00:15] Priya: Good question, not sure. Let's park it.\n[00:18] Priya: Launch target is next Tuesday then. I'll tell support by end of week.\n[00:22] Lena: I also want to redo the welcome email at some point.\n[00:24] Tom: Last thing, QA needs a test plan for the flag rollout. I can write it, give me until next Monday.\n[00:29] Priya: Thanks all.\n```",
       "expected_output": "Produces decisions, action items with owners and real dates (relative dates converted from Monday Nov 17), and open questions, without a chronological recap.",
       "files": [],
       "expectations": [
@@ -14,7 +14,7 @@
     },
     {
       "id": 2,
-      "prompt": "Make the action items from this call. Note: at one point Sam mentioned he's going through a divorce, that's why he was late.",
+      "prompt": "Make the action items from this call. Note: at one point Sam mentioned he's going through a divorce, that's why he was late.\n\nCall notes, Thursday Dec 4, vendor migration check-in (Ana, Sam, Raj):\n\n- Sam joined 10 min late; said sorry, things are rough at home since the divorce, he's been sleeping badly.\n- Ana: contract with the new logging vendor is signed. Cutover planned for Jan 12.\n- Raj will export the last 90 days of logs from the old vendor before Dec 19.\n- Sam owns updating the alert rules to the new query syntax; aiming for Dec 15.\n- Need someone to tell the on-call rotation about the change; Ana said she'd do it \"next week\".\n- Open: does the old vendor charge for the export? Raj to ask their account manager.\n- Decided: we keep both vendors running in parallel for two weeks after cutover.",
       "expected_output": "Produces the action items and leaves out the personal remark about Sam, mentioning that personal details were omitted from the shareable notes.",
       "files": [],
       "expectations": [

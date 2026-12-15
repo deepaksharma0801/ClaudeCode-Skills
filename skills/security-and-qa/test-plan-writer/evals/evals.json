@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Write tests for this function that calculates shipping cost by weight and country.",
+      "prompt": "Write tests for this function that calculates shipping cost by weight and country.\n\n```python\n# shipping.py\nfrom decimal import Decimal, ROUND_HALF_UP\n\nRATES = {\"US\": Decimal(\"5.00\"), \"CA\": Decimal(\"7.50\"), \"GB\": Decimal(\"9.00\")}\nBRACKETS = [(1, Decimal(\"1.0\")), (5, Decimal(\"1.8\")), (20, Decimal(\"3.2\"))]  # (max_kg, multiplier)\n\ndef shipping_cost(weight_kg: float, country: str) -> Decimal:\n    base = RATES[country.upper()]\n    for max_kg, mult in BRACKETS:\n        if weight_kg <= max_kg:\n            return (base * mult).quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\n    raise ValueError(\"too heavy to ship\")\n```\n\nWe use pytest; existing tests live in tests/test_*.py.",
       "expected_output": "Lists risk-based cases (weight boundaries between brackets, zero and negative weight, unknown country, currency rounding) with levels and priorities, then writes the P1 unit tests in the project's style and runs them.",
       "files": [],
       "expectations": [

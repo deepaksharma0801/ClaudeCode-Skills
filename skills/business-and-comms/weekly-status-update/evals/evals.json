@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Turn these 23 commit messages into my weekly update for my manager.",
+      "prompt": "Turn these 23 commit messages into my weekly update for my manager.\n\n```\nfix: null check in invoice pdf renderer\nfeat(billing): add proration preview endpoint\ntest: proration edge cases for mid-cycle downgrade\nrefactor: extract tax calc into TaxService\nfix: rounding error on EUR invoices (off by 0.01)\nfeat(billing): show proration preview in plan change modal\nchore: bump stripe-node to 14.2\ndocs: billing README update\nfix: flaky test in subscription_spec\nfeat(billing): proration preview behind flag billing.proration_preview\nwip\nfix: typo\nfeat(export): CSV export for invoices list\nfeat(export): add date range filter to export\nfix(export): timezone off by one day in export filenames\ntest(export): cover empty date range\nchore: lint\nperf: add index on invoices(account_id, created_at)\nperf: invoices list p95 from 1.8s to 300ms\nfix: handle deleted customers in export\nrevert \"chore: lint\"\nchore: lint again\nfeat(billing): enable proration preview for 10% of accounts\n```\n\nStill waiting on finance to sign off on the EUR rounding change before it's announced. Next week I'm planning to roll proration to 100% and start on dunning emails.",
       "expected_output": "Groups the commits into 2-5 outcome themes with evidence, adds blockers (or None) and next week's commitments, stays under about 150 words, and doesn't paste commit messages.",
       "files": [],
       "expectations": [
