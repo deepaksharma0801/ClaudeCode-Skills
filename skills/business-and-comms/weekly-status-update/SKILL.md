@@ -41,8 +41,8 @@ surfaces blockers and decisions the reader needs to act on.
 6. Add **Decisions needed** only if something is waiting on the reader. Otherwise leave it out.
 7. Keep the update itself under ~150 words. Count them before sending, and cut until it fits.
    Match the tone the user asks for (Slack, email, doc).
-8. Notes to the user (what you left out, what data is missing) go after the update, in one or
-   two short lines, so they don't end up pasted to the manager.
+8. After the update, add at most one line (under ~25 words) for the user, such as what you left
+   out or which number is missing. Don't list the dropped items; the whole reply stays short.
 9. If the sources are thin, say what is missing and ask, rather than padding.
 
 ## Output shape

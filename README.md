@@ -91,8 +91,9 @@ majority decides.
 | **All** | **346** | **241** | **154** | **260** |
 
 A skill can only help when it loads. After these runs, 56 skill descriptions in the last three
-categories were rewritten. Re-running the 76 cases where the skill hadn't loaded, it now loads in
-57. Those categories haven't been fully re-measured yet.
+categories were rewritten, and 11 eval prompts that mentioned a file without including it were
+fixed. Re-running the 76 cases where the skill hadn't loaded, it now loads in all 76. Those
+categories haven't been fully re-measured yet.
 
 One run per case, so single cases can flip between runs; trust the totals more than any one
 case. The cases that still fail are listed in the [changelog](CHANGELOG.md) and its pull
