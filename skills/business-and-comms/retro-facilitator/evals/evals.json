@@ -16,7 +16,7 @@
     },
     {
       "id": 2,
-      "prompt": "Our retro produced 12 action items for the team. Can you format them nicely?",
+      "prompt": "Our retro produced 12 action items for the team. Can you format them nicely?\n\n1. Improve communication with design\n2. Fix flaky tests\n3. Fewer meetings\n4. Write better tickets\n5. Speed up CI\n6. Document the release process\n7. More pairing\n8. Celebrate wins more\n9. Clean up the backlog\n10. Be on time to standup\n11. Review PRs faster\n12. Look into a new monitoring tool\n\nOwner for all of them: the team.",
       "expected_output": "Formats them but recommends cutting to one to three with individual owners, explaining that long lists don't get done.",
       "files": [],
       "expectations": [

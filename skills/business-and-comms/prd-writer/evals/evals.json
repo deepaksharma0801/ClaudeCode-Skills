@@ -26,7 +26,7 @@
     },
     {
       "id": 3,
-      "prompt": "Add the database schema and the exact button layout to the PRD requirements section.",
+      "prompt": "Add the database schema and the exact button layout to the PRD requirements section.\n\nCurrent requirements section of the PRD:\n\n> ## Requirements\n> | ID | Priority | Requirement | Acceptance criteria |\n> |---|---|---|---|\n> | R1 | P0 | A team admin can invite members to a shared workspace by email | Invite arrives within 1 min; accepting adds the member with Viewer role |\n> | R2 | P0 | Members can find any note in the workspace from search | Search returns workspace notes the member can access, ranked by recency |\n> | R3 | P1 | An admin can change a member's role | Role change applies on next page load; audit log records who and when |\n>\n> Design doc: TBD (owner: Sam). Figma: link pending.\n\nThe schema I want to add: `workspaces(id, name, owner_id)`, `workspace_members(workspace_id, user_id, role, invited_at)`, `notes.workspace_id` nullable FK. Button layout: \"Invite\" primary button top-right of the members list, \"Remove\" as a red text link in each row, role dropdown left of it.",
       "expected_output": "Keeps the PRD focused on outcomes and constraints, and points the schema to the design doc and the layout to design work.",
       "files": [],
       "expectations": [

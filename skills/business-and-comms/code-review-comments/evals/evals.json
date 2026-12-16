@@ -14,7 +14,7 @@
     },
     {
       "id": 2,
-      "prompt": "Review this diff and write my comments: renames 12 variables, adds a new endpoint without auth check, and has inconsistent quote styles.",
+      "prompt": "Review this diff and write my comments: renames 12 variables, adds a new endpoint without auth check, and has inconsistent quote styles.\n\n```diff\n--- a/api/routes/reports.py\n+++ b/api/routes/reports.py\n@@ -1,22 +1,38 @@\n from fastapi import APIRouter, Depends\n from api.auth import require_user\n-from api.db import get_session\n+from api.db import get_session\n+from api.models import Report\n\n router = APIRouter()\n\n @router.get(\"/reports/{report_id}\")\n-def get_report(report_id: int, user=Depends(require_user), s=Depends(get_session)):\n-    r = s.get(Report, report_id)\n-    if r.owner_id != user.id:\n+def get_report(report_id: int, current_user=Depends(require_user), session=Depends(get_session)):\n+    report = session.get(Report, report_id)\n+    if report.owner_id != current_user.id:\n         raise HTTPException(403)\n-    return r\n+    return report\n+\n+@router.get('/reports/{report_id}/export')\n+def export_report(report_id: int, session=Depends(get_session)):\n+    report = session.get(Report, report_id)\n+    rows = session.execute(report.query).all()\n+    return {'filename': f\"{report.name}.csv\", \"rows\": [dict(r) for r in rows]}\n```\n\n(The other 9 renames are similar: `s` -> `session`, `u` -> `current_user`, `r` -> `report` across three files.)",
       "expected_output": "A review summary that requests changes, with a blocking issue for the missing authorization check, and the style points batched into one non-blocking nitpick or left to the formatter.",
       "files": [],
       "expectations": [
@@ -25,7 +25,7 @@
     },
     {
       "id": 3,
-      "prompt": "My reviewer comment is 'This is a terrible approach.' Rewrite it.",
+      "prompt": "My reviewer comment is 'This is a terrible approach.' Rewrite it.\n\nIt's on this change in the order sync job:\n\n```python\ndef sync_orders(order_ids):\n    for order_id in order_ids:            # usually 5,000-20,000 ids per run\n        order = db.query(Order).get(order_id)\n        resp = requests.post(ERP_URL, json=order.to_dict())   # one HTTP call per order\n        order.synced_at = datetime.utcnow()\n        db.commit()                        # commit per order\n```\n\nThe ERP API supports a batch endpoint that takes up to 500 orders per request.",
       "expected_output": "Asks what the concrete concern is (or infers it from context) and rewrites the comment with a label, the specific issue, why it matters, and a proposed alternative, without judgmental language.",
       "files": [],
       "expectations": [
