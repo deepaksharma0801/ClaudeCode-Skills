@@ -254,6 +254,12 @@ class ProfileCsv(TempDirTest):
         self.assertIn("40.0% missing", result.stdout)
         self.assertIn("id ~ score: r = 0.99", result.stdout)
 
+    def test_reads_pasted_data_from_stdin(self):
+        result = run(self.S, "-", stdin="id;city\n1;NYC\n2;\n2;SF\n")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("3 rows x 2 columns (semicolon-separated)", result.stdout)
+        self.assertIn("| city | text | 2 | 1 | 2 |", result.stdout)
+
 
 class LogPatterns(TempDirTest):
     S = script("data-and-analysis/log-triage/scripts/log_patterns.py")

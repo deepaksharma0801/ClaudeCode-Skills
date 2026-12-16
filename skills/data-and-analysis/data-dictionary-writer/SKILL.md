@@ -46,6 +46,7 @@ precise descriptions, and lists open questions for the owner.
 
 3. State the grain in one sentence ("one row per order line item") and prove it:
    `SELECT key_cols, COUNT(*) FROM t GROUP BY key_cols HAVING COUNT(*) > 1` returns 0 rows.
+   If you can't run it, put the query right under the grain line for the user to run.
 4. List the primary key, foreign keys (and what they join to), and any soft-delete or versioning
    columns (`deleted_at`, `valid_from`/`valid_to`, `is_current`).
 
@@ -64,7 +65,8 @@ precise descriptions, and lists open questions for the owner.
    - **Nulls:** null % and what NULL means
    - **Source/derivation:** if computed, how
    - **Quirks:** known bad ranges, backfills, changed definitions ("before 2025-04 includes tax")
-7. Mark PII and sensitive columns (email, phone, address, IP, free text) and their access rule.
+7. Mark PII and sensitive columns (email, phone, address, IP, free text) and their access rule,
+   with a **PII** tag in that column's row of the table, not only in prose.
 
 ### 5. Write the table header
 

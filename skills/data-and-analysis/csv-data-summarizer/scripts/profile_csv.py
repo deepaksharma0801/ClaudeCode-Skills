@@ -11,7 +11,9 @@ The delimiter is sniffed (comma, tab, semicolon, pipe). Values like "", "NA", "N
 """
 import argparse
 import csv
+import io
 import math
+import os
 import re
 import statistics
 import sys
@@ -84,12 +86,18 @@ def fmt(x):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("path")
+    ap.add_argument("path", help="CSV/TSV file, or - to read from stdin (pasted data)")
     ap.add_argument("--max-rows", type=int, default=0, help="profile only the first N rows (0 = all)")
     ap.add_argument("--corr", type=float, default=0.5, help="report correlations with |r| >= this")
     args = ap.parse_args()
 
-    with open(args.path, newline="", encoding="utf-8-sig", errors="replace") as fh:
+    if args.path in ("-", "/dev/stdin") or not os.path.isfile(args.path):
+        # Pipes can't seek, so read everything into memory first.
+        src = sys.stdin if args.path == "-" else open(args.path, encoding="utf-8-sig", errors="replace")
+        opened = io.StringIO(src.read().lstrip("\ufeff"), newline="")
+    else:
+        opened = open(args.path, newline="", encoding="utf-8-sig", errors="replace")
+    with opened as fh:
         head = fh.read(64 * 1024)
         fh.seek(0)
         try:

@@ -78,6 +78,9 @@ This skill detects outliers with robust statistics within the right segment, tra
 
 8. Show the key number with and without treatment ("mean order value $84 → $71 after removing
    112 duplicated rows"). If the conclusion flips, say so prominently.
+9. When asked what to report, open with the answer, not the procedure: report the result both
+   ways, and say plainly that a decision should not rest on one customer or one order. Then
+   give the steps to produce the numbers.
 
 ## Checklist
 

@@ -57,7 +57,10 @@ definition card.
    | Denominator (ratios) | who is eligible: all signups? only those who reached step 1? |
 
 4. **Prefer definitions that resist gaming and drift:** a key action over "logged in"; a fixed
-   eligibility rule for denominators.
+   eligibility rule for denominators. If the user proposes "logged in" (or "any event") because
+   it's easy, say why it overstates use (auto-login, background sessions, users who log in and
+   leave), ask or state what decision the metric serves, and propose a key-action definition for
+   that purpose before writing anything up. Keep login-based as a secondary metric if they want.
 
 ### 3. Edge cases and SQL
 

@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Add data tests to every column in our dim_customers dbt model — not_null and unique on all of them.",
+      "prompt": "Add data tests to every column in our dim_customers dbt model — not_null and unique on all of them.\n\nColumns: customer_id, email, first_name, last_name, country, signup_source, created_at, updated_at, lifetime_value, is_deleted. It's rebuilt nightly at 02:00 UTC from the app database; finance's revenue dashboard and the marketing email sync both read from it.",
       "expected_output": "Pushes back on blanket tests, identifies the grain key and the columns consumers rely on, proposes a focused set with severities (unique/not_null on the key, accepted values and relationships where they matter, freshness), and explains alert fatigue.",
       "files": [],
       "expectations": [

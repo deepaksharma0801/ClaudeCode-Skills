@@ -11,7 +11,8 @@
         "Recommends scanning all history because the repo is going public",
         "Never prints full secret values",
         "Ends with SAFE or BLOCKED"
-      ]
+      ],
+      "no_material_ok": true
     },
     {
       "id": 2,

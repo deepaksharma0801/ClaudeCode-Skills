@@ -39,6 +39,8 @@ idiom.
 3. **Catch narrowly, at the right level:** catch the specific exception the code can handle
    (`requests.Timeout`, `IntegrityError`), not `Exception`, and only where there's a real
    response (retry, fallback, user message). Otherwise let it bubble to a top-level handler.
+   (In Python, `except Exception` hides bugs like `NameError` and `TypeError`; it does not catch
+   `KeyboardInterrupt` or `SystemExit`, which only bare `except:` or `BaseException` do.)
 4. **Timeouts on every external call:** HTTP clients (`requests` has no default timeout), DB
    statement timeouts, queue receives. Timeouts should fit inside the caller's own deadline.
 5. **Retries:** only for transient errors (timeouts, 429, 503), with exponential backoff +

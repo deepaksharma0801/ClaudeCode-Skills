@@ -69,12 +69,17 @@ anything that needs attention faster than someone would look.
    trends, then breakdowns for diagnosis. Top-left is the most important tile.
 7. **Filters:** only the ones the audience actually uses (date range, region, plan). Default to
    the time window that matches the cadence. Note which tiles ignore a filter.
-8. Aim for ≤ 12 tiles on the first screen. More belongs on a drill-down page.
+8. Aim for ≤ 12 tiles on the first screen. More belongs on a drill-down page. When asked to put
+   "every metric" on one page, don't stop at pushing back: draft the first screen (the decisions
+   it serves and the tiles for each), the drill-down pages the rest of the metrics live on, and a
+   searchable metric catalog for "find anything".
 
 ### 5. Alerts and ownership
 
 9. Anything that needs action faster than the dashboard is checked becomes an **alert** with a
-   threshold, a duration, and a recipient — not just a red tile.
+   threshold, a duration, and a recipient — not just a red tile. Write a concrete starting value
+   for each ("error rate > 2% for 5 min, page the on-call; > 1% for 15 min, Slack #ops"), marked
+   to tune against history, rather than "above your threshold".
 10. Name an owner and a data freshness expectation ("updates hourly; stale after 3h") and show
     the last-refreshed time on the dashboard.
 

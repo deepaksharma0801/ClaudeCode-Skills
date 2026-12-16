@@ -1,6 +1,6 @@
 ---
 name: data-quality-checks
-description: Designs data quality tests for tables and pipelines, covering freshness, volume, uniqueness, nulls, ranges, and integrity. Use when adding dbt or pipeline tests, or after bad data reached a report.
+description: Designs data quality tests (freshness, volume, keys, nulls, ranges, integrity) for tables and pipelines. Use when adding dbt or pipeline tests, testing every column, or after bad data hit a report.
 ---
 
 # Detailed Instructions
@@ -32,7 +32,8 @@ Expectations, Soda, or plain SQL assertions.
 
 1. Identify the table, its **grain** (one row per what), who consumes it, and how it is loaded
    (full refresh, incremental, streaming).
-2. Propose checks across these dimensions, only where they apply:
+2. Propose checks across these dimensions, only where they apply. Every proposal for a table
+   that gets loaded includes a freshness and a volume check, even when you push back on the rest:
    - **Freshness:** max(loaded_at or event time) within an expected lag.
    - **Volume:** row count for the latest load within a range of recent loads (e.g. ±30% of the
      7-day median), and never zero.
@@ -45,11 +46,16 @@ Expectations, Soda, or plain SQL assertions.
 3. Give each check a **severity**: `error` (stop the pipeline / block publishing) or `warn` (alert
    only). Grain and freshness checks are usually `error`.
 4. Use thresholds derived from history when possible; if no history is available, say the
-   threshold is an initial guess to tune.
-5. Write the checks in the user's tool. Default to dbt `schema.yml` tests plus SQL for checks dbt
+   threshold is an initial guess to tune. Never write an exact-equality volume check ("exactly
+   2,000,000 rows a day"), even when asked: real volume varies by weekday and season, so it fails
+   on normal days. Write the range version and explain the swap.
+5. Push back on blanket tests ("not_null and unique on every column"): `unique` belongs on the
+   grain key, `not_null` on columns consumers rely on. Tests that fail on correct data train
+   people to ignore failures.
+6. Write the checks in the user's tool. Default to dbt `schema.yml` tests plus SQL for checks dbt
    lacks; otherwise plain SQL queries that return failing rows.
-6. Say where each check runs (after load, before publish) and who is alerted.
-7. If investigating a past incident, add a check that would have caught it, and name it after the
+7. Say where each check runs (after load, before publish) and who is alerted.
+8. If investigating a past incident, add a check that would have caught it, and name it after the
    failure mode.
 
 ## Checklist

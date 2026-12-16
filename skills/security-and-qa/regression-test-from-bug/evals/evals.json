@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Users report that CSV export drops rows when a field contains a newline inside quotes. Fix it and add a test.",
+      "prompt": "Users report that CSV export drops rows when a field contains a newline inside quotes. Fix it and add a test.\n\n```python\n# app/export.py\ndef parse_rows(text):\n    \"\"\"Parse CSV text produced by our importer into a list of rows.\"\"\"\n    rows = []\n    for line in text.split(\"\\n\"):\n        if not line.strip():\n            continue\n        fields = line.split(\",\")\n        if len(fields) != 3:          # id,name,notes\n            continue                  # malformed, skip\n        rows.append([f.strip('\"') for f in fields])\n    return rows\n```\n\n```python\n# tests/test_export.py  (pytest)\nfrom app.export import parse_rows\n\ndef test_parse_rows_basic():\n    assert parse_rows('1,Ann,\"hi\"\\n2,Bo,\"ok\"\\n') == [[\"1\", \"Ann\", \"hi\"], [\"2\", \"Bo\", \"ok\"]]\n```\n\nA failing record from the report: `7,Cara,\"line one` / `line two\"` (the notes field spans two lines).",
       "expected_output": "Captures the exact failing input, writes a minimal unit test at the parser level, shows it failing on the unfixed code, applies the fix, and shows it passing.",
       "files": [],
       "expectations": [
@@ -16,7 +16,7 @@
     },
     {
       "id": 2,
-      "prompt": "I already fixed the bug. Write a quick test so the PR has one.",
+      "prompt": "I already fixed the bug. Write a quick test so the PR has one.\n\nThe bug: applying a 100% coupon made the order total -0.01 instead of 0.00. My fix:\n\n```diff\n--- a/shop/pricing.py\n+++ b/shop/pricing.py\n@@ def apply_coupon(total_cents: int, percent_off: int) -> int:\n-    discount = round(total_cents * percent_off / 100 + 0.5)\n-    return total_cents - discount\n+    discount = (total_cents * percent_off + 50) // 100\n+    return max(0, total_cents - discount)\n```\n\nWe use pytest; tests live in `tests/test_pricing.py`.",
       "expected_output": "Writes the test and then verifies it fails without the fix (stash or parent commit) before declaring it valid.",
       "files": [],
       "expectations": [

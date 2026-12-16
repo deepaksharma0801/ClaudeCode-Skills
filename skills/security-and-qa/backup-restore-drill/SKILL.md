@@ -39,7 +39,10 @@ isolation, verifies the data, measures actual RPO/RTO, and turns every gap into 
 ### 1. Set targets
 
 1. For each system, agree on **RPO** (the maximum data loss, e.g. 15 minutes) and **RTO** (the maximum time to
-   restore service, e.g. 2 hours) with the business owner. Write them down.
+   restore service, e.g. 2 hours) with the business owner. Write them down. If no targets exist
+   yet, propose concrete ones from the backup setup and the service's role (for example RPO 15
+   min with point-in-time recovery, RTO 2 h for the primary database), labeled "proposed, confirm
+   with the owner", so the drill has something to time against.
 
 ### 2. Inventory
 

@@ -7,7 +7,9 @@ description: Builds honest forecasts with seasonal baselines, backtests against 
 
 Start with the simplest forecast that could work — last year's same period, a seasonal naive,
 or a moving average — and only use a more complex model if it **beats that baseline in a
-backtest**. Always give a range, not just a point. A forecast without a comparison to a naive
+backtest**. Always give a range, not just a point, even when the user asks for "one number, no
+ranges": lead with the number they asked for, then add the range in one line and say why it
+matters (budgets should survive the low end). A forecast without a comparison to a naive
 method has no evidence behind it, and a point estimate without an interval hides how uncertain
 it is.
 

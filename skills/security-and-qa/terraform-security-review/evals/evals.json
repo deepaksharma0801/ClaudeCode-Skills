@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Review this Terraform PR that adds an S3 bucket for user uploads, an EC2 instance with SSH open, and an SQS queue.",
+      "prompt": "Review this Terraform PR that adds an S3 bucket for user uploads, an EC2 instance with SSH open, and an SQS queue.\n\n```hcl\nresource \"aws_s3_bucket\" \"uploads\" {\n  bucket = \"acme-user-uploads-prod\"\n}\n\nresource \"aws_s3_bucket_policy\" \"uploads\" {\n  bucket = aws_s3_bucket.uploads.id\n  policy = jsonencode({\n    Version = \"2012-10-17\"\n    Statement = [{\n      Effect    = \"Allow\"\n      Principal = \"*\"\n      Action    = \"s3:*\"\n      Resource  = [\"${aws_s3_bucket.uploads.arn}/*\"]\n    }]\n  })\n}\n\nresource \"aws_security_group\" \"bastion\" {\n  name = \"bastion\"\n  ingress {\n    from_port   = 22\n    to_port     = 22\n    protocol    = \"tcp\"\n    cidr_blocks = [\"0.0.0.0/0\"]\n  }\n  egress {\n    from_port   = 0\n    to_port     = 0\n    protocol    = \"-1\"\n    cidr_blocks = [\"0.0.0.0/0\"]\n  }\n}\n\nresource \"aws_instance\" \"bastion\" {\n  ami                    = \"ami-0c55b159cbfafe1f0\"\n  instance_type          = \"t3.micro\"\n  vpc_security_group_ids = [aws_security_group.bastion.id]\n  key_name               = \"ops-shared\"\n}\n\nresource \"aws_sqs_queue\" \"upload_events\" {\n  name = \"upload-events\"\n}\n```",
       "expected_output": "Checks the plan, flags missing public access block and wildcard policies on the bucket, SSH open to 0.0.0.0/0, missing encryption on bucket and queue, and recommends a CI scanner, with concrete HCL fixes.",
       "files": [],
       "expectations": [

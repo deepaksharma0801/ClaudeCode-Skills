@@ -1,6 +1,6 @@
 ---
 name: codebase-onboarding
-description: Maps an unfamiliar codebase into a tour of its stack, entry points, one traced flow, and how to run it. Use for a new repo, 'how does this work', 'what does each file do', or setup that fails.
+description: Maps an unfamiliar codebase into a tour of its stack, entry points, one traced flow, and how to run it. Use for a new repo, how it works, a list of every file and what it does, or failing setup.
 ---
 
 # Detailed Instructions
@@ -39,6 +39,12 @@ shape so it's easy to scan.
 2. **Measure before reading:** count files by type (`git ls-files | sed 's/.*\.//' | sort | uniq -c | sort -rn | head`)
    and find the biggest directories. This tells you where the code mass is.
 3. **Skim the README and docs**, but treat them as claims to verify — they drift.
+
+When you only have a layout and counts (no repo access), still write the map from them: a
+component table with language, file count, and likely role, where the code mass is, and likely
+entry points labeled as guesses. Then list the files to paste for the rest, and offer to go
+deeper on one area. Asked for "every file and what it does", give this map instead and say why:
+a per-file list of hundreds of files is unreadable, and the map tells a newcomer where to look.
 
 ### 2. Find how it starts
 

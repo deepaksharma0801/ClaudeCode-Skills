@@ -43,7 +43,8 @@ monthly periods, cohort by signup or by first activity, classic (active in perio
 3. **Build the table:**
    `python3 scripts/retention.py events.csv --user-col user_id --time-col occurred_at --period week --max-periods 8`
    Add `--cohort-col signed_up_at` to cohort by signup instead of first event.
-   Periods that have not fully elapsed are left blank on purpose.
+   Periods that have not fully elapsed are left blank on purpose. Quote the exact command you ran
+   in the answer, so the reader can rerun it on fresh data.
 4. **Read it in three directions:**
    - Along a row: the cohort's retention curve. Does it **flatten** (a retained core) or keep
      decaying toward zero?

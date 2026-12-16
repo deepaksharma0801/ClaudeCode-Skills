@@ -1,6 +1,6 @@
 ---
 name: performance-investigation
-description: Finds why code, a page, or an endpoint is slow by measuring first, profiling the hot path, and proving each fix with numbers. Use when something is slow, times out, or uses too much CPU or memory.
+description: Finds why code, a page, or an endpoint is slow by measuring, profiling the hot path, and proving each fix with numbers. Use when something is slow, times out, eats CPU or memory, or must be faster.
 ---
 
 # Detailed Instructions
@@ -41,6 +41,11 @@ the new number after each change, and stops when the target is met.
    `pytest-benchmark` / `benchmark.js` for functions.
 3. **Run it several times** and record median and p95 (or min/median/max). Note the environment
    (machine, data size, warm vs cold cache). Single runs lie.
+   If you can't run the user's code or data, still lead with measurement: give the exact
+   commands (a timing harness, a query counter such as Django's `assertNumQueries` or
+   `connection.queries`, `cProfile`), what you predict they'll show before and after the fix
+   ("~450 queries → 3"), and how to confirm the output didn't change. Present the fix as the
+   hypothesis that measurement confirms, not as done.
 
 ### 2. Profile — find where time actually goes
 
