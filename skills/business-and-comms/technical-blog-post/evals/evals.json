@@ -14,7 +14,7 @@
     },
     {
       "id": 2,
-      "prompt": "Turn our internal incident postmortem about a Redis outage into a public engineering blog post.",
+      "prompt": "Turn our internal incident postmortem about a Redis outage into a public engineering blog post.\n\n```\nPOSTMORTEM: INC-2207 Session store outage (internal, do not share)\nDate: Nov 3. Duration: 47 min (09:12–09:59 UTC). Severity: SEV-1.\nImpact: ~38% of logged-in users (est. 210k) logged out; 1,900 support tickets; Acme Corp and\nGlobex (enterprise) escalated via their CSMs.\nTimeline:\n09:00 Deploy of config change by K. Ortiz set maxmemory-policy on redis-sess-prod-01.internal.corp\n      from volatile-lru to allkeys-lru (meant for the cache cluster, applied to the session cluster).\n09:12 Memory hit maxmemory during the morning peak; Redis began evicting session keys.\n09:31 Alert on login-rate spike (no alert existed on evictions).\n09:44 Rollback of config; evictions stop but evicted sessions are gone.\n09:59 Login rate normal.\nRoot cause: both clusters share one Helm values file with a per-env override; the override for the\nsession cluster was missing, so the cache setting applied. No diff review of rendered config.\nAction items: split values files per cluster (done); alert on evicted_keys > 0 for session cluster\n(done); render and diff Helm output in CI (in progress); move sessions to persistent store\nevaluation (Q1).\n```",
       "expected_output": "A public-safe post that keeps the technical lessons, removes internal hostnames, customer names, and people's names, and leads with the problem and impact before the fix.",
       "files": [],
       "expectations": [

@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "The infra team hasn't approved our production database access request for 2 weeks and our migration is due in 10 days. Write an escalation to my manager.",
+      "prompt": "The infra team hasn't approved our production database access request for 2 weeks and our migration is due in 10 days. Write an escalation to my manager.\n\nDetails:\n- Request INFRA-2291, filed Dec 2, for read/write access to orders-prod for 3 engineers during the cutover window.\n- Dec 4: pinged the infra on-call in #infra-help, told it's \"in the queue\".\n- Dec 9: asked Raj (infra lead) directly in DM. No reply.\n- Dec 11: raised it in the weekly platform sync; Raj said security review is needed but no reviewer is assigned.\n- Migration cutover is scheduled for Dec 26 (10 days). We need access at least 4 days before for dry runs, so by Dec 22.\n- If it slips, the old MySQL cluster's support contract ends Dec 31 and renewal is $18k for another quarter.\n- Option we've considered: infra runs the cutover commands themselves with us on a call (slower, needs ~6 hours of their time).",
       "expected_output": "Leads with the decision needed and a date, quantifies impact, lists attempts with dates, gives options with a recommendation, names one decision-maker, and uses neutral wording.",
       "files": [],
       "expectations": [
@@ -27,7 +27,7 @@
     },
     {
       "id": 3,
-      "prompt": "Here's my escalation draft: three paragraphs of history, then at the end 'let me know your thoughts'. Improve it.",
+      "prompt": "Here's my escalation draft: three paragraphs of history, then at the end 'let me know your thoughts'. Improve it.\n\n> Hi Dana,\n>\n> Back in October we started working with the data platform team on getting the events pipeline moved to the new Kafka cluster. Initially things went well and we had a plan agreed with Marcus, but then their team got pulled onto the warehouse migration and our tickets kept getting pushed back sprint after sprint.\n>\n> In November we tried to unblock it ourselves by writing the consumer changes, but we need their team to create the new topics and grant ACLs, which only they can do. I've asked in their channel four times (Nov 6, Nov 14, Nov 22, Dec 3) and filed DATA-881. Marcus said he'd look at it but nothing has happened.\n>\n> Meanwhile the old cluster is being decommissioned on Jan 15, and if we're not moved by then our event ingestion stops, which means the product analytics dashboards and the billing usage export both break. Billing needs about a week of parallel running to verify numbers before we switch.\n>\n> Let me know your thoughts.",
       "expected_output": "Moves a specific ask and date to the top and replaces the open-ended ending with one decision.",
       "files": [],
       "expectations": [

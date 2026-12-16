@@ -26,7 +26,7 @@
     },
     {
       "id": 3,
-      "prompt": "Explain to our sales team why the reporting feature will be 3 weeks late, so they can tell customers.",
+      "prompt": "Explain to our sales team why the reporting feature will be 3 weeks late, so they can tell customers.\n\nInternal notes from engineering:\n- Original ship date: Jan 13. New date: Feb 3.\n- Cause: load testing on our 5 largest accounts showed report generation timing out above ~2M rows. Fix is moving report generation to a background job with email delivery when ready, plus pre-aggregated tables.\n- Scheduled reports and PDF export are unaffected and still ship Jan 13; only custom reports slip.\n- Early-access customers (Acme, Northwind) can get the beta on Jan 20 if sales asks by Jan 15.\n- Don't mention the 2M-row limit or which customers we tested on.",
       "expected_output": "Leads with the new date and what sales should tell customers, explains the reason in one or two plain sentences, gives customer-safe wording, and avoids internal jargon.",
       "files": [],
       "expectations": [

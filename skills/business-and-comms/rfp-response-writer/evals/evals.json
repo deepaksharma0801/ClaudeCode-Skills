@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Here's a 40-page RFP for a CRM implementation. Help us plan and write our response.",
+      "prompt": "Here's a 40-page RFP for a CRM implementation. Help us plan and write our response.\n\nThe parts that matter (pasted from the PDF):\n\n> **Section 2: Submission instructions.** Proposals due **Feb 14, 2027, 17:00 ET** via the procurement portal. PDF only, max **25 pages** excluding appendices. Use the section numbering in Section 5. Questions by Jan 24 to procurement@cityofbrookfield.gov. Late proposals are rejected.\n>\n> **Section 4: Evaluation.** Technical approach 35%; implementation plan and timeline 25%; cost 20%; relevant experience (3 public-sector references required) 15%; accessibility (WCAG 2.1 AA) 5%.\n>\n> **Section 5: Requirements.**\n> 5.1 (Mandatory) Cloud-hosted CRM with data residency in the US.\n> 5.2 (Mandatory) SSO via SAML 2.0 with the City's Azure AD.\n> 5.3 (Mandatory) Migrate ~250,000 constituent records from the legacy system (Oracle) with deduplication.\n> 5.4 (Desirable) 311 service-request intake via web, phone, and SMS.\n> 5.5 (Desirable) Public status page for service requests.\n> 5.6 (Mandatory) Go-live within 9 months of contract award.\n> 5.7 (Mandatory) Training for 120 staff, with recorded sessions.\n> 5.8 (Desirable) Integration with the City's GIS (ArcGIS) for address validation.\n>\n> **Section 6: Pricing.** Fixed-fee implementation plus 5-year subscription, on Form P-1.\n\nAbout us: we're a 60-person Salesforce partner. We've done 2 city government CRMs (both live) and a county one that's mid-implementation. We've never done SMS intake; we have done ArcGIS integration twice.",
       "expected_output": "Builds a compliance matrix of all requirements and submission instructions, considers bid/no-bid, identifies win themes tied to the scoring criteria, and plans direct answers in the RFP's numbering.",
       "files": [],
       "expectations": [
@@ -25,7 +25,7 @@
     },
     {
       "id": 3,
-      "prompt": "Reuse our answers from the Acme bid for this new Globex questionnaire.",
+      "prompt": "Reuse our answers from the Acme bid for this new Globex questionnaire.\n\nAcme bid answers (from our answer library):\n\n> **A-3. Security certifications.** \"Yes. We are SOC 2 Type I certified (report dated March 2025) and are pursuing ISO 27001. Acme's data will be hosted in our US-East region.\"\n> **A-7. Uptime.** \"Yes. Our SLA is 99.9% monthly uptime; Acme's dedicated instance achieved 99.97% over the pilot.\"\n> **A-9. Implementation team.** \"Acme will be supported by a team of 4, led by Jordan Lee, who managed Acme's pilot.\"\n> **A-12. References.** \"Acme's sister company Beta Corp has used our platform since 2022.\"\n\nGlobex questionnaire:\n\n> **G-1.** List current security certifications with dates.\n> **G-2.** State your uptime SLA and actual uptime for the last 12 months.\n> **G-3.** Describe the team that will deliver the implementation, including EU presence. (Globex is based in Germany.)\n> **G-4.** Provide two references in manufacturing.\n\nNotes: we got SOC 2 Type II in October 2025; last-12-month uptime was 99.95%; Jordan left the company; we have no EU staff yet, but host in Frankfurt (EU-Central) since 2025.",
       "expected_output": "Reuses the answers as a starting point but updates figures and certifications, removes Acme references, and tailors language to Globex's requirements.",
       "files": [],
       "expectations": [

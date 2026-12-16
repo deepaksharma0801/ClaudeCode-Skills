@@ -69,6 +69,11 @@ and its manager can act on.
 ### 5. Choose few actions
 
 10. For each chosen theme, ask what change would help, then pick **one to three actions total**.
+    When the notes name no owners, propose one per action as a role ("tech lead", "this
+    sprint's on-call", "QA lead"), marked "proposed", never "the team" or "whoever raised it",
+    and a due date (the next retro by default). An action with no owner is the one that
+    doesn't happen. Asked to format a long list owned by "the team", format it, then give the
+    1–3 shortlist with those proposed owners and dates filled in.
     Each action: a specific change, an owner (one person), a due date or sprint, and a success
     signal ("staging uptime ≥ 99% next sprint", "no PR waits > 1 day for review").
 11. Prefer experiments ("for two sprints, we'll try …") over permanent rules; they're easier to
@@ -157,7 +162,8 @@ No votes were recorded. Suggested focus: the two themes with the most notes, rev
 ```
 
 Counts are notes on the board (3 + 2 + 1 + 1 + 2 = 9), not how often a topic came up aloud.
-Owners, dates, votes, and reasons that aren't in the notes stay open; never invent them.
+Owners and dates not in the notes are proposed roles and labeled as such; votes and reasons
+that aren't in the notes stay open; never invent them.
 
 ### Example 2: the same complaint every retro
 

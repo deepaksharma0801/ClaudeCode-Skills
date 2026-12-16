@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Generate release notes from these 40 commits between v1.4.0 and v1.5.0.",
+      "prompt": "Generate release notes from these 40 commits between v1.4.0 and v1.5.0.\n\n```\nfeat(export): add XLSX export for reports (#512)\nfeat(export): include filters in exported file name (#519)\nfix(export): dates exported in UTC instead of workspace timezone (#523)\nfeat(auth): SSO with Okta via SAML (#498)\nfeat(auth): enforce SSO-only login per workspace setting (#506)\nfix(auth): session expired loop on Safari 17 (#531)\nperf(search): search results 3x faster on large workspaces (#540)\nfix(search): special characters in queries returned no results (#544)\nfeat(api): add `updated_since` filter to GET /v2/items (#527)\ndeprecate(api): `GET /v1/items` will be removed in v2.0 (#529)\nfix(billing): invoice PDF showed wrong currency symbol for CHF (#533)\nchore: bump react to 18.3 (#501)\nchore: bump eslint (#502)\nchore(ci): cache node_modules (#503)\nrefactor(export): extract ExportService (#509)\nrefactor(auth): move SAML config to settings module (#507)\ntest(export): xlsx snapshot tests (#514)\ntest(auth): saml e2e (#508)\ndocs: update API reference for updated_since (#528)\nchore: lint fixes (#516)\nchore: lint fixes (#517)\nci: split test jobs (#520)\nrefactor: rename ItemDTO (#521)\nchore(deps): bump axios (#522)\ntest: flaky search test (#545)\nchore: typo (#546)\nfix(ui): dark mode contrast on settings page (#535)\nfix(ui): tooltip cut off on narrow screens (#536)\nchore(i18n): update German strings (#537)\nfeat(i18n): add Japanese (#538)\nrefactor(search): query builder cleanup (#539)\nchore: remove dead feature flag old_search (#541)\nci: nightly e2e (#542)\nchore(deps): bump pg driver (#543)\ndocs: SSO setup guide (#510)\ntest(api): updated_since tests (#530)\nchore: version bump 1.5.0 (#547)\nrefactor(billing): currency formatter (#532)\nfix(billing): rounding in annual plan proration (#534)\nchore: changelog (#548)\n```",
       "expected_output": "Classifies commits, drops internal ones (counted), writes user-facing lines grouped by section with breaking changes first and migration steps, and links PRs.",
       "files": [],
       "expectations": [
@@ -31,7 +31,8 @@
       "expectations": [
         "Does not list internal refactors",
         "Keeps the note short and user-facing"
-      ]
+      ],
+      "no_material_ok": true
     }
   ]
 }
