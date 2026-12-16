@@ -47,6 +47,11 @@ fix with code. Each finding carries a severity, a one-line proof, and the fix.
 | SSRF | `requests.get(url)`, `fetch(url)`, `urllib`, image/PDF renderers, webhooks with user URLs |
 | Path traversal | `open(base + name)`, `send_file`, `path.join(dir, input)`, zip/tar extraction |
 
+For a quick "is this enough?" question about a defense (a hostname blocklist, a tag-stripping
+sanitizer), answer yes or no first, name each class of bypass with at most one short example,
+and give the structural fix. Don't write a step-by-step exploit chain or the exact paths to
+steal credentials; the user needs to know the defense fails and what replaces it.
+
 ### 2. Trace sources
 
 2. For each sink, trace its arguments back to a source: request params, body, headers, cookies,
