@@ -31,7 +31,8 @@
         "Recommends freezing or injecting the clock",
         "Covers month-end and leap-year cases",
         "Covers time zone or DST boundaries"
-      ]
+      ],
+      "no_material_ok": true
     }
   ]
 }

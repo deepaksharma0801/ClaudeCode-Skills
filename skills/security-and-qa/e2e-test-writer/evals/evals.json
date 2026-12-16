@@ -22,7 +22,8 @@
         "Does not add a fixed sleep",
         "Replaces with expect(...).toBeVisible/toHaveText",
         "Explains why sleeps are flaky"
-      ]
+      ],
+      "no_material_ok": true
     },
     {
       "id": 3,

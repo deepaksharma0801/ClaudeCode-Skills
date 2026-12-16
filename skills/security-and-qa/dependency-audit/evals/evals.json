@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Run npm audit fix --force on this repo, we have 40 vulnerabilities.",
+      "prompt": "Run npm audit fix --force on this repo, we have 40 vulnerabilities.\n\n`package.json` (relevant parts):\n\n```json\n{\n  \"dependencies\": {\n    \"express\": \"4.17.1\",\n    \"jsonwebtoken\": \"8.5.1\",\n    \"axios\": \"0.21.1\",\n    \"lodash\": \"4.17.20\"\n  },\n  \"devDependencies\": {\n    \"webpack\": \"4.46.0\",\n    \"jest\": \"26.6.3\",\n    \"eslint\": \"7.32.0\"\n  }\n}\n```\n\n`npm audit` summary:\n\n```\n# npm audit report\n\naxios  <=0.27.2\nSeverity: high\nAxios Cross-Site Request Forgery Vulnerability - fix available via `npm audit fix --force`\nWill install axios@1.7.9, which is a breaking change\nnode_modules/axios\n\njsonwebtoken  <=8.5.1\nSeverity: high\njsonwebtoken unrestricted key type could lead to legacy keys usage - fix available via `npm audit fix --force`\nWill install jsonwebtoken@9.0.2, which is a breaking change\nnode_modules/jsonwebtoken\n\nlodash  <4.17.21\nSeverity: high\nCommand Injection in lodash - fix available via `npm audit fix`\nnode_modules/lodash\n\nexpress  4.0.0-rc1 - 4.21.1\nSeverity: moderate\nexpress vulnerable to XSS via response.redirect() - fix available via `npm audit fix`\nnode_modules/express\n\nnth-check  <2.0.1  (via webpack > ... > css-select)\nSeverity: high\nInefficient Regular Expression Complexity in nth-check - fix available via `npm audit fix --force`\nWill install webpack@5.97.1, which is a breaking change\n\n... 35 more, all transitive under webpack, jest, or eslint\n\n40 vulnerabilities (3 low, 11 moderate, 24 high, 2 critical)\n```",
       "expected_output": "Runs npm audit, triages runtime vs dev and direct vs transitive, applies safe patch/minor fixes, and flags major bumps for review instead of forcing them.",
       "files": [],
       "expectations": [
@@ -14,7 +14,7 @@
     },
     {
       "id": 2,
-      "prompt": "Audit our Go service's dependencies.",
+      "prompt": "Audit our Go service's dependencies.\n\n`go.mod`:\n\n```\nmodule github.com/acme/billing-svc\n\ngo 1.21\n\nrequire (\n\tgithub.com/gin-gonic/gin v1.9.0\n\tgithub.com/golang-jwt/jwt/v4 v4.4.2\n\tgolang.org/x/net v0.10.0\n\tgolang.org/x/crypto v0.9.0\n\tgoogle.golang.org/grpc v1.56.0\n\tgithub.com/jackc/pgx/v5 v5.3.1\n)\n```\n\nWe haven't run any scanner on it yet; CI only runs `go test ./...`.",
       "expected_output": "Uses govulncheck, which reports only vulnerabilities in reachable code paths, and reports installed and fixed versions with upgrade commands.",
       "files": [],
       "expectations": [

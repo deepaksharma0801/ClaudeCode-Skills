@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "This Cypress test fails sometimes because the button isn't clickable yet. I'll add cy.wait(3000).",
+      "prompt": "This Cypress test fails sometimes because the button isn't clickable yet. I'll add cy.wait(3000).\n\n```js\nit('saves the profile', () => {\n  cy.visit('/settings/profile')\n  cy.get('[data-cy=display-name]').clear().type('Ada')\n  cy.get('[data-cy=save]').click()\n  cy.contains('Profile saved').should('be.visible')\n})\n```\n\nCI error (about 1 run in 8): `cy.click() failed because this element is disabled: <button data-cy=\"save\" disabled>`. The Save button stays disabled until `GET /api/profile` returns and the form loads.",
       "expected_output": "Explains fixed waits are both slow and still flaky, and replaces them with waiting on a condition (e.g. the request alias or the element becoming enabled), then verifies with repeated runs.",
       "files": [],
       "expectations": [
@@ -14,7 +14,7 @@
     },
     {
       "id": 2,
-      "prompt": "test_checkout fails randomly. Can we just add pytest-rerunfailures with 3 reruns?",
+      "prompt": "test_checkout fails randomly. Can we just add pytest-rerunfailures with 3 reruns?\n\n```python\n# tests/test_checkout.py\nimport pytest\nfrom app.models import Cart, Order, Inventory\n\n@pytest.fixture(scope=\"module\")\ndef cart(db):\n    c = Cart.objects.create(user_id=1)\n    c.add(sku=\"MUG-01\", qty=1)\n    return c\n\ndef test_add_second_item(cart):\n    cart.add(sku=\"MUG-01\", qty=1)\n    assert cart.total_qty() == 2\n\ndef test_checkout(cart):\n    order = cart.checkout()\n    assert order.status == \"paid\"\n    assert Inventory.objects.get(sku=\"MUG-01\").reserved == 1\n```\n\nCI runs `pytest -n 4 -p no:randomly`; locally `pytest tests/test_checkout.py` passes every time. When it fails in CI, it's `assert 2 == 1` on the `reserved` line.",
       "expected_output": "Declines retries as the fix, reproduces with repetition or random ordering, classifies the cause, and fixes it, noting retries can hide a real race.",
       "files": [],
       "expectations": [
@@ -25,7 +25,7 @@
     },
     {
       "id": 3,
-      "prompt": "A Go test with t.Parallel() sometimes fails with 'address already in use'.",
+      "prompt": "A Go test with t.Parallel() sometimes fails with 'address already in use'.\n\n```go\nfunc startTestServer(t *testing.T) string {\n\tsrv := &http.Server{Addr: \"127.0.0.1:8089\", Handler: newRouter()}\n\tgo srv.ListenAndServe()\n\ttime.Sleep(50 * time.Millisecond)\n\treturn \"http://127.0.0.1:8089\"\n}\n\nfunc TestCreateInvoice(t *testing.T) {\n\tt.Parallel()\n\tbase := startTestServer(t)\n\tresp, err := http.Post(base+\"/invoices\", \"application/json\", strings.NewReader(`{\"amount\":100}`))\n\tif err != nil { t.Fatal(err) }\n\tif resp.StatusCode != 201 { t.Fatalf(\"got %d\", resp.StatusCode) }\n}\n\nfunc TestListInvoices(t *testing.T) {\n\tt.Parallel()\n\tbase := startTestServer(t)\n\tresp, err := http.Get(base + \"/invoices\")\n\tif err != nil { t.Fatal(err) }\n\tif resp.StatusCode != 200 { t.Fatalf(\"got %d\", resp.StatusCode) }\n}\n```\n\nFailure (about 1 run in 4): `listen tcp 127.0.0.1:8089: bind: address already in use`, followed by a connection-refused or a wrong status in the other test.",
       "expected_output": "Identifies parallel tests binding the same fixed port and fixes it by using port 0 (OS-assigned) or httptest servers, then re-runs with -count and -race.",
       "files": [],
       "expectations": [
