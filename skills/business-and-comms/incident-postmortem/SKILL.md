@@ -41,6 +41,9 @@ document in a standard shape.
 6. **What went well / what was hard:** honest, specific, short.
 7. **Action items:** each is concrete, has an owner, a priority, and a due date or ticket, and is
    tagged prevent / detect / mitigate. Mark owner "TBD" if not assigned in the source.
+   When you rewrite vague items in a review, return every one as a complete table row: name the
+   owning role when no person is given ("payments on-call lead (TBD)"), and give a due date or a
+   relative deadline ("within 2 weeks of the review"), so none ships without an owner or date.
 8. Flag gaps in the source material as open questions instead of filling them in.
 
 ## Output shape

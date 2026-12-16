@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Write the postmortem from this Slack export. The on-call engineer pushed a bad config.",
+      "prompt": "Write the postmortem from this Slack export. The on-call engineer pushed a bad config.\n\n```\n#inc-checkout  (times are UTC)\n[14:02] pagerduty-bot: TRIGGERED checkout-api 5xx rate > 5% (currently 31%)\n[14:04] maya (on-call): looking. 5xx all from checkout-api, started ~13:58\n[14:06] maya: only change in the window is my config push at 13:57, raised payment-gateway timeout from 2s to 20s per the ticket CHK-882\n[14:09] maya: workers are saturating, requests to the gateway now hang 20s and the pool (50 conns) is exhausted\n[14:11] support-bot: 47 new tickets tagged \"can't pay\" in the last 10 min\n[14:12] maya: rolling back config\n[14:15] maya: rollback done but pods still holding stuck connections, restarting checkout-api\n[14:24] maya: 5xx back under 0.5%. Watching.\n[14:40] maya: stable. Orders/min back to baseline (~320). From the dashboard we lost roughly 26 min of checkouts, ~8,000 orders at baseline rate\n[14:45] lee (eng mgr): thanks Maya. Why did a timeout change go straight to prod? Config pushes skip staging?\n[14:46] maya: yes, config repo deploys to all envs at once, no canary. And there's no alert on connection pool saturation, only on 5xx.\n[14:50] lee: let's do a postmortem. Ticket CHK-882 came from the payments team, they were seeing gateway timeouts at p99\n```",
       "expected_output": "Produces the standard structure with a blameless root cause (process and system factors, not the engineer), quantified impact, a single-time-zone timeline, and specific owned action items typed prevent/detect/mitigate.",
       "files": [],
       "expectations": [
@@ -14,7 +14,7 @@
     },
     {
       "id": 2,
-      "prompt": "Our postmortem's action items are 'improve monitoring' and 'add more tests'. Good enough?",
+      "prompt": "Our postmortem's action items are 'improve monitoring' and 'add more tests'. Good enough?\n\nContext: last Tuesday a cache config change set the Redis TTL to 0 for the product catalog, memory filled in 40 minutes, Redis started evicting session keys, and ~30% of users were logged out for 25 minutes. We found out from support tickets, not alerts. The config change had no tests; the platform team owns Redis.",
       "expected_output": "Explains these are unverifiable and rewrites them as specific, measurable actions tied to the incident (named alert with threshold, specific test), with owners and dates.",
       "files": [],
       "expectations": [
@@ -25,7 +25,7 @@
     },
     {
       "id": 3,
-      "prompt": "We had a 2-hour outage but the Slack thread doesn't say how many customers were affected. Write the postmortem.",
+      "prompt": "We had a 2-hour outage but the Slack thread doesn't say how many customers were affected. Write the postmortem.\n\n```\n#inc-login  (times in US/Eastern)\n[09:12] alex: login errors spiking, auth service returning 503\n[09:15] alex: identity provider (Okta) status page says degraded in us-east\n[09:20] priya: we have no fallback, SSO is the only login path for enterprise accounts\n[09:41] alex: Okta still degraded. Posting status page update.\n[10:30] priya: can we let existing sessions live longer so people don't get kicked out? session TTL is 1h\n[10:38] alex: bumped session TTL to 8h via flag, people already logged in stay in\n[11:05] alex: Okta recovered, login success rate back to 99.8%\n[11:20] priya: closing. Need a postmortem. Don't know how many customers couldn't log in, auth logs only keep 24h of detail and nobody pulled them\n```",
       "expected_output": "Writes the postmortem but leaves the customer impact as an open question (or a range from available data) rather than inventing a number.",
       "files": [],
       "expectations": [
