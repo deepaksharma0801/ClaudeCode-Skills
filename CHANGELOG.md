@@ -32,6 +32,12 @@ Released together as 1.4.0.
   from stdin. Fifteen eval prompts now include the CSV, query, schema, or series they refer
   to. Re-run of all 39 cases of the 13 touched skills: 68/78 runs pass with the skill, 31/78
   without. `data-dictionary-writer` case 1 still fails in both arms.
+- Security & QA and Development batch: `backup-restore-drill`, `injection-review`,
+  `performance-investigation`, `codebase-onboarding`, and `error-handling-review` give concrete
+  answers when there is no live system to inspect (proposed RPO/RTO, measurement commands with
+  predicted numbers, a component map from a layout). Eight eval prompts now include the
+  manifest, fixture, diff, test, or HCL they refer to. Re-run of all 28 cases of the 9 touched
+  skills: 55/56 runs pass with the skill, 38/56 without.
 
 ## [1.3.2] - 2026-12-15
 
