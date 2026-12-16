@@ -26,6 +26,12 @@ Released together as 1.4.0.
   of questions. `technical-blog-post` now covers feature announcements. Fourteen eval prompts
   now include the diff, memo, RFP, or list they refer to. Re-run of all 33 cases of the 11
   touched skills (2 runs per case): 59/66 runs pass with the skill, 23/66 without.
+- Data & Analysis batch: eight skills now follow their workflow on quick asks (whole-file
+  profiling, freshness and volume checks, k ≥ 10 for sensitive data, a range even for "one
+  number", the answer first when asked what to report). `profile_csv.py` reads pasted data
+  from stdin. Fifteen eval prompts now include the CSV, query, schema, or series they refer
+  to. Re-run of all 39 cases of the 13 touched skills: 68/78 runs pass with the skill, 31/78
+  without. `data-dictionary-writer` case 1 still fails in both arms.
 
 ## [1.3.2] - 2026-12-15
 
