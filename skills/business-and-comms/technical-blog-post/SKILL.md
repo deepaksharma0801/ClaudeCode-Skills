@@ -1,6 +1,6 @@
 ---
 name: technical-blog-post
-description: Writes an engineering blog post that leads with a concrete problem, shows real numbers and runnable code, and covers trade-offs. Use for engineering blogs or how-we-built-it posts.
+description: Writes engineering and launch blog posts that lead with a concrete problem, show real numbers or code, and cover limits. Use for engineering blogs, how-we-built-it posts, or feature announcements.
 ---
 
 # Detailed Instructions
@@ -12,11 +12,11 @@ they can run. Marketing language and hidden trade-offs make readers stop trustin
 
 ## When to Use
 
-- Engineering blog posts, "how we built/fixed X", launch write-ups for developers
+- Engineering blog posts, "how we built/fixed X", and blog posts announcing a feature or launch
 - Turning a postmortem, design doc, or benchmark into a public post
 - Conference talk abstracts or dev newsletters
 
-**Don't use when:** the audience is customers who need to know what changed (use
+**Don't use when:** the audience needs a list of what changed in a release (use
 `release-notes-writer`), or it's internal documentation (use `design-doc-writer`).
 
 ## Overview
@@ -47,7 +47,10 @@ for a reader who will copy the code and check the numbers.
    hostnames, or customer data.
 5. **Style:** plain, active sentences; define jargon once; short paragraphs; headings a skimmer can
    follow. Target 1,000–2,000 words unless the topic needs more.
-6. **Review checklist before publishing:** numbers match sources, code runs, no confidential data,
+6. **Feature announcements:** even when asked to "make it exciting", let the concrete user problem
+   and specifics carry it, not hype ("revolutionary", "blazing fast", "that ends today", emoji
+   bullets). Put real numbers in, or `[number]` slots, and say what it doesn't do yet.
+7. **Review checklist before publishing:** numbers match sources, code runs, no confidential data,
    claims about other tools are fair and sourced, links work.
 
 ## Output shape
