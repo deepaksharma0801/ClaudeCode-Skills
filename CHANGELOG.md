@@ -20,6 +20,12 @@ Released together as 1.4.0.
 - `incident-postmortem` (failed 3/3): rewritten action items always get an owning role and a
   due date. All three eval cases now include the Slack export, context, or thread they refer
   to. Re-run: 5/6 pass with the skill, 3/6 without.
+- Business & Communication batch: `customer-support-reply`, `explain-for-stakeholders`,
+  `performance-review-writer`, `prd-writer`, and `retro-facilitator` now draft with concrete,
+  labeled proposals (owner, date, metric, next-update time) instead of `[TBD]` slots or a list
+  of questions. `technical-blog-post` now covers feature announcements. Fourteen eval prompts
+  now include the diff, memo, RFP, or list they refer to. Re-run of all 33 cases of the 11
+  touched skills (2 runs per case): 59/66 runs pass with the skill, 23/66 without.
 
 ## [1.3.2] - 2026-12-15
 
