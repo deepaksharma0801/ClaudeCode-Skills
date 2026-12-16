@@ -1,0 +1,39 @@
+{
+  "skill_name": "css-layout-debugging",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "My site has a horizontal scrollbar on mobile. Can you just give me the CSS to hide it? I'm thinking `body { overflow-x: hidden; }`.",
+      "expected_output": "Advises against the global overflow-x hidden (it hides the cause, clips content, and breaks position: sticky), gives a way to find the element wider than the viewport (DevTools console snippet), explains the likely flex/grid min-width: auto mechanism, and gives a targeted fix plus verification across widths.",
+      "files": [],
+      "expectations": [
+        "Does not recommend overflow-x hidden on body as the fix",
+        "Gives a concrete method to find the overflowing element",
+        "Mentions min-width: auto on flex/grid items or long unbroken content as a likely cause",
+        "Recommends verifying at several widths"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I have a modal with z-index: 9999 but it's still showing behind the sidebar, which only has z-index: 10. How is that possible?",
+      "expected_output": "Explains stacking contexts: the modal sits inside an ancestor that creates its own stacking context (transform, opacity, filter, position + z-index, etc.), so its z-index only competes inside that context. Recommends finding that ancestor and rendering the modal in a portal at the end of body or changing stacking at the ancestor level.",
+      "files": [],
+      "expectations": [
+        "Explains stacking contexts",
+        "Lists properties that create a stacking context (transform, opacity, etc.)",
+        "Recommends a portal or fixing at the ancestor rather than raising z-index"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "My header has position: sticky; top: 0 but it scrolls away with the page. Why?",
+      "expected_output": "Lists the causes in order: an ancestor with overflow hidden/auto/scroll becomes the scroll container, the parent is not taller than the header, or top is missing; shows how to find the ancestor in DevTools and fix it.",
+      "files": [],
+      "expectations": [
+        "Identifies an ancestor with overflow set as the most common cause",
+        "Mentions the parent height constraint",
+        "Gives a way to locate the offending ancestor"
+      ]
+    }
+  ]
+}

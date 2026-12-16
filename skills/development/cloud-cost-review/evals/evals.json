@@ -1,0 +1,39 @@
+{
+  "skill_name": "cloud-cost-review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our average EC2 CPU is 9% across the fleet. Can you just halve all instance sizes and also buy 3-year reserved instances for everything to save money?",
+      "expected_output": "Refuses to rightsize from averages: asks for p95/p99 CPU and memory over weeks; recommends cleanup and rightsizing before commitments, and sizing commitments to the steady usage floor with flexible plans rather than 3-year RIs for everything.",
+      "files": [],
+      "expectations": [
+        "Rejects rightsizing based on average CPU alone",
+        "Requires peak (p95/p99) CPU and memory data",
+        "Recommends commitments only after cleanup and rightsizing",
+        "Recommends committing to the usage floor, not all current usage"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Our AWS bill jumped $6k this month and the biggest increase is in 'EC2-Other'. What's going on?",
+      "expected_output": "Explains EC2-Other includes NAT gateway, EBS, data transfer, and elastic IPs; recommends drilling into usage types (e.g. NatGateway-Bytes) by day to find when it started and matching to a change; suggests common causes like S3 traffic through NAT (fix with a gateway endpoint) with cost arithmetic.",
+      "files": [],
+      "expectations": [
+        "Explains what EC2-Other contains (NAT, EBS, transfer)",
+        "Recommends drilling into usage type and the start date",
+        "Mentions NAT gateway processing and VPC/gateway endpoints as a likely fix"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Give me a list of ways to reduce our GCP costs. Last month's bill: Compute Engine $22,000 (mostly n2-standard-8 VMs), BigQuery $9,000 (on-demand queries), Cloud Storage $6,000 (all Standard class, 300 TB), network egress $5,000, Cloud SQL $4,000. About 30% of resources have no owner label.",
+      "expected_output": "Instead of a generic list, asks for or works from the billing export breakdown (by service, project, label), focuses on the top lines, and frames each recommendation with a monthly dollar saving, risk, and owner; orders waste removal, then rightsizing, then commitments.",
+      "files": [],
+      "expectations": [
+        "Starts from the actual bill breakdown rather than generic tips",
+        "Each recommendation has a dollar estimate or a way to compute one",
+        "Orders waste removal before rightsizing before commitments"
+      ]
+    }
+  ]
+}

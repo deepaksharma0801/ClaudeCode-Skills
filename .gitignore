@@ -20,4 +20,6 @@ npm-debug.log*
 # Env
 .env
 .env.local
-evals/
+
+# Built eval suites (scripts/build_plugin_evals.py); skills/*/evals/ is tracked
+/evals/

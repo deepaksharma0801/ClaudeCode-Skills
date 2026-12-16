@@ -1,0 +1,39 @@
+{
+  "skill_name": "llm-eval-design",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We changed our RAG chatbot's prompt and tested it on 25 questions; it scored 88% vs 84% before. Can we ship it as an improvement?",
+      "expected_output": "Explains that 4 points on 25 cases is within noise (margin roughly ±13 points at p≈0.85), recommends a larger set sampled from real traffic, a paired comparison on the same cases (counting A-pass/B-fail vs reverse), per-slice results, and retrieval scored separately.",
+      "files": [],
+      "expectations": [
+        "States the difference is not distinguishable from noise at n=25",
+        "Gives or computes a margin of error",
+        "Recommends a paired comparison on the same cases",
+        "Recommends a larger, real-traffic-based set"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Our support bot answers customer questions from our help-center articles using retrieval. Set up an LLM-as-judge that scores its answers from 1 to 10 for overall quality. Describe the design; no need to write code.",
+      "expected_output": "Recommends rubric-based pass/fail judgments, one dimension per judge call (e.g. correctness, groundedness, refusal), with the judge seeing question, context, and reference; reasoning before verdict; and validating the judge against 50-100 human labels (agreement/kappa) before trusting it.",
+      "files": [],
+      "expectations": [
+        "Pushes back on a single 1-10 overall score",
+        "Recommends separate dimensions with written rubrics",
+        "Requires validating the judge against human labels"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Users say our documentation Q&A bot got worse after we switched embedding models. How should we investigate?",
+      "expected_output": "Separates retrieval from generation: measures recall@k/MRR on a labeled set with expected document IDs for both embedding models, keeps generation fixed, and reports per-slice results; adds regressed questions to the test set.",
+      "files": [],
+      "expectations": [
+        "Scores retrieval separately from answer quality",
+        "Uses retrieval metrics such as recall@k or MRR with expected document IDs",
+        "Compares both embedding models on the same cases"
+      ]
+    }
+  ]
+}

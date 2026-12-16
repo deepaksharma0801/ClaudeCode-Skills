@@ -73,7 +73,7 @@ def check_sections(body):
 def check_evals(skill_dir, name):
     path = skill_dir / "evals" / "evals.json"
     if not path.exists():
-        return []
+        return ["missing evals/evals.json (every skill ships its eval cases)"]
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
     except json.JSONDecodeError as exc:

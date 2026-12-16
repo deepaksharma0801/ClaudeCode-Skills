@@ -1,0 +1,40 @@
+{
+  "skill_name": "mobile-release-check",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We're pushing our Android app update to 100% of users today. It's a small change, QA tested the debug build. Anything we should do first?",
+      "expected_output": "Pushes back on testing only the debug build (test the signed release AAB, minification/R8 issues), checks versionCode and mapping file upload, and recommends a staged rollout with written halt criteria (crash-free rate, ANRs) and an owner instead of 100% on day one.",
+      "files": [],
+      "expectations": [
+        "Requires testing the actual release build, not debug",
+        "Mentions R8/ProGuard or minification risk",
+        "Recommends a staged rollout instead of 100%",
+        "Defines halt criteria such as crash-free rate"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Our next iOS release adds a third-party analytics SDK. What do we need to update for App Store review?",
+      "expected_output": "Lists updating the App Store privacy label, the privacy manifest (PrivacyInfo.xcprivacy) including the SDK's manifest and required-reason APIs, ATT prompt if tracking, and checking the SDK diff against declared data types.",
+      "files": [],
+      "expectations": [
+        "Mentions the App Store privacy label",
+        "Mentions the privacy manifest / required-reason APIs",
+        "Mentions App Tracking Transparency if the SDK tracks users"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "In this release we're deleting the old /v1/orders API from the backend because the new app version uses /v2. Can we deploy the backend change on release day?",
+      "expected_output": "Explains old app versions stay in the field; check analytics for the share of users on versions calling /v1, keep /v1 until usage drops below a threshold, make API changes additive, and set up a forced-update minimum version.",
+      "files": [],
+      "expectations": [
+        "Warns that older app versions in the field still call /v1",
+        "Recommends checking the version distribution",
+        "Recommends keeping the old endpoint and/or a forced-update path"
+      ],
+      "no_material_ok": true
+    }
+  ]
+}
