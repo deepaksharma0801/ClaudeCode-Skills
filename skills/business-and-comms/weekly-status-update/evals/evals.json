@@ -15,7 +15,7 @@
     },
     {
       "id": 2,
-      "prompt": "Write my update. I'm 2 weeks behind on the migration but don't want to make it sound bad.",
+      "prompt": "Write my update. I'm 2 weeks behind on the migration but don't want to make it sound bad.\n\nMy notes from this week:\n- Orders DB migration (MySQL -> Postgres): 9 of 14 tables moved and serving reads from Postgres.\n- Original target was Dec 12. Dual-write validation found row mismatches in 3 tables (refunds, order_items, shipments): timestamp precision differs. Rewrote the backfill for those; rerun takes ~4 days.\n- Platform DBA (Kim) is the only one who can approve the cutover runbook and is out until Dec 22.\n- Realistically done Dec 26 if Kim can review the runbook the day she's back; Jan 9 if not.\n- Also: fixed the slow admin search (p95 4s -> 600ms), reviewed 6 PRs.\n- Next week: finish refunds + order_items backfill, write the cutover runbook.",
       "expected_output": "Reports the slip honestly with the cause, the new date, and what would help, framed constructively rather than hidden.",
       "files": [],
       "expectations": [
@@ -26,7 +26,7 @@
     },
     {
       "id": 3,
-      "prompt": "Summarize what our team did this sprint for the VP of Engineering.",
+      "prompt": "Summarize what our team did this sprint for the VP of Engineering.\n\nSprint 24 (Dec 1–12), Payments team. What people sent me:\n\n- Ana: shipped Apple Pay on web (PR #881), 7% of checkouts used it in the first 3 days. Fixed 2 flaky tests.\n- Ben: retry logic for failed card captures (PR #874); failed-capture tickets down from 41 to 12 this sprint. Upgraded the Stripe SDK.\n- Chen: on-call; handled the Dec 4 incident (checkout 502s for 38 min, bad config push). Wrote the postmortem; action items 2 of 5 done.\n- Dee: started PCI audit evidence collection, 60% done. Audit is Jan 15; the evidence needs a security-team owner we don't have yet.\n- Ana + Ben: 3-day spike on moving to Adyen for EU; recommendation is to stay on Stripe but needs a VP decision on whether to fund the EU tax-engine work (~1 engineer for a quarter) instead.\n- Everyone: sprint planning, 2 interview loops.",
       "expected_output": "Produces a team-level summary grouped by outcomes and impact, with risks and decisions needed up top for an executive reader, without per-person activity lists.",
       "files": [],
       "expectations": [

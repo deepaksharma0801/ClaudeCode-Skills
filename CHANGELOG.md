@@ -7,6 +7,20 @@ Versions apply to the whole collection and to every plugin in
 - **Minor** (1.x.0): new skills, or a skill whose behavior changes noticeably
 - **Patch** (1.0.x): fixes to wording, examples, evals, scripts, or tooling
 
+## [Unreleased]
+
+Fixes for the skills that failed most often in the 1.3.2 re-measure, one pull request per batch.
+Released together as 1.4.0.
+
+### Fixed
+- `weekly-status-update` (failed 3/3): each theme now opens with a bold label, slips are
+  reported with cause, new date, and what would help, and team summaries for leadership lead
+  with decisions and risks instead of per-person lists. Two eval cases now include the notes
+  they refer to. Re-run (2 runs per case): 5/6 pass with the skill, 2/6 without.
+- `incident-postmortem` (failed 3/3): rewritten action items always get an owning role and a
+  due date. All three eval cases now include the Slack export, context, or thread they refer
+  to. Re-run: 5/6 pass with the skill, 3/6 without.
+
 ## [1.3.2] - 2026-12-15
 
 Re-measured Data & Analysis, Security & QA, and Business & Communication after the 1.3.0 and
