@@ -40,7 +40,13 @@ level, and writes balanced, specific feedback.
    questions or rubric, and the person's level expectations. Answer the questions asked.
 2. **Gather evidence across the whole period**: goals from last cycle, shipped projects, design
    docs, incidents, metrics moved, mentoring, feedback received. Ask the user for specifics when
-   they only have impressions. Never invent accomplishments, numbers, or quotes.
+   they only have impressions. Never invent accomplishments, numbers, or quotes. When the user
+   hands you a number to add ("she grew revenue 30%"), leave the number out of the draft: put a
+   `[revenue result: pending source]` slot where it goes, and ask for the source, baseline, and
+   period. Strengthen the rest with the evidence you do have.
+   Draft in the same reply rather than only asking: write each point in SBI form from what you
+   have, put `[metric]`-style slots where a number belongs, and list the questions after the
+   draft. A draft with slots gets filled in; a list of questions often doesn't.
 3. **Pick 3–5 strengths and 1–2 growth areas**, those with the most impact and the clearest
    evidence. Fewer, deeper points beat a list.
 4. **Write each point as SBI + impact**: situation (when and what), behavior (what the person did),
@@ -58,6 +64,9 @@ level, and writes balanced, specific feedback.
    example? Would a calibration committee find the claims checkable?
 10. **Read it as the recipient**: no surprises that should have been raised earlier, no vague
     phrasing, no loaded words ("abrasive", "emotional", "aggressive"). Describe the behavior instead.
+    If the user asks for loaded feedback ("too emotional", "not a culture fit"), say briefly why
+    it won't land, then write the behavior-based version right away: observed behavior with
+    a slot for the date and situation, its impact on the work, and what good looks like next.
 
 ## Checklist
 

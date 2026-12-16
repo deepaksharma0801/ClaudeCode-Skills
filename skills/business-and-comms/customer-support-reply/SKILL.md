@@ -32,9 +32,14 @@ that resolves it or sets an honest expectation.
 ## Workflow Rules
 
 1. **Read the whole thread** and identify: the customer's actual question or goal, what they
-   already tried, their emotional state, and their plan or account details if relevant.
+   already tried, their emotional state, and their plan or account details if relevant. Never
+   ask them to repeat a step they say they've done ("I've checked spam" means no spam step,
+   not even a variant like "search your spam for our sender").
 2. **Check facts** against what you have: help docs, policy (refunds, SLAs), account data, known
    incidents. If a fact isn't available, mark it `[CHECK: …]` for the agent instead of guessing.
+   Keep those markers out of the customer's steps where you can: when a standard workaround very
+   likely exists (CSV export that opens in Excel, a manual reset by the agent), write it as
+   concrete numbered steps and put "confirm this path exists" in the agent notes.
 3. **Structure the reply:**
    - One line of acknowledgment that is specific to their situation (not generic "sorry for any
      inconvenience").

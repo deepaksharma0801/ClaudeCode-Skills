@@ -38,7 +38,10 @@ done, what is needed, and only as much mechanism as builds trust.
 3. **Impact in their units:** customers affected, revenue, hours, dates, risk — not services,
    error rates, or ticket numbers. Quantify when the source has numbers; say "we don't know yet"
    when it doesn't.
-4. **What we are doing** and when the next update comes.
+4. **What we are doing** and when the next update comes. Give a real time or a commitment
+   ("next update by 18:00 UTC", "a full review within 5 business days"), not a blank or a
+   `[date]` slot. If the source has none, write a proposed commitment into the text and ask the
+   user to confirm it in your note, outside the text.
 5. **The ask:** a decision, approval, budget, or action, with a deadline. If there is none, say
    "No action needed."
 6. **Mechanism, briefly:** at most two sentences, plain words. Use an analogy only if it is
@@ -48,7 +51,9 @@ done, what is needed, and only as much mechanism as builds trust.
 8. **Match length to channel:** a Slack message is 3–5 lines; an email is a short page; a status
    page is a few sentences per update.
 9. **Check honesty:** no minimizing ("brief blip" for a 3-hour outage), no unearned certainty, and
-   no blame on individuals or vendors without the facts.
+   no blame on individuals or vendors without the facts. While the root cause is pending, describe
+   what happened to the reader, not why: say the cause is under review, even if the source
+   names a suspected trigger.
 
 ## Output shape
 
@@ -75,7 +80,8 @@ Why (short)            ≤ 2 plain sentences of mechanism
 ## Anti-Patterns (What NOT to do)
 
 * Do not start with the investigation story or the technical cause.
-* Do not leave jargon, acronyms, or internal system names the reader won't know.
+* Do not leave jargon, acronyms, or internal system names the reader won't know, not even in
+  parentheses ("server errors (5xx)").
 * Do not soften or hide impact; trust is lost when the reader finds out later.
 * Do not promise dates or root causes that are not confirmed.
 * Do not bury the ask in the last paragraph.

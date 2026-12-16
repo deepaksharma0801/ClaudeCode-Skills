@@ -45,7 +45,8 @@ the risks and questions to settle before building.
 2. Attach the evidence: support ticket counts, interview findings (`customer-interview-guide`),
    funnel data, revenue lost, sales losses. Label evidence as strong (behavior or data) or weak
    (a few requests).
-3. Explain why now: strategy, a competitor, a deadline, or the cost of waiting.
+3. Explain why now: strategy, a competitor, a deadline, or the cost of waiting. If you don't
+   know, write the most likely reason as a labeled hypothesis, not a `[Fill in]` blank.
 
 ### 2. Users and scenarios
 
@@ -55,7 +56,10 @@ the risks and questions to settle before building.
 ### 3. Goals and metrics
 
 5. Give one primary success metric with a baseline, a target, and a date ("Self-serve refund
-   completion 0% → 60% of refund requests by end of Q2"). Add 1–3 secondary metrics and
+   completion 0% → 60% of refund requests by end of Q2"). If you don't have the data, still
+   commit to a specific proposal: name the metric, a target labeled "proposed", a date, and how
+   the baseline will be measured ("baseline from the first 2 weeks of events"). A `[TBD]` metric
+   can't be debated; a proposed one can. Add 1–3 secondary metrics and
    **guardrails** (what must not get worse: refund fraud rate, support CSAT).
 6. Say how it will be measured: an event, a dashboard, an experiment (see `experiment-design`).
 
@@ -81,6 +85,9 @@ the risks and questions to settle before building.
 
 13. Include constraints (must work on mobile web, must use the existing payment provider) but not
     designs or architecture. Link to the design doc and mockups when they exist.
+    Asked to put a schema or a screen layout into the requirements, don't: keep the rows as
+    outcomes, add a one-line pointer ("Data model and layout: see design doc, owner Sam"), and
+    hand the schema and layout back as notes for the design doc and mockups, outside the PRD.
 
 ## Checklist
 
