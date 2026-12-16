@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Here's my matplotlib code for a bar chart of weekly active users; the y-axis starts at 9,500 so the changes are visible. Can you make it look nicer?",
+      "prompt": "Here's my matplotlib code for a bar chart of weekly active users; the y-axis starts at 9,500 so the changes are visible. Can you make it look nicer?\n\n```python\nimport matplotlib.pyplot as plt\n\nweeks = [\"Oct 6\", \"Oct 13\", \"Oct 20\", \"Oct 27\", \"Nov 3\", \"Nov 10\", \"Nov 17\", \"Nov 24\"]\nwau = [9810, 9760, 9905, 9870, 10120, 10050, 10210, 9990]\n\nfig, ax = plt.subplots()\nax.bar(weeks, wau, color=[\"red\", \"blue\", \"green\", \"orange\", \"purple\", \"brown\", \"pink\", \"gray\"])\nax.set_ylim(9500, 10300)\nax.set_title(\"WAU\")\nplt.xticks(rotation=45)\nplt.savefig(\"wau.png\")\n```",
       "expected_output": "Flags the truncated y-axis on a bar chart as misleading before any styling, proposes a zero baseline or a line chart with a labeled range, adds a takeaway title, and returns revised matplotlib code.",
       "files": [],
       "expectations": [
@@ -32,7 +32,8 @@
         "Identifies the partial month as the likely cause of the apparent drop",
         "Recommends marking or projecting the partial period",
         "Suggests a like-for-like comparison before raising an alarm"
-      ]
+      ],
+      "no_material_ok": true
     }
   ]
 }

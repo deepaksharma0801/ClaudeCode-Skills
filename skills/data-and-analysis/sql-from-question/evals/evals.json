@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "How many active customers did we have last month? Here's the schema.",
+      "prompt": "How many active customers did we have last month? Here's the schema.\n\n```sql\ncreate table customers (\n  id bigint primary key,\n  created_at timestamptz not null,\n  is_test boolean not null default false\n);\ncreate table subscriptions (\n  id bigint primary key,\n  customer_id bigint not null references customers(id),\n  status text not null,            -- 'trialing', 'active', 'past_due', 'canceled'\n  started_at timestamptz not null,\n  ended_at timestamptz              -- null while running\n);\ncreate table orders (\n  id bigint primary key,\n  customer_id bigint not null references customers(id),\n  created_at timestamptz not null,\n  total_cents integer not null\n);\n```\n\nWe're in Postgres, the company reports in America/New_York, and today is Dec 16, 2026.",
       "expected_output": "Restates the definition and time range, checks grain and status values, writes CTE-based SQL with half-open dates, and cross-checks the result.",
       "files": [],
       "expectations": [

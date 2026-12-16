@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Review this dbt model that joins orders to payments and is incremental on created_at.",
+      "prompt": "Review this dbt model that joins orders to payments and is incremental on created_at.\n\n```sql\n-- models/marts/fct_orders.sql\n{{ config(materialized='incremental') }}\n\nselect\n    o.order_id,\n    o.customer_id,\n    o.created_at,\n    o.status,\n    p.payment_method,\n    p.amount as paid_amount\nfrom {{ ref('stg_orders') }} o\nleft join {{ ref('stg_payments') }} p\n    on o.order_id = p.order_id\n\n{% if is_incremental() %}\nwhere o.created_at > (select max(created_at) from {{ this }})\n{% endif %}\n```\n\n```yaml\n# models/marts/schema.yml\nmodels:\n  - name: fct_orders\n    description: One row per order\n```\n\nOrders can have several payments (split tender, retries), and payments sometimes land in the warehouse up to 2 days after the order.",
       "expected_output": "Flags fan-out from the payments join, missing unique_key, strict incremental filter dropping late data, and missing tests; gives fixes and a verify command.",
       "files": [],
       "expectations": [

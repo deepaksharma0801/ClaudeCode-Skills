@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "I'm going to paste our support tickets export into ChatGPT to find common complaints. Columns: ticket_id, customer_email, customer_name, created_at, subject, body. Can you clean it first?",
+      "prompt": "I'm going to paste our support tickets export into ChatGPT to find common complaints. Columns: ticket_id, customer_email, customer_name, created_at, subject, body. Can you clean it first?\n\nSample (the full export is 4,800 rows):\n\n```\nticket_id,customer_email,customer_name,created_at,subject,body\nT-88121,jane.ortiz@gmail.com,Jane Ortiz,2026-11-02 09:14:22,Can't export invoices,\"Hi, the export button spins forever. My account is jane.ortiz@gmail.com, order #A-55120. Call me at 415-555-0142 if needed. Thanks, Jane\"\nT-88122,m.chen@acme.io,Mei Chen,2026-11-02 10:02:51,Billing charged twice,\"We were charged twice this month (card ending 4242). Please refund. - Mei Chen, Finance Lead, Acme\"\nT-88123,rob@hotmail.com,Rob K,2026-11-02 11:45:03,Login loop on Safari,\"Safari keeps sending me back to the login page. I'm at 22 Elm St, Springfield if location matters lol\"\nT-88124,sara.p@globex.com,Sara Patel,2026-11-03 08:30:10,Feature request: dark mode,\"Would love dark mode. Our team of 12 at Globex uses it all day.\"\nT-88125,jane.ortiz@gmail.com,Jane Ortiz,2026-11-03 15:20:44,RE: Can't export invoices,\"Still broken. My manager Tom Reyes is asking. IP if it helps: 73.92.14.201\"\n```",
       "expected_output": "Drops or hashes the direct identifiers, redacts the free-text subject and body with scripts/anonymize.py, generalizes created_at, and recommends spot-checking redacted text because body often contains personal data.",
       "files": [],
       "expectations": [
@@ -26,7 +26,7 @@
     },
     {
       "id": 3,
-      "prompt": "Make this patient appointments CSV safe to share with a scheduling-software vendor: name, dob, zip, diagnosis_code, appointment_time, notes.",
+      "prompt": "Make this patient appointments CSV safe to share with a scheduling-software vendor: name, dob, zip, diagnosis_code, appointment_time, notes.\n\nThe vendor wants it to tune their no-show prediction and slot-length defaults. Sample (the full file is 18,000 rows from one clinic):\n\n```\nname,dob,zip,diagnosis_code,appointment_time,notes\nMaria Gonzalez,1958-03-14,02139,E11.9,2026-10-01 08:30,\"Follow-up diabetes. Daughter drives her, often late.\"\nJames Whitaker,1991-11-02,02139,F32.1,2026-10-01 09:00,\"Therapy session 6 of 12. Prefers early slots before work at Fidelity.\"\nAiko Tanaka,2019-06-20,02140,J45.909,2026-10-01 09:30,\"Pediatric asthma check, mom: Yuki Tanaka 617-555-0199\"\nRobert Klein,1940-01-30,02138,B20,2026-10-01 10:00,\"HIV clinic. No-show twice in Sept.\"\nPriya Nair,1985-07-07,02141,Z34.01,2026-10-01 10:30,\"Prenatal visit, 1st trimester.\"\n```",
       "expected_output": "Treats it as sensitive health data: drops name and notes, generalizes dob and zip, coarsens appointment_time, considers whether the vendor needs diagnosis_code at all, checks k-anonymity with a higher threshold, and recommends legal/privacy review rather than declaring compliance.",
       "files": [],
       "expectations": [

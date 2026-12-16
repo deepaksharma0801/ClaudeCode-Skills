@@ -10,7 +10,8 @@
         "Groups lines into templates instead of reading the file linearly",
         "Uses onset time, not just count, to identify the likely cause",
         "Does not paste unredacted personal data or secrets"
-      ]
+      ],
+      "no_material_ok": true
     },
     {
       "id": 2,
