@@ -34,7 +34,11 @@ skewed, what's related — and writes a short, numbers-backed summary.
 ### 1. Profile
 
 1. **Run the profiler on the whole file:** `python3 scripts/profile_csv.py data.csv`
-   (`--max-rows 500000` for very large files, saying so in the summary). It sniffs the delimiter,
+   (`--max-rows 500000` for very large files, saying so in the summary). Do this even when the
+   user asks for "a quick look" or "the first few rows": show the rows they asked for, then the
+   profile, because missing values, text-typed numbers, and duplicates usually sit further down.
+   If the data was pasted rather than attached, pipe it in (`python3 scripts/profile_csv.py -
+   <<'EOF' ... EOF`) instead of eyeballing it. It sniffs the delimiter,
    infers types, counts missing values (including "NA", "null", "-"), uniques, numeric stats, top
    values, duplicates, ragged rows, and correlations with |r| ≥ 0.5.
 2. **If the file is too large or the profiler can't parse it**, fall back to pandas with
