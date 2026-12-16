@@ -48,13 +48,16 @@ re-identification risk with a k-anonymity count.
 4. **Hashing:** `hash` is a keyed HMAC, so the same email always maps to the same token (joins
    still work). Keep `ANONYMIZE_KEY` secret and never send it with the data; anyone holding it can
    re-identify values by hashing guesses. A plain unsalted SHA-256 of an email is *not* safe.
-5. **Check k-anonymity** on the quasi-identifiers: the smallest group size `k` should be at least 5
-   (higher for sensitive data). If it is lower, generalize further (wider buckets, coarser dates)
+5. **Check k-anonymity** on the quasi-identifiers: the smallest group size `k` should be at least 5,
+   and at least 10 for health, financial, or children's data, where you should also drop
+   attributes the recipient doesn't strictly need (a diagnosis code for a scheduling vendor). If it is lower, generalize further (wider buckets, coarser dates)
    or suppress the rare rows, and re-run.
 6. **Spot-check** 20 random output rows, especially redacted text, before sending.
 7. **Report** what was dropped, hashed, generalized, and kept; the resulting k; and residual risks.
    Note when a legal standard applies (HIPAA Safe Harbor, GDPR) — pseudonymized data is still
-   personal data under GDPR — and recommend review rather than declaring compliance.
+   personal data under GDPR — and recommend review rather than declaring compliance. For health
+   data, always recommend privacy or legal review before sharing, and say a data processing or
+   business associate agreement with the recipient is likely needed.
 
 ## Checklist
 
