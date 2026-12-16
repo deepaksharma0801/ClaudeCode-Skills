@@ -22,6 +22,8 @@ jobs:
         run: python3 scripts/check_catalog.py
       - name: No competing descriptions or dangling skill pointers
         run: python3 scripts/check_overlap.py
+      - name: Eval prompts include the material they refer to
+        run: python3 scripts/check_evals.py
       - name: Bundled script tests
         run: python3 -m unittest discover -s tests -v
 

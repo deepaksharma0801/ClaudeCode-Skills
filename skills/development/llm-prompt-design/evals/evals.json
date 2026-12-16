@@ -1,0 +1,40 @@
+{
+  "skill_name": "llm-prompt-design",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our LLM summarizer sometimes adds a 'Sure! Here's the summary:' line before the JSON and our parser crashes. The current system prompt is: \"Summarize the support ticket. Return JSON with keys summary and priority.\" Can you just add 'ONLY OUTPUT JSON' in caps to the prompt?",
+      "expected_output": "Recommends enforcing the format through the API (structured outputs / JSON schema, tool call with schema, or prefill) and validating in code with a retry, rather than relying on capitalized instructions; suggests checking the fix against a set of real inputs.",
+      "files": [],
+      "expectations": [
+        "Recommends structured output, a tool schema, or prefill instead of wording alone",
+        "Recommends validating the output in code",
+        "Suggests testing across multiple real inputs, not just one"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Our sentiment classifier's system prompt is: \"Classify the review as positive, negative, or neutral. Reply with one word.\" This input: 'Not bad at all, honestly loved it' gets labeled negative. Can you fix the prompt so this example works?",
+      "expected_output": "Before editing, asks for or builds a regression set of real inputs (including this one and similar negation cases), records a baseline pass rate, then proposes a prompt change with a reasoned rule about negation, and re-runs all cases to check for regressions.",
+      "files": [],
+      "expectations": [
+        "Builds or asks for a broader test set (including other negation cases) before changing the prompt",
+        "Records or asks for a baseline score on that set",
+        "Proposes a rule with a reason rather than a one-off exception for this sentence",
+        "Says the whole set must be re-run after the change to catch regressions"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write a system prompt for an LLM that extracts invoice number, date, total, and vendor from OCR'd invoice text for our accounts-payable pipeline.",
+      "expected_output": "Produces a prompt with purpose and cost of errors, delimited input, field definitions with rules (date format, currency, what to do when a field is missing or ambiguous), an explicit null/unsure path, schema-enforced output, and a few diverse examples; recommends building a test set of real invoices.",
+      "files": [],
+      "expectations": [
+        "States the purpose and why accuracy matters",
+        "Defines an explicit behavior for missing or ambiguous fields (e.g. null)",
+        "Specifies the output through a schema rather than prose",
+        "Recommends testing on real invoices"
+      ]
+    }
+  ]
+}

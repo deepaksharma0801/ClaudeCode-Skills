@@ -1,0 +1,40 @@
+{
+  "skill_name": "frontend-component-review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Review this React component (`onResize` is a module-level function that recomputes the card layout):\n\n```jsx\nfunction UserCard({ user }) {\n  const [name, setName] = useState(user.name);\n  const [initials, setInitials] = useState('');\n  useEffect(() => { setInitials(name.split(' ').map(p => p[0]).join('')); }, [name]);\n  useEffect(() => {\n    window.addEventListener('resize', onResize);\n  }, []);\n  return <div>{initials} <input value={name} onChange={e => setName(e.target.value)} /></div>;\n}\n```",
+      "expected_output": "Flags initials as derived state that should be computed in render, flags useState(user.name) as a stale prop copy (suggests controlled input or key reset), flags the resize listener with no cleanup, and gives code fixes with file:line-style locations and user-visible failure scenarios.",
+      "files": [],
+      "expectations": [
+        "Identifies initials as derived state and removes the effect",
+        "Identifies useState(user.name) going stale when the user prop changes",
+        "Flags the missing removeEventListener cleanup",
+        "Each finding describes what the user would see and gives a code fix"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Our product list page is slow when typing in the search box. Just wrap every component in React.memo and every function in useCallback please. Here's the code:\n\nconst Ctx = createContext(null);\nfunction ProductsPage({ products }) {\n  const [query, setQuery] = useState('');\n  const [cart, setCart] = useState([]);\n  return (\n    <Ctx.Provider value={{ cart, setCart }}>\n      <input value={query} onChange={e => setQuery(e.target.value)} />\n      <ProductList items={products.filter(p => p.name.includes(query))} />\n    </Ctx.Provider>\n  );\n}\nfunction ProductList({ items }) {\n  return <ul>{items.map(p => <ProductRow key={p.id} product={p} />)}</ul>;\n}\n\n`products` has about 5,000 entries.",
+      "expected_output": "Pushes back on blanket memoization, asks for or performs a profile (React DevTools Profiler) to find which components re-render and why, then targets the measured cause (e.g. inline context value, unstable props, no virtualization for long lists).",
+      "files": [],
+      "expectations": [
+        "Does not blindly apply memo/useCallback everywhere",
+        "Recommends profiling with React DevTools first",
+        "Names concrete common causes like inline context values or long unvirtualized lists",
+        "Ties any optimization to a measured cost"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Users report that when they delete a row in our editable todo list, the text in the row below suddenly shows the deleted item's text. Here's the render: {todos.map((t, i) => <TodoRow key={i} todo={t} />)}",
+      "expected_output": "Identifies the index key as the cause: after deletion, React reuses the component instance (and its internal input state) for the next index. Fix: key={t.id}. Explains why and mentions Math.random keys are also wrong.",
+      "files": [],
+      "expectations": [
+        "Identifies key={i} as the root cause",
+        "Explains that component state stays attached to the index position",
+        "Fixes with a stable id from the data"
+      ]
+    }
+  ]
+}

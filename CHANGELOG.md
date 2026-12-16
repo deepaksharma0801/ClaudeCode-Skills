@@ -7,10 +7,11 @@ Versions apply to the whole collection and to every plugin in
 - **Minor** (1.x.0): new skills, or a skill whose behavior changes noticeably
 - **Patch** (1.0.x): fixes to wording, examples, evals, scripts, or tooling
 
-## [Unreleased]
+## [1.4.0] - 2026-12-16
 
-Fixes for the skills that failed most often in the 1.3.2 re-measure, one pull request per batch.
-Released together as 1.4.0.
+Fixes for the skills that failed most often in the 1.3.2 re-measure, released in batches
+(#91, #92, #93, and this release). Numbers below are re-runs of the touched skills only
+(2 runs per case, 3-judge vote); the category tables in the README are from 1.3.2.
 
 ### Fixed
 - `weekly-status-update` (failed 3/3): each theme now opens with a bold label, slips are
@@ -38,6 +39,16 @@ Released together as 1.4.0.
   predicted numbers, a component map from a layout). Eight eval prompts now include the
   manifest, fixture, diff, test, or HCL they refer to. Re-run of all 28 cases of the 9 touched
   skills: 55/56 runs pass with the skill, 38/56 without.
+- The eval cases of six skills (`cloud-cost-review`, `css-layout-debugging`,
+  `frontend-component-review`, `llm-prompt-design`, `llm-eval-design`, `mobile-release-check`)
+  were never committed: the `.gitignore` rule for the built suite folder also matched
+  `skills/*/evals/`. They are now tracked, and `validate_skills.py` requires
+  `evals/evals.json` for every skill.
+
+### Added
+- `scripts/check_evals.py`, run in CI: flags eval prompts that point at material ("this diff",
+  "the attached CSV") without including it, plus duplicate ids and empty fields.
+- `docs/WRITING_SKILLS.md`: "draft, then ask" and "write prompts that carry their material".
 
 ## [1.3.2] - 2026-12-15
 
