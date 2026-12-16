@@ -7,10 +7,11 @@ Versions apply to the whole collection and to every plugin in
 - **Minor** (1.x.0): new skills, or a skill whose behavior changes noticeably
 - **Patch** (1.0.x): fixes to wording, examples, evals, scripts, or tooling
 
-## [Unreleased]
+## [1.4.0] - 2026-12-16
 
-Fixes for the skills that failed most often in the 1.3.2 re-measure, one pull request per batch.
-Released together as 1.4.0.
+Fixes for the skills that failed most often in the 1.3.2 re-measure, released in batches
+(#91, #92, #93, and this release). Numbers below are re-runs of the touched skills only
+(2 runs per case, 3-judge vote); the category tables in the README are from 1.3.2.
 
 ### Fixed
 - `weekly-status-update` (failed 3/3): each theme now opens with a bold label, slips are
