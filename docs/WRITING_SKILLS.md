@@ -78,6 +78,12 @@ compatibility: Requires Python 3.8+.   # optional
 **Anti-patterns are load-bearing.** Listing the mistakes Claude makes without the skill changes
 behavior more than adding more instructions.
 
+**Draft, then ask.** "Don't invent facts" must not turn into a reply that is only questions or
+`[TBD]` slots. When details are missing, the skill should still produce the artifact: concrete
+proposals labeled as such ("RPO 15 min, proposed"), an owning role and a date for every action,
+and `[metric]`-style slots only where a real number belongs, followed by the questions. Users
+fill in a draft; they rarely answer a questionnaire.
+
 **Bundle what can be automated.** Put repeatable checks in `scripts/`, long reference material in
 `references/`, and realistic test prompts in `evals/evals.json`, so `SKILL.md` stays under 500
 lines. Frontmatter follows the [Agent Skills specification](https://agentskills.io/specification);
@@ -89,6 +95,7 @@ Check your work before opening a PR (CI runs the same commands):
 python3 scripts/validate_skills.py          # frontmatter, sections, evals.json, bundled files
 python3 scripts/check_catalog.py --fix      # README/category indexes, counts, marketplace.json
 python3 scripts/check_overlap.py            # competing descriptions, dangling skill pointers
+python3 scripts/check_evals.py              # eval prompts include the material they refer to
 python3 -m unittest discover -s tests       # bundled script tests
 ```
 
@@ -98,6 +105,14 @@ Each skill's `evals/evals.json` runs against a real model through `claude plugin
 the skill and once without, so the report shows what the skill changes. It also records whether
 the skill fired: a case that fails because the skill never loaded needs a better `description`,
 not more instructions.
+
+**Write prompts that carry their material.** The eval sandbox is empty: a prompt that says
+"review this YAML" or "here's the transcript" without the YAML or transcript can only be
+answered with a request for it, so both arms fail and the case measures nothing. Paste the
+material into the prompt (a fenced block or several lines), keep it realistic and small, and
+plant the problem the expectations look for. `check_evals.py` flags prompts that point at
+material they don't include; set `"no_material_ok": true` only when the case is about the
+approach itself ("can I just add a 5-second sleep?").
 
 ```bash
 python3 scripts/build_plugin_evals.py --skill your-skill
@@ -122,6 +137,7 @@ ClaudeCode-Skills/
 │   ├── validate_skills.py      structure and frontmatter checks
 │   ├── check_catalog.py        indexes, counts, marketplace in sync
 │   ├── check_overlap.py        competing descriptions, dangling pointers
+│   ├── check_evals.py          eval prompts include their material
 │   ├── build_marketplace.py    writes .claude-plugin/marketplace.json
 │   └── build_plugin_evals.py   turns evals.json into `claude plugin eval` cases
 ├── tests/                      tests for every bundled skill script
