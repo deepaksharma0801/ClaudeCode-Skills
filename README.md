@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="#skills"><img src="https://img.shields.io/badge/skills-114-D97757?style=flat-square&labelColor=16141F" alt="114 skills"></a>
-  <a href="#results"><img src="https://img.shields.io/badge/dev_evals-88%2F102_with_skill-D97757?style=flat-square&labelColor=16141F" alt="Development evals: 88 of 102 pass with the skill"></a>
+  <a href="#results"><img src="https://img.shields.io/badge/evals-252%2F346_with_skill-D97757?style=flat-square&labelColor=16141F" alt="Evals: 252 of 346 cases pass with the skill"></a>
   <a href=".github/workflows/validate-skills.yml"><img src="https://img.shields.io/github/actions/workflow/status/deepaksharma0801/ClaudeCode-Skills/validate-skills.yml?branch=main&style=flat-square&label=validate&labelColor=16141F" alt="Validate skills"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-CC0_1.0-8B8798?style=flat-square&labelColor=16141F" alt="CC0 1.0"></a>
 </p>
@@ -93,6 +93,10 @@ majority decides.
 A skill can only help when it loads. The last three categories were re-measured after 56 skill
 descriptions were rewritten and 11 eval prompts that mentioned a file without including it were
 fixed. The skill now loads in 229 of their 244 cases, up from 168.
+
+In 1.4.0 the 35 skills that failed most often were fixed. On a re-run of just those (106
+cases, 2 runs each) they pass 192 of 212 runs with the skill and 97 without. The table above
+predates those fixes.
 
 One run per case, so single cases can flip between runs; trust the totals more than any one
 case. The cases that still fail are listed in the [changelog](CHANGELOG.md) and its pull
@@ -211,10 +215,11 @@ edit it to match your team's conventions.
 
 - [x] Plugin marketplace: install a category with one command
 - [x] Evals for every skill, measured with and without it, in all four categories
-- [ ] Re-measure Data & Analysis, Security & QA, and Business & Communication after the
+- [x] Re-measure Data & Analysis, Security & QA, and Business & Communication after the
       description fixes
-- [ ] Fix the cases that still fail, starting with the categories that pass least
-- [ ] Three runs per case, to cut judge noise
+- [x] Fix the skills that failed most often, and catch eval prompts that lack their material
+      in CI (1.4.0)
+- [ ] Re-measure all four categories on 1.4.0 at three runs per case, to cut judge noise
 
 Want a skill that isn't here? [Open an issue](https://github.com/deepaksharma0801/ClaudeCode-Skills/issues)
 with the task and the mistake Claude makes on it today.
