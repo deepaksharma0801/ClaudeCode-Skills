@@ -25,7 +25,7 @@
 
 <br>
 
-**114 skills that change what Claude does when you ask for a shortcut, and evals that measure it.**
+**Claude takes shortcuts. These 114 skills stop it, and the evals prove it: 73% pass rate with a skill, 49% without.**
 
 A skill is a `SKILL.md` that Claude loads only when a request needs it. Each one is a tested
 procedure for a job Claude usually rushes: it traces a crash to where the bad value came from
@@ -37,6 +37,20 @@ without it.
   <img src="assets/demo.gif" alt="Same prompt, same model: without the skill Claude hands over overflow-x: hidden (0/3 judges pass); with css-layout-debugging it finds the element that's too wide (3/3 pass)" width="100%">
 </p>
 
+## Start with these five
+
+114 skills is a lot. These five show what a skill actually changes:
+
+| Skill | The shortcut it refuses |
+| --- | --- |
+| [`root-cause-debugging`](skills/development/root-cause-debugging/) | "Just add a None check." Traces the crash to where the bad value was created and fixes it there. |
+| [`db-migration-safety`](skills/development/db-migration-safety/) | A column rename that breaks running code during a rolling deploy. Splits it into expand-and-contract migrations, with a linter. |
+| [`sql-query-reviewer`](skills/data-and-analysis/sql-query-reviewer/) | A query that returns a plausible but wrong number. Catches join fan-out and NULL traps before the report ships. |
+| [`metric-drop-investigation`](skills/data-and-analysis/metric-drop-investigation/) | Blaming a product change for a metric drop before ruling out a tracking change. |
+| [`leaked-secret-response`](skills/security-and-qa/leaked-secret-response/) | Scrubbing git history before rotating a leaked key. Rotate first, then clean up. |
+
+Install one category below, then ask Claude for the shortcut. Watch it push back.
+
 ## Install
 
 In Claude Code:
@@ -46,10 +60,27 @@ In Claude Code:
 /plugin install development-skills@claudecode-skills
 ```
 
-Then ask for something a skill covers, e.g. *"just add a None check, the job crashes on line
-40"*. Add the other categories the same way: `data-and-analysis-skills`, `security-and-qa-skills`,
-`business-and-comms-skills`. Run `/plugin marketplace update claudecode-skills` to pick up new and
-changed skills.
+Then ask for something a skill covers, e.g. *"just add a None check, the job crashes on line 40"*.
+
+The other three categories install the same way:
+
+```
+/plugin install data-and-analysis-skills@claudecode-skills
+/plugin install security-and-qa-skills@claudecode-skills
+/plugin install business-and-comms-skills@claudecode-skills
+```
+
+Or install all four at once:
+
+```
+/plugin marketplace add deepaksharma0801/ClaudeCode-Skills
+/plugin install development-skills@claudecode-skills
+/plugin install data-and-analysis-skills@claudecode-skills
+/plugin install security-and-qa-skills@claudecode-skills
+/plugin install business-and-comms-skills@claudecode-skills
+```
+
+Install only the categories you need. Each one adds about 2,100-2,500 tokens of skill descriptions to a session; a skill's full instructions load only when it triggers. Run `/plugin marketplace update claudecode-skills` to pick up new and changed skills.
 
 <details>
 <summary><b>Other ways to install: copy folders, or claude.ai</b></summary>
@@ -78,6 +109,8 @@ No build step. Claude picks the skill up on the next session.
 
 ## Results
 
+> **Reading these numbers:** the table below is the last full measurement. In 1.4.0 the 35 skills that failed most often were fixed; on a re-run of just those, they pass 192 of 212 runs with the skill and 97 without. A full re-measure of all four categories at three runs per case is on the roadmap. Until then, trust the totals, not single cases.
+
 Each eval case runs twice on the same model and prompt: once with the skill installed and once
 without. Three LLM judges grade every answer against the case's written expectations, and the
 majority decides.
@@ -90,16 +123,7 @@ majority decides.
 | Business & Communication | 78 | **45** | 22 | 74 |
 | **All** | **346** | **252** | **168** | **321** |
 
-A skill can only help when it loads. The last three categories were re-measured after 56 skill
-descriptions were rewritten and 11 eval prompts that mentioned a file without including it were
-fixed. The skill now loads in 229 of their 244 cases, up from 168.
-
-In 1.4.0 the 35 skills that failed most often were fixed. On a re-run of just those (106
-cases, 2 runs each) they pass 192 of 212 runs with the skill and 97 without. The table above
-predates those fixes.
-
-One run per case, so single cases can flip between runs; trust the totals more than any one
-case. The cases that still fail are listed in the [changelog](CHANGELOG.md) and its pull
+The cases that still fail are listed in the [changelog](CHANGELOG.md) and its pull
 requests. To reproduce the results, see [Evals](docs/WRITING_SKILLS.md#evals).
 
 ### Before and after
@@ -215,14 +239,19 @@ edit it to match your team's conventions.
 
 - [x] Plugin marketplace: install a category with one command
 - [x] Evals for every skill, measured with and without it, in all four categories
-- [x] Re-measure Data & Analysis, Security & QA, and Business & Communication after the
-      description fixes
-- [x] Fix the skills that failed most often, and catch eval prompts that lack their material
-      in CI (1.4.0)
+- [x] Re-measure Data & Analysis, Security & QA, and Business & Communication after the description fixes
+- [x] Fix the skills that failed most often, and catch eval prompts that lack their material in CI (1.4.0)
 - [ ] Re-measure all four categories on 1.4.0 at three runs per case, to cut judge noise
+- [ ] Submit to Anthropic's plugin directory
 
 Want a skill that isn't here? [Open an issue](https://github.com/deepaksharma0801/ClaudeCode-Skills/issues)
 with the task and the mistake Claude makes on it today.
+
+## Who this is for
+
+You use Claude Code or claude.ai for real work and keep catching it taking the easy path: the None check instead of the root cause, the rename instead of the safe migration, the plausible number instead of the right one. Install the categories that match your work and Claude starts pushing back with a procedure instead of agreeing with you.
+
+Not for you if you want Claude to just do exactly what you said, faster. A skill will argue first. You can always overrule it.
 
 ## Contributing
 
