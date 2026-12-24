@@ -7,6 +7,18 @@ Versions apply to the whole collection and to every plugin in
 - **Minor** (1.x.0): new skills, or a skill whose behavior changes noticeably
 - **Patch** (1.0.x): fixes to wording, examples, evals, scripts, or tooling
 
+## [Unreleased]
+
+### Changed
+- `time-series-forecast`: forecasts per-period values instead of running totals, drops the
+  incomplete current period, adds drivers only when their future values are known, and gives the
+  probability of reaching a target. New eval case on cumulative revenue.
+- `rate-limiting-design`: avoids hard account lockouts and account enumeration, normalizes email
+  and phone keys, and tests the limiter at limit + 1, across instances, and against bypasses. New
+  eval case on permanent lockouts.
+
+The new eval cases haven't been fully measured yet.
+
 ## [1.4.0] - 2026-12-16
 
 Fixes for the skills that failed most often in the 1.3.2 re-measure, released in batches

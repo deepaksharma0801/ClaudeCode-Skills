@@ -36,6 +36,16 @@
         "Adds country caps or blocking",
         "Adds spend alerting"
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "We lock accounts permanently after 3 failed logins. Is that good security?",
+      "expected_output": "Explains hard lockouts enable denial of service against users and recommends progressive delays or step-up challenges.",
+      "files": [],
+      "expectations": [
+        "Flags lockout as a denial-of-service vector",
+        "Recommends progressive delay or CAPTCHA/step-up"
+      ]
     }
   ]
 }
