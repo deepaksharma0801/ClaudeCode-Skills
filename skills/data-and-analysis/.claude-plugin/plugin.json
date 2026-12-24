@@ -1,0 +1,14 @@
+{
+  "name": "data-and-analysis-skills",
+  "description": "27 skills: Data profiling, SQL, experiments, metrics, forecasting, and analysis write-ups.",
+  "version": "1.4.0",
+  "author": {
+    "name": "deepaksharma0801"
+  },
+  "homepage": "https://github.com/deepaksharma0801/ClaudeCode-Skills",
+  "repository": "https://github.com/deepaksharma0801/ClaudeCode-Skills",
+  "license": "CC0-1.0",
+  "skills": [
+    "."
+  ]
+}

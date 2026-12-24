@@ -1,0 +1,14 @@
+{
+  "name": "business-and-comms-skills",
+  "description": "26 skills: Design docs, PRDs, postmortems, status updates, and team communication.",
+  "version": "1.4.0",
+  "author": {
+    "name": "deepaksharma0801"
+  },
+  "homepage": "https://github.com/deepaksharma0801/ClaudeCode-Skills",
+  "repository": "https://github.com/deepaksharma0801/ClaudeCode-Skills",
+  "license": "CC0-1.0",
+  "skills": [
+    "."
+  ]
+}

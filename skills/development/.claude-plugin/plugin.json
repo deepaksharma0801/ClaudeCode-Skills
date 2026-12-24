@@ -1,0 +1,14 @@
+{
+  "name": "development-skills",
+  "description": "33 skills: Debugging, refactoring, code review, builds, migrations, and shipping code.",
+  "version": "1.4.0",
+  "author": {
+    "name": "deepaksharma0801"
+  },
+  "homepage": "https://github.com/deepaksharma0801/ClaudeCode-Skills",
+  "repository": "https://github.com/deepaksharma0801/ClaudeCode-Skills",
+  "license": "CC0-1.0",
+  "skills": [
+    "."
+  ]
+}

@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Generate .claude-plugin/marketplace.json from the skill folders, one plugin per category.
+"""Generate the plugin marketplace from the skill folders, one plugin per category.
+
+Writes .claude-plugin/marketplace.json and skills/<category>/.claude-plugin/plugin.json.
 
 Usage:
-    python3 scripts/build_marketplace.py          # write the file
-    python3 scripts/build_marketplace.py --check  # exit 1 if the file is out of date (CI)
+    python3 scripts/build_marketplace.py          # write the files
+    python3 scripts/build_marketplace.py --check  # exit 1 if a file is out of date (CI)
 
 The marketplace lets people install with:
     /plugin marketplace add deepaksharma0801/ClaudeCode-Skills
@@ -18,6 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / ".claude-plugin" / "marketplace.json"
+REPO_URL = "https://github.com/deepaksharma0801/ClaudeCode-Skills"
 VERSION_FILE = ROOT / "VERSION"
 
 CATEGORIES = {
@@ -29,47 +32,58 @@ CATEGORIES = {
 
 
 def build():
+    """Return {path: content} for the marketplace and each category's plugin manifest."""
     version = VERSION_FILE.read_text(encoding="utf-8").strip()
+    owner = {"name": "deepaksharma0801"}
     plugins = []
+    files = {}
     for category, blurb in CATEGORIES.items():
-        skills = sorted(p.parent.name for p in (ROOT / "skills" / category).glob("*/SKILL.md"))
-        plugins.append({
+        folder = ROOT / "skills" / category
+        shared = {
             "name": f"{category}-skills",
-            "description": f"{len(skills)} skills: {blurb}",
+            "description": f"{len(list(folder.glob('*/SKILL.md')))} skills: {blurb}",
             "version": version,
-            "source": "./",
-            "strict": False,
-            "category": category,
-            "skills": [f"./skills/{category}/{name}" for name in skills],
-        })
-    marketplace = {
+        }
+        plugins.append({**shared, "source": f"./skills/{category}", "category": category})
+        files[folder / ".claude-plugin" / "plugin.json"] = {
+            **shared,
+            "author": owner,
+            "homepage": REPO_URL,
+            "repository": REPO_URL,
+            "license": "CC0-1.0",
+            "skills": ["."],  # the skill folders sit directly in the plugin root
+        }
+    files[OUT] = {
         "name": "claudecode-skills",
-        "owner": {"name": "deepaksharma0801"},
+        "owner": owner,
         "metadata": {
             "description": "Ready-to-use, CI-validated skills for Claude Code and claude.ai.",
             "version": version,
         },
         "plugins": plugins,
     }
-    return json.dumps(marketplace, indent=2) + "\n"
+    return {path: json.dumps(data, indent=2) + "\n" for path, data in files.items()}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--check", action="store_true", help="fail if the file is out of date")
+    parser.add_argument("--check", action="store_true", help="fail if a file is out of date")
     args = parser.parse_args()
-    content = build()
-    if args.check:
-        current = OUT.read_text(encoding="utf-8") if OUT.exists() else ""
-        if current != content:
-            print(f"{OUT.relative_to(ROOT)} is out of date; run: python3 scripts/build_marketplace.py")
-            return 1
-        print(f"{OUT.relative_to(ROOT)} is up to date")
-        return 0
-    OUT.parent.mkdir(exist_ok=True)
-    OUT.write_text(content, encoding="utf-8")
-    print(f"wrote {OUT.relative_to(ROOT)}")
-    return 0
+    stale = 0
+    for path, content in build().items():
+        rel = path.relative_to(ROOT)
+        if args.check:
+            current = path.read_text(encoding="utf-8") if path.exists() else ""
+            if current != content:
+                print(f"{rel} is out of date; run: python3 scripts/build_marketplace.py")
+                stale = 1
+            else:
+                print(f"{rel} is up to date")
+        else:
+            path.parent.mkdir(exist_ok=True)
+            path.write_text(content, encoding="utf-8")
+            print(f"wrote {rel}")
+    return stale
 
 
 if __name__ == "__main__":
