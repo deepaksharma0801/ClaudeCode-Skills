@@ -244,8 +244,9 @@ edit it to match your team's conventions.
 - [ ] Re-measure all four categories on 1.4.0 at three runs per case, to cut judge noise
 - [ ] Submit to Anthropic's plugin directory
 
-Want a skill that isn't here? [Open an issue](https://github.com/deepaksharma0801/ClaudeCode-Skills/issues)
-with the task and the mistake Claude makes on it today.
+Want a skill that isn't here? [Post it in Discussions](https://github.com/deepaksharma0801/ClaudeCode-Skills/discussions/categories/ideas)
+with the task and the mistake Claude makes on it today. If something is broken,
+[open an issue](https://github.com/deepaksharma0801/ClaudeCode-Skills/issues).
 
 ## Who this is for
 
