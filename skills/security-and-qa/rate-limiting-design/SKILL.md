@@ -39,6 +39,8 @@ and covers abuse-specific controls.
      **target account** (stops distributed brute force on one user).
    - Behind a proxy/CDN: take the client IP only from trusted proxy headers, configured
      explicitly — `X-Forwarded-For` is client-controlled otherwise.
+   - Normalize keys first: lowercase and trim emails, E.164 for phone numbers. Otherwise a change
+     of case or format gets a fresh allowance.
 3. **Choose the algorithm:** token bucket (allows short bursts, smooth average) for APIs; sliding
    window for strict per-window caps. Avoid plain fixed windows (2× burst at the boundary).
 4. **Set limits from data:** take p99 requests/min per key from logs for each class and set
@@ -53,20 +55,30 @@ and covers abuse-specific controls.
 7. **Abuse-specific controls:** for OTP/verification codes, cap attempts per code and per account
    (a 6-digit code falls to brute force without it); for SMS, cap per phone number and per
    destination country (toll fraud); for signups, add bot detection.
-8. **Observe:** count 429s by key and endpoint, alert on spikes, and allow per-customer overrides
-   for legitimate heavy users.
+8. **Don't let the limiter help attackers:**
+   - Avoid hard account lockouts: anyone who knows an email can lock its owner out. Use
+     progressive delays or a step-up (CAPTCHA, re-authentication) instead.
+   - For login and password reset, give the same response and timing whether or not the account
+     exists, including when the limit is hit, so neither reveals which accounts are real.
+9. **Test that it holds:** send limit + 1 requests and expect a 429; repeat across two app
+   instances to prove the counter is shared; then try bypasses (rotated `X-Forwarded-For`, changed
+   email case, another IPv6 address in the same /64, an older API version).
+10. **Observe:** count 429s by key and endpoint, alert on spikes, and allow per-customer overrides
+    for legitimate heavy users.
 
 ## Checklist
 
 ```text
 - [ ] Endpoints classified (normal, expensive, sensitive, outbound-cost)
-- [ ] Key per class; trusted proxy config for client IP; IPv6 /64
-- [ ] Login limited per account and per IP
+- [ ] Key per class; trusted proxy config for client IP; IPv6 /64; emails and phones normalized
+- [ ] Login limited per account and per IP; progressive delay, not a hard lockout
+- [ ] Same response and timing for known and unknown accounts
 - [ ] Token bucket or sliding window, not fixed window
 - [ ] Limits derived from p99 traffic per key
 - [ ] Shared store; fail-open/closed decided per class
 - [ ] 429 + Retry-After (+ RateLimit headers); documented
 - [ ] OTP attempts capped; SMS caps per number and country
+- [ ] Tested at limit + 1, across two instances, and with bypass attempts
 - [ ] 429 metrics, alerts, and override process
 ```
 
@@ -75,6 +87,8 @@ and covers abuse-specific controls.
 - An in-memory limiter on a horizontally scaled service.
 - Trusting `X-Forwarded-For` from anyone.
 - Login limited only by IP.
+- Accounts locked until support unlocks them after a few failed logins.
+- A reset endpoint that says "no account with that email".
 - `limit = 1000` chosen because it's round.
 - 429 with no `Retry-After`, so clients retry immediately.
 
@@ -156,3 +170,5 @@ so a per-IP limit doesn't help. Add:
 | Failure | Open for normal, closed for sensitive |
 | Response | 429 + Retry-After (+ RateLimit-*) |
 | Abuse | OTP attempt caps; SMS per-number/country caps |
+| Lockout | Progressive delay or step-up, never permanent |
+| Test | Limit + 1, two instances, bypass attempts |

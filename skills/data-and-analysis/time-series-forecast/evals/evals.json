@@ -35,6 +35,17 @@
         "Does not fit a yearly seasonal model as if reliable",
         "Offers scenarios or a short horizon"
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "My linear regression on cumulative revenue has R-squared 0.99, so the forecast is solid, right?",
+      "expected_output": "Explains in-sample fit on a cumulative series is misleading; recommends forecasting per-period values and backtesting against baselines.",
+      "files": [],
+      "expectations": [
+        "Flags cumulative series as misleading",
+        "Says in-sample R-squared does not show forecast accuracy",
+        "Recommends a holdout backtest"
+      ]
     }
   ]
 }

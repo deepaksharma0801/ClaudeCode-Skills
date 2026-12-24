@@ -42,44 +42,51 @@ with prediction intervals and its assumptions.
    yearly patterns). With less, say so and widen the interval.
 3. Handle outliers deliberately (an outage day, a one-off promo): mark them, and decide whether
    they'll recur.
+4. Forecast the **per-period value, not a running total**. A cumulative series only goes up, so
+   almost any model fits it with a high R² and hides its errors.
+5. Use **complete periods only**. Drop the current, unfinished week or month; it looks like a crash.
 
 ### 2. Baselines first
 
-4. Build naive baselines:
+6. Build naive baselines:
    - **Seasonal naive:** next period = same period last cycle (last year's same week).
    - **Seasonal naive + growth:** last year's value × recent year-over-year growth.
    - **Moving average** for series without seasonality.
 
 ### 3. Try simple models
 
-5. Try one or two: exponential smoothing with trend and seasonality (Holt-Winters /
+7. Try one or two: exponential smoothing with trend and seasonality (Holt-Winters /
    `statsmodels.tsa.holtwinters.ExponentialSmoothing`), or Prophet for daily data with
    holidays. Add known future events (planned promos, price changes) as explicit adjustments,
-   documented.
+   documented. Add a driver such as marketing spend or price only if you'll know its future
+   values; otherwise you're forecasting from another guess.
 
 ### 4. Backtest
 
-6. **Rolling-origin backtest:** for several cutoffs, fit on data before the cutoff, forecast the
+8. **Rolling-origin backtest:** for several cutoffs, fit on data before the cutoff, forecast the
    horizon you care about, compare with what happened. Never evaluate on data the model saw.
-7. Compare models by **MAPE** (or MAE when values approach zero) and bias (consistently over or
+9. Compare models by **MAPE** (or MAE when values approach zero) and bias (consistently over or
    under). Pick the model that beats seasonal naive; if none does, use seasonal naive.
 
 ### 5. Report
 
-8. Give the forecast with an **80% (and/or 95%) prediction interval**, the method, backtest error
-   vs. baseline, assumptions (growth rate, known events), and what would invalidate it.
-9. Say when to re-forecast (monthly, or when actuals leave the interval).
+10. Give the forecast with an **80% (and/or 95%) prediction interval**, the method, backtest error
+    vs. baseline, assumptions (growth rate, known events), and what would invalidate it.
+11. If there's a target, give the **probability of reaching it** (from the interval or backtest
+    errors), not just yes or no.
+12. Say when to re-forecast (monthly, or when actuals leave the interval).
 
 ## Checklist
 
 ```text
 - [ ] Series plotted; trend, seasonality, holidays, breaks, outliers noted
+- [ ] Per-period values, not cumulative; incomplete current period dropped
 - [ ] Enough history for the seasonality (or limitation stated)
 - [ ] Seasonal-naive baseline built
-- [ ] 1–2 simple models tried; known events added explicitly
+- [ ] 1–2 simple models tried; known events added explicitly; drivers only if their future is known
 - [ ] Rolling-origin backtest at the real horizon
 - [ ] Model beats baseline on MAPE/MAE, or baseline used
-- [ ] Prediction intervals reported
+- [ ] Prediction intervals reported; probability of hitting the target, if there is one
 - [ ] Assumptions, invalidating events, re-forecast cadence stated
 ```
 
@@ -89,6 +96,7 @@ with prediction intervals and its assumptions.
 - A single number, no interval.
 - Fitting a yearly seasonal model on 9 months of data.
 - Evaluating accuracy on the training data.
+- A model fit to cumulative totals, or to a month that isn't over yet.
 - A straight-line trend extrapolated over a launch spike.
 
 ## Common Rationalizations
@@ -160,9 +168,10 @@ Which growth assumptions do you want for the scenarios?
 | Step | Rule |
 |---|---|
 | Inspect | Trend, seasonality, holidays, breaks, outliers |
+| Series | Per-period values, complete periods only |
 | History | ≥ 2 seasonal cycles, or say it's thin |
 | Baseline | Seasonal naive (± growth) |
 | Models | Holt-Winters / Prophet; keep it simple |
 | Backtest | Rolling origin at the real horizon; MAPE + bias |
 | Choose | Must beat baseline |
-| Report | Point + interval, method, error, assumptions |
+| Report | Point + interval, method, error, assumptions; probability vs. target |
