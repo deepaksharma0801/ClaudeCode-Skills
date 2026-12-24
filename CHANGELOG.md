@@ -17,7 +17,8 @@ Versions apply to the whole collection and to every plugin in
   and phone keys, and tests the limiter at limit + 1, across instances, and against bypasses. New
   eval case on permanent lockouts.
 
-The new eval cases haven't been fully measured yet.
+Both new eval cases pass with and without the skill (one run each), so for now they only guard
+against regressions.
 
 ## [1.4.0] - 2026-12-16
 
