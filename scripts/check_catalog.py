@@ -7,11 +7,12 @@ Checks:
   - every skill README.md links to (its highlights) exists
   - skill counts in README.md (badge, card alt text, category links), the layout tree in
     docs/WRITING_SKILLS.md, and assets/ SVGs
-  - .claude-plugin/marketplace.json is up to date (scripts/build_marketplace.py)
+  - .claude-plugin/marketplace.json and each category's .claude-plugin/plugin.json are up to
+    date (scripts/build_marketplace.py)
 
 Usage:
     python3 scripts/check_catalog.py         # exit 1 on any mismatch (CI)
-    python3 scripts/check_catalog.py --fix   # rewrite counts and marketplace.json; listings
+    python3 scripts/check_catalog.py --fix   # rewrite counts and plugin manifests; listings
                                              # still need a human-written line, so they are
                                              # only reported
 Standard library only.
@@ -25,6 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 README = ROOT / "README.md"
 GUIDE = ROOT / "docs" / "WRITING_SKILLS.md"
+SOCIAL = ROOT / "assets" / "social-preview.svg"  # re-export social-preview.png when it changes
 
 # category folder -> (README heading, card alt-text label)
 CATEGORIES = {
@@ -76,6 +78,8 @@ def count_rules(skills):
         (README, r'alt="(\d+) skills"', total),
         (ROOT / "assets" / "banner.svg", r"<desc id=\"desc\">(\d+) ready-to-use", total),
         (ROOT / "assets" / "banner.svg", r'font-weight="700" fill="#F4F1EA">(\d+)</text>', total),
+        (SOCIAL, r"<desc id=\"desc\">[^<]*These (\d+) skills", total),
+        (SOCIAL, r"<text[^>]*>[^<]*These (\d+) skills", total),
     ]
     for cat, (_, label) in CATEGORIES.items():
         n = len(skills[cat])
@@ -123,7 +127,7 @@ def check_marketplace(fix):
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--fix", action="store_true",
-                        help="rewrite counts and marketplace.json instead of failing on them")
+                        help="rewrite counts and plugin manifests instead of failing on them")
     args = parser.parse_args()
 
     skills = skills_by_category()
