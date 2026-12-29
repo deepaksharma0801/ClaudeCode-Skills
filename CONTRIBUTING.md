@@ -70,7 +70,7 @@ Every skill is written against the quality bar in [docs/QUALITY.md](docs/QUALITY
 - [ ] Frontmatter parses as valid YAML
 - [ ] `python3 scripts/validate_skills.py` passes
 - [ ] `python3 scripts/check_catalog.py --fix` run, then it passes (the category README line is
-      added by hand; counts and `marketplace.json` are fixed for you)
+      added by hand; counts and plugin manifests are fixed for you)
 - [ ] `python3 scripts/check_overlap.py` passes; close neighbors name each other under
       "Don't use when"
 - [ ] `python3 scripts/check_evals.py` passes: every eval prompt includes the code, data, or

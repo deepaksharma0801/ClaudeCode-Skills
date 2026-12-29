@@ -26,7 +26,7 @@ primary, and leave out tables with personal data unless the task needs them.
 
 | Server | Notes |
 | --- | --- |
-| [Supabase MCP](https://github.com/supabase-community/supabase-mcp) | Maintained by Supabase; has a read-only flag and project scoping |
+| [Supabase MCP](https://github.com/supabase/mcp) | Maintained by Supabase; has a read-only flag and project scoping |
 | [Neon MCP](https://github.com/neondatabase/mcp-server-neon) | Maintained by Neon; branch-per-change workflow for schema edits |
 | Your vendor's own server | Check the [MCP Registry](https://registry.modelcontextprotocol.io) for a maintained one before choosing a community server |
 

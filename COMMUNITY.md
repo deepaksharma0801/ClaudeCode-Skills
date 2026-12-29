@@ -41,7 +41,7 @@ This repo's own skills are listed in the [README](README.md#skills) and each cat
 |:--|:--|:--|
 | [GitHub MCP Server](https://github.com/github/github-mcp-server) | Repos, issues, pull requests, Actions | GitHub's official server; replaces the archived `server-github` |
 | [`server-memory`](https://github.com/modelcontextprotocol/servers/tree/main/src/memory) | Knowledge-graph memory | State that survives across sessions |
-| [`server-fetch`](https://github.com/modelcontextprotocol/servers/tree/main/src/fetch) | URL to Markdown | Reference server |
+| [`mcp-server-fetch`](https://github.com/modelcontextprotocol/servers/tree/main/src/fetch) | URL to Markdown | Reference server; Python, run with `uvx` |
 | [`exa-mcp-server`](https://github.com/exa-labs/exa-mcp-server) | Web search | Needs `EXA_API_KEY` |
 | Databases | Read-only SQL | Use your vendor's maintained server with a database role that can't write. The old `server-postgres` is archived and its read-only mode can be bypassed. See [`mcp-servers/databases`](mcp-servers/databases) |
 

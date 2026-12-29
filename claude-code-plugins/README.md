@@ -20,15 +20,15 @@ Every skill here is also published as a plugin, one per category, from
 skill's name and description load into every session (about 2,100-2,500 tokens per category).
 The full `SKILL.md` loads when a request matches.
 
-The manifest is generated: run `python3 scripts/build_marketplace.py` after adding a skill, and CI
-checks it with `claude plugin validate --strict`.
+The marketplace file and each category's `plugin.json` are generated: run
+`python3 scripts/build_marketplace.py` after adding a skill, and CI checks them with `claude plugin validate --strict`.
 
 ## Other plugins
 
 | Plugin | Description |
 | --- | --- |
 | **backlog** | TypeScript plugin for persistent cross-session task management, with 24 MCP tools for dependencies and docs. |
-| **AgentLint** | Runs 33 evidence-backed checks on a repository to verify it works well with AI agents. |
+| [**AgentLint**](https://github.com/0xmariowu/AgentLint) | Runs 51 core checks, plus 7 optional ones, on how well a repository works with AI agents. |
 
 Prefer plugins that state exactly which tools and hooks they register. An opaque plugin is an
 opaque expansion of what your agent can do, and hooks run code on your machine.
