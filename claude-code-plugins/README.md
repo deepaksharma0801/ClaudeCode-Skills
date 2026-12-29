@@ -28,7 +28,7 @@ checks it with `claude plugin validate --strict`.
 | Plugin | Description |
 | --- | --- |
 | **backlog** | TypeScript plugin for persistent cross-session task management, with 24 MCP tools for dependencies and docs. |
-| **AgentLint** | Runs 33 evidence-backed checks on a repository to verify it works well with AI agents. |
+| [**AgentLint**](https://github.com/0xmariowu/AgentLint) | Runs 51 core checks, plus 7 optional ones, on how well a repository works with AI agents. |
 
 Prefer plugins that state exactly which tools and hooks they register. An opaque plugin is an
 opaque expansion of what your agent can do, and hooks run code on your machine.
