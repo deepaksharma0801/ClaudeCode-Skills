@@ -20,8 +20,8 @@ Every skill here is also published as a plugin, one per category, from
 skill's name and description load into every session (about 2,100-2,500 tokens per category).
 The full `SKILL.md` loads when a request matches.
 
-The manifest is generated: run `python3 scripts/build_marketplace.py` after adding a skill, and CI
-checks it with `claude plugin validate --strict`.
+The marketplace file and each category's `plugin.json` are generated: run
+`python3 scripts/build_marketplace.py` after adding a skill, and CI checks them with `claude plugin validate --strict`.
 
 ## Other plugins
 

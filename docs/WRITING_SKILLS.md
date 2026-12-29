@@ -93,10 +93,10 @@ Check your work before opening a PR (CI runs the same commands):
 
 ```bash
 python3 scripts/validate_skills.py          # frontmatter, sections, evals.json, bundled files
-python3 scripts/check_catalog.py --fix      # README/category indexes, counts, marketplace.json
+python3 scripts/check_catalog.py --fix      # README/category indexes, counts, plugin manifests
 python3 scripts/check_overlap.py            # competing descriptions, dangling skill pointers
 python3 scripts/check_evals.py              # eval prompts include the material they refer to
-python3 -m unittest discover -s tests       # bundled script tests
+python3 -m unittest discover -s tests       # bundled and repo script tests
 ```
 
 ## Evals
@@ -119,7 +119,8 @@ python3 scripts/build_plugin_evals.py --skill your-skill
 claude plugin eval . --eval-dir evals/<category> --case 'your-skill--*' --runs 3 --allow-tools Bash
 ```
 
-These are real model runs and cost tokens (roughly $0.10 per case per arm). The **Skill evals**
+These are real model runs and cost tokens (about $0.16 per case per arm in recent
+runs, from $0.09 to $0.44; add `--max-cost-usd` to cap a run). The **Skill evals**
 workflow runs a category on demand in GitHub Actions with a spending cap.
 
 ## Repository layout
@@ -132,15 +133,16 @@ ClaudeCode-Skills/
 │   ├── security-and-qa/        28 skills
 │   └── business-and-comms/     26 skills
 ├── .claude-plugin/
-│   └── marketplace.json        one plugin per category (generated)
+│   └── marketplace.json        one plugin per category (generated, as is each
+│                               skills/<category>/.claude-plugin/plugin.json)
 ├── scripts/
 │   ├── validate_skills.py      structure and frontmatter checks
 │   ├── check_catalog.py        indexes, counts, marketplace in sync
 │   ├── check_overlap.py        competing descriptions, dangling pointers
 │   ├── check_evals.py          eval prompts include their material
-│   ├── build_marketplace.py    writes .claude-plugin/marketplace.json
+│   ├── build_marketplace.py    writes marketplace.json and each plugin.json
 │   └── build_plugin_evals.py   turns evals.json into `claude plugin eval` cases
-├── tests/                      tests for every bundled skill script
+├── tests/                      tests for bundled skill scripts and repo scripts
 ├── docs/                       quality bar and this guide
 ├── templates/SKILL_TEMPLATE.md
 ├── mcp-servers/                maintained MCP servers and safe setup
@@ -148,5 +150,5 @@ ClaudeCode-Skills/
 ├── assets/                     README artwork and demo GIF
 ├── COMMUNITY.md                skills and servers maintained elsewhere
 ├── CHANGELOG.md
-└── VERSION                     release version used in marketplace.json
+└── VERSION                     release version used in the plugin manifests
 ```
