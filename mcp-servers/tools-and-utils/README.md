@@ -4,7 +4,7 @@
 | --- | --- |
 | [GitHub MCP Server](https://github.com/github/github-mcp-server) | GitHub's official server for repositories, issues, PRs, and Actions. Supersedes the old `@modelcontextprotocol/server-github` package |
 | [`@modelcontextprotocol/server-memory`](https://github.com/modelcontextprotocol/servers/tree/main/src/memory) | Knowledge-graph memory that persists across sessions (a reference server) |
-| [`@modelcontextprotocol/server-fetch`](https://github.com/modelcontextprotocol/servers/tree/main/src/fetch) | Fetches a URL and converts it to Markdown (a reference server) |
+| [`mcp-server-fetch`](https://github.com/modelcontextprotocol/servers/tree/main/src/fetch) | Fetches a URL and converts it to Markdown (a reference server; a Python package, run with `uvx`) |
 | [exa-labs/exa-mcp-server](https://github.com/exa-labs/exa-mcp-server) | Web search through the Exa API |
 
 ## Adding them to Claude Code
@@ -15,6 +15,7 @@ claude mcp add --transport http github https://api.githubcopilot.com/mcp/ \
   --header "Authorization: Bearer $GITHUB_PAT"
 
 claude mcp add memory -- npx -y @modelcontextprotocol/server-memory
+claude mcp add fetch -- uvx mcp-server-fetch
 claude mcp add exa --env EXA_API_KEY="$EXA_API_KEY" -- npx -y exa-mcp-server
 ```
 
