@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Idea for a new skill
+    url: https://github.com/deepaksharma0801/ClaudeCode-Skills/discussions/categories/ideas
+    about: Tell us what you asked Claude, the shortcut it took, and what it should have done.
+  - name: Question or install help
+    url: https://github.com/deepaksharma0801/ClaudeCode-Skills/discussions/categories/q-a
+    about: Ask here if a skill won't install or doesn't load when it should.

@@ -1,8 +1,8 @@
 ---
-name: Suggest a skill, MCP server, or plugin
-about: Propose something for the curated lists
+name: Suggest a link
+about: Propose an existing skill, MCP server, or plugin for the curated lists
 title: "[Suggestion] "
-labels: suggestion
+labels: enhancement
 ---
 
 **Link:**
