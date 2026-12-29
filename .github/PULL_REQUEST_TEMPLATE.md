@@ -3,12 +3,15 @@
 - [ ] New link in a curated list
 - [ ] New skill in `skills/`
 - [ ] Fix / update to an existing entry
+- [ ] Docs, scripts, or CI
 
 ## Description
 
 <!-- One or two sentences. What does it do, and when should Claude reach for it? -->
 
 ## Checklist
+
+For skills and links; delete it for docs, scripts, or CI changes.
 
 - [ ] Frontmatter parses as valid YAML (skills only)
 - [ ] `description` is under 200 characters and names its trigger condition
